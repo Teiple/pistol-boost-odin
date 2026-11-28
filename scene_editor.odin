@@ -1,7 +1,6 @@
 package main
 
 import "core:os"
-import "base:runtime"
 import "core:fmt"
 import "core:time"
 import "core:slice"
@@ -152,7 +151,6 @@ Scene_Editor :: struct {
 
     undo : struct {
         stack              : [UNDO_MAX_STEPS]Editor_Snapshot,
-        snapshot_allocator : runtime.Allocator,
         last_undo_time     : time.Tick,
         stack_current      : int,
         stack_max          : int,
@@ -217,18 +215,17 @@ editor_selection_select_all :: proc(scene : ^Scene_Editor) {
     scene.selection.new_counter = 2
 }
 
-editor_undo_init :: proc(scene : ^Scene_Editor, snapshot_allocator : runtime.Allocator) {
+editor_undo_init :: proc(scene : ^Scene_Editor) {
     scene.undo.stack_current      = -1
     scene.undo.saved_index        = 0
-    scene.undo.snapshot_allocator = snapshot_allocator
     editor_push_snapshot(scene, skip_time_check = true)
 }
 
 editor_snapshot_make :: proc(scene : ^Scene_Editor) -> Editor_Snapshot {
     return {
-        platforms = slice.clone(scene.platforms[:],     allocator = scene.undo.snapshot_allocator),
-        selection =  {
-            set    = slice.clone(scene.selection.set[:], allocator = scene.undo.snapshot_allocator),
+        platforms  = slice.clone(scene.platforms[:]),
+        selection  = {
+            set    = slice.clone(scene.selection.set[:]),
             leader = scene.selection.leader,
         }
     }
@@ -244,19 +241,19 @@ editor_push_snapshot :: proc(scene : ^Scene_Editor, skip_time_check := false) {
     scene.undo.stack_max = scene.undo.stack_current
 
     resolved_index := scene.undo.stack_current % len(scene.undo.stack)
-    editor_destroy_snapshot(scene.undo.stack[resolved_index], allocator = scene.undo.snapshot_allocator)
+    editor_destroy_snapshot(scene.undo.stack[resolved_index])
 
     scene.undo.stack[resolved_index] = snapshot
     scene.undo.last_undo_time = time.tick_now()
 }
 
-editor_restore_snapshot :: proc(scene : ^Scene_Editor, snapshot : Editor_Snapshot, loc := #caller_location) {
-    delete(scene.platforms)
-    delete(scene.selection.set)
+editor_restore_snapshot :: proc(scene : ^Scene_Editor, snapshot : Editor_Snapshot) {
+    clear(&scene.platforms)
+    clear(&scene.selection.set)
 
-    scene.platforms        = slice.clone_to_dynamic(snapshot.platforms,     allocator = context.allocator)
-    scene.selection.set    = slice.clone_to_dynamic(snapshot.selection.set, allocator = context.allocator)
-    scene.selection.leader = snapshot.selection.leader 
+    append(&scene.platforms,     ..snapshot.platforms[:])
+    append(&scene.selection.set, ..snapshot.selection.set[:])
+    scene.selection.leader = snapshot.selection.leader
 }
 
 editor_undo :: proc(scene : ^Scene_Editor) {
@@ -287,17 +284,20 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
     init = proc(scene : ^Scene_Editor, ctx : Game_Context) {        
         debug_draw_init(&scene.debug_draw)
 
-        snapshot_allocator := context.allocator
-        editor_load_map(scene, ctx)
-        editor_undo_init(scene, snapshot_allocator = snapshot_allocator)
+        scene.platforms         = make([dynamic]Platform,  len = 0, cap = 50)
+        scene.selection.set     = make([dynamic]i32,       len = 0, cap = 10)
+        scene.drag_state.
+            data.face_extend_targets = make([dynamic]Face_Extend_Target, len = 0, cap = 10)
         
-        scene.drag_state.data.face_extend_targets = make([dynamic]Face_Extend_Target, allocator = context.allocator)
+        editor_load_map(scene, ctx)
+        editor_undo_init(scene)
+        
     },
     destroy = proc(scene : ^Scene_Editor, ctx : Game_Context) {
         debug_draw_destroy(&scene.debug_draw)        
         delete(scene.platforms)
         for &snapshot in scene.undo.stack {
-            editor_destroy_snapshot(snapshot, allocator = scene.undo.snapshot_allocator)
+            editor_destroy_snapshot(snapshot)
         }
         delete(scene.selection.set)
         delete(scene.drag_state.data.face_extend_targets)
@@ -1218,7 +1218,7 @@ editor_exit :: proc() {
     game_save_settings() 
 }
 
-editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.allocator) {
+editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.temp_allocator) {
     if !os.exists(MAP_DIR) {
         err := os.make_directory_all(MAP_DIR)
         if err != nil {
@@ -1263,7 +1263,7 @@ editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.allocator) {
     scene.last_save_time = time.tick_now()
 }
 
-editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := context.allocator) -> (ok : bool) {
+editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := context.temp_allocator) -> (ok : bool) {
     if !os.exists(MAP_FILE_PATH) {
         free_camera_init_default(&scene.free_cam, ctx.viewport)
         return
@@ -1321,9 +1321,9 @@ editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := 
     return true
 }
 
-editor_destroy_snapshot :: proc(snapshot : Editor_Snapshot, allocator : runtime.Allocator) {
-    delete(snapshot.platforms,     allocator = allocator)
-    delete(snapshot.selection.set, allocator = allocator)
+editor_destroy_snapshot :: proc(snapshot : Editor_Snapshot) {
+    delete(snapshot.platforms)
+    delete(snapshot.selection.set)
 }
 
 editor_get_grid_axis :: proc(ctx : Game_Context) -> bit_set[Debug_Grid_Axis; u8] {
