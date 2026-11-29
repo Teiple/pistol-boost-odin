@@ -39,11 +39,17 @@ Editor_Map_Save_Header :: struct {
         set    : Range,
         leader : Maybe(i32),
     },
+    spawner   : struct {
+        player : [3]f32
+    },
 }
 
 Editor_Map_Save :: struct {
     platforms : []Platform,
     free_cam  : Free_Camera,
+    spawner   : struct {
+        player : [3]f32
+    },
     selection : struct {
         set    : []i32,
         leader : Maybe(i32) 
@@ -114,6 +120,10 @@ Scene_Editor :: struct {
     debug_draw        : Debug_Draw, 
     free_cam          : Free_Camera,
     platforms         : [dynamic]Platform,
+
+    spawner : struct {
+        player : [3]f32, 
+    },
 
     selection : struct {
         set         : [dynamic]i32,
@@ -622,6 +632,14 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                     )
             }
         }
+
+        // Draw spawner
+        debug_draw_push_sphere(
+            draw     = &scene.debug_draw,
+            radius   = .25,
+            color    = hsv(340),
+            position = scene.spawner.player,  
+        )
 
         editor_drag_state_update(scene, ctx, clicked_platform, clicked_on_3d)
 
@@ -1251,7 +1269,10 @@ editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.temp_allocat
         selection = {
             leader = scene.selection.leader,
             set    = Range{},
-        }
+        },
+        spawner   = {
+            player = scene.spawner.player, 
+        },
     }
 
     offset := cast(u32)size_of(header)
@@ -1347,7 +1368,8 @@ editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := 
     }
     // editor_snapshot_restore copies that snapshot data 
     editor_snapshot_restore(scene, snapshot)
-    scene.free_cam = map_save.free_cam
+    scene.free_cam       = map_save.free_cam
+    scene.spawner.player = map_save.spawner.player  
     return true
 }
 

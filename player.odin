@@ -122,10 +122,10 @@ player_destroy :: proc(player: ^Player) {
 }
 
 Player_Context :: struct {
-	camera                : ^Camera,
-	viewport              : ^Viewport,
-	audio                 : ^Audio,
-	mouse                 : struct {
+	camera   : ^Camera,
+	viewport : ^Viewport,
+	audio    : ^Audio,
+	mouse    : struct {
 		position  : [2]f32,
 		primary   : Mouse_Button_State,
 		secondary : Mouse_Button_State,

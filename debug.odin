@@ -379,10 +379,10 @@ debug_draw_push_sphere :: proc(
         for j in 0..<sectors {
             s := u16(j)
             if i != 0 {
-                append(&draw.modes[.Triangles].indices, start_v + k1 + s, start_v + k2 + s, start_v + k1 + s + 1)
+                append(&draw.modes[.Triangles].indices, start_v + k1 + s, start_v + k1 + s + 1, start_v + k2 + s)
             }
             if i != (stacks - 1) {
-                append(&draw.modes[.Triangles].indices, start_v + k1 + s + 1, start_v + k2 + s, start_v + k2 + s + 1)
+                append(&draw.modes[.Triangles].indices, start_v + k1 + s + 1, start_v + k2 + s + 1, start_v + k2 + s)
             }
         }
     }
