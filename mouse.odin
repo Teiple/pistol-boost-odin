@@ -22,8 +22,8 @@ Mouse_Input :: struct {
     position     : [2]f32, // relative to the viewport 
     delta        : [2]f32, // relative to the viewport
     sensitivity  : [2]f32,
+    scroll       : [2]f32,
     invert_y     : bool,
-    scroll       : [2]f32, 
 }
 
 mouse_init :: proc(mouse : ^Mouse_Input) {

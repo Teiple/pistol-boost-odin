@@ -21,12 +21,14 @@ Scene_Gameplay :: struct {
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
 	init = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         scene.meshes = make([dynamic]Mesh)
-        append(&scene.meshes, mesh_create_box({2, 1, 1}))
-    
+        
         menu_stack_init(&scene.menu_stack)
         
         physics_init(&scene.physics)
-        player_init(&scene.player, &scene.physics, {0, 2, 0})
+
+        player_spawn_position : [3]f32 = {0, 2, 0}
+
+        player_init(&scene.player, &scene.physics, player_spawn_position)
         follow_camera_init(&scene.follow_camera)
 
         viewport_set_clear_color(ctx.viewport, hsv(140, 0.4, 0.2))
@@ -41,6 +43,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         append(&scene.platforms, ..map_save.platforms)
 
         arena_init(&scene.arena, &scene.physics, scene.platforms[:])
+
+        camera_init_default(ctx.camera)
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         debug_draw_destroy(&scene.debug_draw)
@@ -73,9 +77,9 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                 audio    = ctx.audio,
                 mouse    = !ui_input_captured(ctx.ui) ? {
                     position  = ctx.mouse.position,
-                    primary   = ctx.mouse.state[.Right],
-                    secondary = ctx.mouse.state[.Left],
-                } : { },
+                    primary   = ctx.mouse.state[.Left],
+                    secondary = ctx.mouse.state[.Right],
+                } : {},
             },
             dt  = dt,
         )

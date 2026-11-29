@@ -14,7 +14,7 @@ Camera :: struct {
     ortho_size   : f32,
 }
 
-camera_init_default :: proc(camera : ^Camera, position : [3]f32, target : [3]f32) {
+camera_init_default :: proc(camera : ^Camera, position : [3]f32 = {0, 0, 10}, target : [3]f32 = 0) {
     camera.fovy_degrees = 60
     camera.near         = 0.1
     camera.far          = 100
@@ -218,6 +218,7 @@ free_camera_update_3d :: proc(free_cam: ^Free_Camera, ctx: Game_Context, dt: f32
         ) * free_cam.move_speed * dt
 
         free_cam.mode_orthogonal.size -= ctx.mouse.scroll.y * 2
+        free_cam.mode_orthogonal.size  = max(.1, free_cam.mode_orthogonal.size)
         camera.position       = free_cam.mode_orthogonal.position
         camera.ortho_size     = free_cam.mode_orthogonal.size
         camera.target         = camera.position + free_cam.mode_orthogonal.direction

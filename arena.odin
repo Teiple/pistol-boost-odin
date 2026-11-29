@@ -16,14 +16,32 @@ Arena :: struct {
 arena_init :: proc(arena: ^Arena, physics: ^Physics, platforms: []Platform, allocator := context.allocator) {
     arena.geometries = make([dynamic]Arena_Geometry, allocator = allocator)
 
-	body_def := b3.DefaultBodyDef()
-	body_def.type = .staticBody
+	body_def         := b3.DefaultBodyDef()
+	body_def.type     = .staticBody
 	body_def.position = {0, 0, 0}
-	arena.body = b3.CreateBody(physics.world, body_def)
+	arena.body        = b3.CreateBody(physics.world, body_def)
 
 	for &p in platforms {
-		half      := p.size * 0.5
-		box_hull  := b3.MakeBoxHull(half.x, half.y, half.z)
+		half_size := p.size * 0.5
+		
+		hull_data      : ^b3.HullData
+		
+		switch &variant in p.variant {
+		case Platform_Box: 
+			points := box_unit_points(half_size, half_size)
+			hull_data  = b3.CreateHull(
+				points         = raw_data(points[:]),
+				pointCount     = 8, 
+				maxVertexCount = 8,
+			)
+		case Platform_Slope:
+			points := slope_unit_points(variant.corner, p.size)
+			hull_data  = b3.CreateHull(
+				points         = raw_data(points[:]),
+				pointCount     = 6, 
+				maxVertexCount = 6,
+			)
+		}
 		shape_def := b3.DefaultShapeDef()
 		shape_def.baseMaterial.friction = 0.6
 		shape_def.baseMaterial.restitution = 0.2
@@ -32,20 +50,36 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, platforms: []Platform, allo
             {.Player_Physics, .Enemy_Physics},
         )
 
-        platform_position := p.origin + p.size * .5
-
 		_ = b3.CreateTransformedHullShape(
-            arena.body,
-			shape_def,
-			&box_hull.base,
-			{p = platform_position, q = 1},
-			{1, 1, 1},
+            bodyId      = arena.body,
+			def         = shape_def,
+			hull        = hull_data,
+			transform   = {p = p.origin, q = 1},
+			scale       = {1, 1, 1},
 		)
-
-        append(&arena.geometries, {
-            position = platform_position,
-            mesh     = mesh_create_box(p.size * .5)
-        })
+		
+		// Create meshes
+		switch &variant in p.variant {
+        case Platform_Box:
+        	append(&arena.geometries, {
+	            position = p.origin,
+	            mesh     = mesh_create_box(
+	            	half_size = half_size,
+	            	offset    = half_size,
+	            	color     = 1,
+	            )
+	        })
+        case Platform_Slope:
+        	append(&arena.geometries, {
+	            position = p.origin,
+	            mesh     = mesh_create_slope(
+	            	corner = variant.corner,
+	            	size   = p.size,
+	            	color  = 1,
+	            )
+	        })
+        }
+        
 	}
 }
 

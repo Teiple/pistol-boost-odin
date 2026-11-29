@@ -1,4 +1,6 @@
 package main
+
+import "core:fmt"
 import b3 "vendor:box3d"
 import "core:math"
 import linalg "core:math/linalg"
@@ -33,7 +35,7 @@ player_init :: proc(
 	body_def.position            = position
 	body_def.rotation            = linalg.QUATERNIONF32_IDENTITY
 	body_def.motionLocks.linearZ = true
-	body_def.gravityScale        = 0
+	body_def.gravityScale        = 1
 	body_def.linearDamping       = .25
 	body_def.angularDamping      = .25
 

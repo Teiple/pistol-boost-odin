@@ -57,6 +57,19 @@ Box_Face :: enum u8 {
     Positive_Z,
 }
 
+box_unit_points :: proc(half_size : [3]f32, offset : [3]f32 = 0) -> [8][3]f32 {
+    return {
+        {-1.0, -1.0, -1.0} * half_size + offset,
+        { 1.0, -1.0, -1.0} * half_size + offset,
+        { 1.0,  1.0, -1.0} * half_size + offset,
+        {-1.0,  1.0, -1.0} * half_size + offset,
+        {-1.0, -1.0,  1.0} * half_size + offset,
+        { 1.0, -1.0,  1.0} * half_size + offset,
+        { 1.0,  1.0,  1.0} * half_size + offset,
+        {-1.0,  1.0,  1.0} * half_size + offset,
+    }
+}
+
 box_unit_face_quads := [Box_Face][4][3]f32 {
     .Negative_X = { {0, 0, 0}, {0, 0, 1}, {0, 1, 1}, {0, 1, 0} },
     .Positive_X = { {1, 0, 0}, {1, 1, 0}, {1, 1, 1}, {1, 0, 1} },
@@ -429,4 +442,32 @@ get_centroid_of_platforms :: proc(platforms : []Platform, indices : []i32) -> (c
     }
     centroid /= cast(f32)len(indices) 
     return
+}
+
+slope_unit_points :: proc(corner : Slope_Corner, size : [3]f32) -> [6][3]f32 {
+    bl :: [2]f32{0, 0}
+    br :: [2]f32{1, 0}
+    tl :: [2]f32{0, 1}
+    tr :: [2]f32{1, 1}
+
+    p0, p1, p2 : [2]f32
+    switch corner {
+    case .Bottom_Left:
+        p0, p1, p2 = bl, br, tl
+    case .Bottom_Right:
+        p0, p1, p2 = br, tr, bl
+    case .Top_Left:
+        p0, p1, p2 = tl, bl, tr
+    case .Top_Right:
+        p0, p1, p2 = tr, tl, br
+    }
+
+    return {
+        {p0.x, p0.y, 0} * size,
+        {p1.x, p1.y, 0} * size,
+        {p2.x, p2.y, 0} * size,
+        {p0.x, p0.y, 1} * size,
+        {p1.x, p1.y, 1} * size,
+        {p2.x, p2.y, 1} * size,
+    }
 }

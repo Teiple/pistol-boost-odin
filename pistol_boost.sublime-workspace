@@ -4,6 +4,22 @@
 		"selected_items":
 		[
 			[
+				"editor_un",
+				"editor_unload_map_save"
+			],
+			[
+				"editor_load",
+				"editor_load_map_save"
+			],
+			[
+				"Edior",
+				"Editor_Map_Save"
+			],
+			[
+				"map",
+				"map_save"
+			],
+			[
 				"print",
 				"println"
 			],
@@ -268,10 +284,6 @@
 				"parsed_map"
 			],
 			[
-				"map",
-				"map_save"
-			],
-			[
 				"ma",
 				"map_save"
 			],
@@ -502,23 +514,5904 @@
 			[
 				"Ui",
 				"Ui_Icon"
-			],
-			[
-				"cent",
-				"centroid"
-			],
-			[
-				"Ke",
-				"KEY_DOWN"
-			],
-			[
-				"mode",
-				"mode_orthogonal"
 			]
 		]
 	},
 	"buffers":
 	[
+		{
+			"file": "physics.odin",
+			"file_size": 4023,
+			"file_write_time": 134403918019983342,
+			"settings":
+			{
+				"buffer_size": 4023,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+			]
+		},
+		{
+			"file": "scene_editor.odin",
+			"file_size": 47899,
+			"file_write_time": 134403935296666165,
+			"settings":
+			{
+				"buffer_size": 47899,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					38,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"BQAAAIlrAAAAAAAAimsAAAAAAAAAAAAAimsAAAAAAACSawAAAAAAAAAAAACSawAAAAAAAJNrAAAAAAAAAAAAAJNrAAAAAAAAm2sAAAAAAAAAAAAAimsAAAAAAACKawAAAAAAAAgAAAAgICAgICAgIA",
+					"AQAAAAAAAAABAAAAiWsAAAAAAACJawAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					39,
+					1,
+					"paste",
+					null,
+					"AQAAAJNrAAAAAAAAHmwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAk2sAAAAAAACTawAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					45,
+					1,
+					"insert",
+					{
+						"characters": "s"
+					},
+					"AQAAAJ5rAAAAAAAAn2sAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnmsAAAAAAACeawAAAAAAAAAAAAAAoGBA"
+				],
+				[
+					46,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJ5rAAAAAAAAnmsAAAAAAAABAAAAcw",
+					"AQAAAAAAAAABAAAAn2sAAAAAAACfawAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					54,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMZrAAAAAAAAxmsAAAAAAAABAAAAQQ",
+					"AQAAAAAAAAABAAAAxmsAAAAAAADHawAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					55,
+					1,
+					"insert",
+					{
+						"characters": "R"
+					},
+					"AQAAAMZrAAAAAAAAx2sAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAxmsAAAAAAADGawAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					56,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAMdrAAAAAAAAyGsAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAx2sAAAAAAADHawAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					57,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMdrAAAAAAAAx2sAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAyGsAAAAAAADIawAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					61,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAdsAAAAAAAAB2wAAAAAAAAKAAAAU2VsZWN0X0FsbA",
+					"AQAAAAAAAAABAAAAB2wAAAAAAAARbAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					62,
+					1,
+					"insert",
+					{
+						"characters": "Replace"
+					},
+					"BwAAAAdsAAAAAAAACGwAAAAAAAAAAAAACGwAAAAAAAAJbAAAAAAAAAAAAAAJbAAAAAAAAApsAAAAAAAAAAAAAApsAAAAAAAAC2wAAAAAAAAAAAAAC2wAAAAAAAAMbAAAAAAAAAAAAAAMbAAAAAAAAA1sAAAAAAAAAAAAAA1sAAAAAAAADmwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAB2wAAAAAAAAHbAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					63,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAA5sAAAAAAAAD2wAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADmwAAAAAAAAObAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					64,
+					1,
+					"left_delete",
+					null,
+					"AQAAAA5sAAAAAAAADmwAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAD2wAAAAAAAAPbAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					65,
+					1,
+					"insert",
+					{
+						"characters": "_Seel"
+					},
+					"BQAAAA5sAAAAAAAAD2wAAAAAAAAAAAAAD2wAAAAAAAAQbAAAAAAAAAAAAAAQbAAAAAAAABFsAAAAAAAAAAAAABFsAAAAAAAAEmwAAAAAAAAAAAAAEmwAAAAAAAATbAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADmwAAAAAAAAObAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					66,
+					5,
+					"left_delete",
+					null,
+					"BQAAABJsAAAAAAAAEmwAAAAAAAABAAAAbBFsAAAAAAAAEWwAAAAAAAABAAAAZRBsAAAAAAAAEGwAAAAAAAABAAAAZQ9sAAAAAAAAD2wAAAAAAAABAAAAUw5sAAAAAAAADmwAAAAAAAABAAAAXw",
+					"AQAAAAAAAAABAAAAE2wAAAAAAAATbAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					72,
+					2,
+					"left_delete",
+					null,
+					"AgAAAO5rAAAAAAAA7msAAAAAAAAWAAAAIC5BZGQgfSBpZiBzaGlmdCBlbHNlIO1rAAAAAAAA7WsAAAAAAAABAAAAew",
+					"AQAAAAAAAAABAAAABGwAAAAAAADuawAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					83,
+					1,
+					"insert",
+					{
+						"characters": "\nReplace"
+					},
+					"CQAAAHYGAAAAAAAAdwYAAAAAAAAAAAAAdwYAAAAAAAB7BgAAAAAAAAAAAAB7BgAAAAAAAHwGAAAAAAAAAAAAAHwGAAAAAAAAfQYAAAAAAAAAAAAAfQYAAAAAAAB+BgAAAAAAAAAAAAB+BgAAAAAAAH8GAAAAAAAAAAAAAH8GAAAAAAAAgAYAAAAAAAAAAAAAgAYAAAAAAACBBgAAAAAAAAAAAACBBgAAAAAAAIIGAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAdgYAAAAAAAB2BgAAAAAAAAAAAAAAoGBA"
+				],
+				[
+					84,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAIIGAAAAAAAAgwYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAggYAAAAAAACCBgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					85,
+					1,
+					"left_delete",
+					null,
+					"AQAAAIIGAAAAAAAAggYAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAgwYAAAAAAACDBgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					86,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAIIGAAAAAAAAgwYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAggYAAAAAAACCBgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					109,
+					1,
+					"insert",
+					{
+						"characters": "\n//"
+					},
+					"BAAAABFhAAAAAAAAEmEAAAAAAAAAAAAAEmEAAAAAAAAaYQAAAAAAAAAAAAAaYQAAAAAAABthAAAAAAAAAAAAABthAAAAAAAAHGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAEWEAAAAAAAARYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					110,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAABxhAAAAAAAAHWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHGEAAAAAAAAcYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					111,
+					1,
+					"left_delete",
+					null,
+					"AQAAABxhAAAAAAAAHGEAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAHWEAAAAAAAAdYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					112,
+					1,
+					"insert",
+					{
+						"characters": " Hanle"
+					},
+					"BgAAABxhAAAAAAAAHWEAAAAAAAAAAAAAHWEAAAAAAAAeYQAAAAAAAAAAAAAeYQAAAAAAAB9hAAAAAAAAAAAAAB9hAAAAAAAAIGEAAAAAAAAAAAAAIGEAAAAAAAAhYQAAAAAAAAAAAAAhYQAAAAAAACJhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHGEAAAAAAAAcYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					113,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAACJhAAAAAAAAI2EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAImEAAAAAAAAiYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					114,
+					1,
+					"insert",
+					{
+						"characters": "replacement"
+					},
+					"CwAAACNhAAAAAAAAJGEAAAAAAAAAAAAAJGEAAAAAAAAlYQAAAAAAAAAAAAAlYQAAAAAAACZhAAAAAAAAAAAAACZhAAAAAAAAJ2EAAAAAAAAAAAAAJ2EAAAAAAAAoYQAAAAAAAAAAAAAoYQAAAAAAAClhAAAAAAAAAAAAAClhAAAAAAAAKmEAAAAAAAAAAAAAKmEAAAAAAAArYQAAAAAAAAAAAAArYQAAAAAAACxhAAAAAAAAAAAAACxhAAAAAAAALWEAAAAAAAAAAAAALWEAAAAAAAAuYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAI2EAAAAAAAAjYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					115,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAC5hAAAAAAAAL2EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAALmEAAAAAAAAuYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					116,
+					1,
+					"left_delete",
+					null,
+					"AQAAAC5hAAAAAAAALmEAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAL2EAAAAAAAAvYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					117,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAC5hAAAAAAAAL2EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAALmEAAAAAAAAuYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					118,
+					1,
+					"left_delete",
+					null,
+					"AQAAAC5hAAAAAAAALmEAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAL2EAAAAAAAAvYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					119,
+					1,
+					"insert",
+					{
+						"characters": "\nif"
+					},
+					"BAAAAC5hAAAAAAAAL2EAAAAAAAAAAAAAL2EAAAAAAAA3YQAAAAAAAAAAAAA3YQAAAAAAADhhAAAAAAAAAAAAADhhAAAAAAAAOWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAALmEAAAAAAAAuYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					120,
+					1,
+					"insert",
+					{
+						"characters": " .Replace"
+					},
+					"CQAAADlhAAAAAAAAOmEAAAAAAAAAAAAAOmEAAAAAAAA7YQAAAAAAAAAAAAA7YQAAAAAAADxhAAAAAAAAAAAAADxhAAAAAAAAPWEAAAAAAAAAAAAAPWEAAAAAAAA+YQAAAAAAAAAAAAA+YQAAAAAAAD9hAAAAAAAAAAAAAD9hAAAAAAAAQGEAAAAAAAAAAAAAQGEAAAAAAABBYQAAAAAAAAAAAABBYQAAAAAAAEJhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOWEAAAAAAAA5YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					121,
+					1,
+					"insert",
+					{
+						"characters": " in"
+					},
+					"AwAAAEJhAAAAAAAAQ2EAAAAAAAAAAAAAQ2EAAAAAAABEYQAAAAAAAAAAAABEYQAAAAAAAEVhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQmEAAAAAAABCYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					122,
+					1,
+					"insert",
+					{
+						"characters": " sce"
+					},
+					"BAAAAEVhAAAAAAAARmEAAAAAAAAAAAAARmEAAAAAAABHYQAAAAAAAAAAAABHYQAAAAAAAEhhAAAAAAAAAAAAAEhhAAAAAAAASWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARWEAAAAAAABFYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					123,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAAEZhAAAAAAAARmEAAAAAAAADAAAAc2NlRmEAAAAAAABLYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAASWEAAAAAAABJYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					124,
+					1,
+					"insert",
+					{
+						"characters": ".s"
+					},
+					"AgAAAEthAAAAAAAATGEAAAAAAAAAAAAATGEAAAAAAABNYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAS2EAAAAAAABLYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					125,
+					1,
+					"left_delete",
+					null,
+					"AQAAAExhAAAAAAAATGEAAAAAAAABAAAAcw",
+					"AQAAAAAAAAABAAAATWEAAAAAAABNYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					126,
+					1,
+					"insert",
+					{
+						"characters": "fra"
+					},
+					"AwAAAExhAAAAAAAATWEAAAAAAAAAAAAATWEAAAAAAABOYQAAAAAAAAAAAABOYQAAAAAAAE9hAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATGEAAAAAAABMYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					127,
+					1,
+					"insert_completion",
+					{
+						"completion": "frame_actions",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "frame_actions"
+					},
+					"AgAAAExhAAAAAAAATGEAAAAAAAADAAAAZnJhTGEAAAAAAABZYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAT2EAAAAAAABPYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					128,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAFlhAAAAAAAAWmEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAWWEAAAAAAABZYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					129,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAAFphAAAAAAAAXGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAWmEAAAAAAABaYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					130,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"BgAAAFthAAAAAAAAXGEAAAAAAAAAAAAAXGEAAAAAAABkYQAAAAAAAAAAAABkYQAAAAAAAGVhAAAAAAAAAAAAAGVhAAAAAAAAbWEAAAAAAAAAAAAAXGEAAAAAAABcYQAAAAAAAAgAAAAgICAgICAgIFxhAAAAAAAAaGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAW2EAAAAAAABbYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					132,
+					1,
+					"insert",
+					{
+						"characters": " else"
+					},
+					"BgAAAHJhAAAAAAAAc2EAAAAAAAAAAAAAXGEAAAAAAABcYQAAAAAAAAwAAAAgICAgICAgICAgICBnYQAAAAAAAGhhAAAAAAAAAAAAAGhhAAAAAAAAaWEAAAAAAAAAAAAAaWEAAAAAAABqYQAAAAAAAAAAAABqYQAAAAAAAGthAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcmEAAAAAAAByYQAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					133,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAGthAAAAAAAAbGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAa2EAAAAAAABrYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					134,
+					1,
+					"left_delete",
+					null,
+					"AQAAAGthAAAAAAAAa2EAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAbGEAAAAAAABsYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					136,
+					1,
+					"reindent",
+					null,
+					"AQAAAFxhAAAAAAAAaGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXGEAAAAAAABcYQAAAAAAAAAAAAAAgFhA"
+				],
+				[
+					140,
+					1,
+					"insert",
+					{
+						"characters": "if"
+					},
+					"AgAAAGhhAAAAAAAAaWEAAAAAAAAAAAAAaWEAAAAAAABqYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAaGEAAAAAAABoYQAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					141,
+					1,
+					"insert",
+					{
+						"characters": " s"
+					},
+					"AgAAAGphAAAAAAAAa2EAAAAAAAAAAAAAa2EAAAAAAABsYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAamEAAAAAAABqYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					142,
+					1,
+					"insert",
+					{
+						"characters": "e"
+					},
+					"AQAAAGxhAAAAAAAAbWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbGEAAAAAAABsYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					143,
+					1,
+					"left_delete",
+					null,
+					"AQAAAGxhAAAAAAAAbGEAAAAAAAABAAAAZQ",
+					"AQAAAAAAAAABAAAAbWEAAAAAAABtYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					144,
+					1,
+					"insert",
+					{
+						"characters": "ele"
+					},
+					"AwAAAGxhAAAAAAAAbWEAAAAAAAAAAAAAbWEAAAAAAABuYQAAAAAAAAAAAABuYQAAAAAAAG9hAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbGEAAAAAAABsYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					145,
+					1,
+					"left_delete",
+					null,
+					"AQAAAG5hAAAAAAAAbmEAAAAAAAABAAAAZQ",
+					"AQAAAAAAAAABAAAAb2EAAAAAAABvYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					148,
+					2,
+					"left_delete",
+					null,
+					"AgAAAG1hAAAAAAAAbWEAAAAAAAABAAAAbGxhAAAAAAAAbGEAAAAAAAABAAAAZQ",
+					"AQAAAAAAAAABAAAAbmEAAAAAAABuYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					149,
+					1,
+					"insert",
+					{
+						"characters": "ce"
+					},
+					"AgAAAGxhAAAAAAAAbWEAAAAAAAAAAAAAbWEAAAAAAABuYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbGEAAAAAAABsYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					150,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAAGthAAAAAAAAa2EAAAAAAAADAAAAc2Nla2EAAAAAAABwYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbmEAAAAAAABuYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					151,
+					1,
+					"insert",
+					{
+						"characters": ".sle"
+					},
+					"BAAAAHBhAAAAAAAAcWEAAAAAAAAAAAAAcWEAAAAAAAByYQAAAAAAAAAAAAByYQAAAAAAAHNhAAAAAAAAAAAAAHNhAAAAAAAAdGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcGEAAAAAAABwYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					152,
+					1,
+					"insert_completion",
+					{
+						"completion": "selection",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "selection"
+					},
+					"AgAAAHFhAAAAAAAAcWEAAAAAAAADAAAAc2xlcWEAAAAAAAB6YQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAdGEAAAAAAAB0YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					153,
+					1,
+					"insert",
+					{
+						"characters": ".set."
+					},
+					"BQAAAHphAAAAAAAAe2EAAAAAAAAAAAAAe2EAAAAAAAB8YQAAAAAAAAAAAAB8YQAAAAAAAH1hAAAAAAAAAAAAAH1hAAAAAAAAfmEAAAAAAAAAAAAAfmEAAAAAAAB/YQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAemEAAAAAAAB6YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					154,
+					1,
+					"left_delete",
+					null,
+					"AQAAAH5hAAAAAAAAfmEAAAAAAAABAAAALg",
+					"AQAAAAAAAAABAAAAf2EAAAAAAAB/YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					155,
+					1,
+					"insert",
+					{
+						"characters": " =="
+					},
+					"AwAAAH5hAAAAAAAAf2EAAAAAAAAAAAAAf2EAAAAAAACAYQAAAAAAAAAAAACAYQAAAAAAAIFhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAfmEAAAAAAAB+YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					156,
+					1,
+					"insert",
+					{
+						"characters": " 1"
+					},
+					"AgAAAIFhAAAAAAAAgmEAAAAAAAAAAAAAgmEAAAAAAACDYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAgWEAAAAAAACBYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					157,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAINhAAAAAAAAhGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAg2EAAAAAAACDYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					160,
+					1,
+					"cut",
+					null,
+					"AQAAAGthAAAAAAAAa2EAAAAAAAAYAAAAc2NlbmUuc2VsZWN0aW9uLnNldCA9PSAx",
+					"AQAAAAAAAAABAAAAg2EAAAAAAABrYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					163,
+					1,
+					"insert",
+					{
+						"characters": " &&"
+					},
+					"AwAAAFlhAAAAAAAAWmEAAAAAAAAAAAAAWmEAAAAAAABbYQAAAAAAAAAAAABbYQAAAAAAAFxhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAWWEAAAAAAABZYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					164,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAFxhAAAAAAAAXWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXGEAAAAAAABcYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					165,
+					1,
+					"paste",
+					null,
+					"AQAAAF1hAAAAAAAAdWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXWEAAAAAAABdYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					170,
+					1,
+					"left_delete",
+					null,
+					"AQAAAIRhAAAAAAAAhGEAAAAAAAAEAAAAaWYgIA",
+					"AQAAAAAAAAABAAAAiGEAAAAAAACEYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					175,
+					1,
+					"insert",
+					{
+						"characters": "len"
+					},
+					"AwAAAF1hAAAAAAAAXmEAAAAAAAAAAAAAXmEAAAAAAABfYQAAAAAAAAAAAABfYQAAAAAAAGBhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXWEAAAAAAABdYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					178,
+					1,
+					"insert_snippet",
+					{
+						"contents": "(${0:$SELECTION})"
+					},
+					"AgAAAGBhAAAAAAAAYGEAAAAAAAATAAAAc2NlbmUuc2VsZWN0aW9uLnNldGBhAAAAAAAAdWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAYGEAAAAAAABzYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					180,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AQAAAIlhAAAAAAAAjWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAiWEAAAAAAACJYQAAAAAAAAAAAAAAMH5A"
+				],
+				[
+					181,
+					1,
+					"left_delete",
+					null,
+					"AQAAAIlhAAAAAAAAiWEAAAAAAAAEAAAAICAgIA",
+					"AQAAAAAAAAABAAAAjWEAAAAAAACNYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					182,
+					1,
+					"insert",
+					{
+						"characters": "sce"
+					},
+					"AwAAAIlhAAAAAAAAimEAAAAAAAAAAAAAimEAAAAAAACLYQAAAAAAAAAAAACLYQAAAAAAAIxhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAiWEAAAAAAACJYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					183,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAAIlhAAAAAAAAiWEAAAAAAAADAAAAc2NliWEAAAAAAACOYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjGEAAAAAAACMYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					184,
+					1,
+					"insert",
+					{
+						"characters": ".la"
+					},
+					"AwAAAI5hAAAAAAAAj2EAAAAAAAAAAAAAj2EAAAAAAACQYQAAAAAAAAAAAACQYQAAAAAAAJFhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjmEAAAAAAACOYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					185,
+					2,
+					"left_delete",
+					null,
+					"AgAAAJBhAAAAAAAAkGEAAAAAAAABAAAAYY9hAAAAAAAAj2EAAAAAAAABAAAAbA",
+					"AQAAAAAAAAABAAAAkWEAAAAAAACRYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					186,
+					1,
+					"insert",
+					{
+						"characters": "pla"
+					},
+					"AwAAAI9hAAAAAAAAkGEAAAAAAAAAAAAAkGEAAAAAAACRYQAAAAAAAAAAAACRYQAAAAAAAJJhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAj2EAAAAAAACPYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					187,
+					1,
+					"insert_completion",
+					{
+						"completion": "platforms",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "platforms"
+					},
+					"AgAAAI9hAAAAAAAAj2EAAAAAAAADAAAAcGxhj2EAAAAAAACYYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAkmEAAAAAAACSYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					188,
+					1,
+					"insert_snippet",
+					{
+						"contents": "[$0]"
+					},
+					"AQAAAJhhAAAAAAAAmmEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAmGEAAAAAAACYYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					189,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAJlhAAAAAAAAmmEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAmWEAAAAAAACZYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					190,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJlhAAAAAAAAmWEAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAmmEAAAAAAACaYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					193,
+					1,
+					"insert",
+					{
+						"characters": "sce"
+					},
+					"AwAAAJlhAAAAAAAAmmEAAAAAAAAAAAAAmmEAAAAAAACbYQAAAAAAAAAAAACbYQAAAAAAAJxhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAmWEAAAAAAACZYQAAAAAAAAAAAAAAgGhA"
+				],
+				[
+					194,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAAJlhAAAAAAAAmWEAAAAAAAADAAAAc2NlmWEAAAAAAACeYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnGEAAAAAAACcYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					195,
+					1,
+					"insert",
+					{
+						"characters": ".sel"
+					},
+					"BAAAAJ5hAAAAAAAAn2EAAAAAAAAAAAAAn2EAAAAAAACgYQAAAAAAAAAAAACgYQAAAAAAAKFhAAAAAAAAAAAAAKFhAAAAAAAAomEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnmEAAAAAAACeYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					196,
+					1,
+					"insert_completion",
+					{
+						"completion": "selection",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "selection"
+					},
+					"AgAAAJ9hAAAAAAAAn2EAAAAAAAADAAAAc2Vsn2EAAAAAAACoYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAomEAAAAAAACiYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					197,
+					1,
+					"insert",
+					{
+						"characters": ",l"
+					},
+					"AgAAAKhhAAAAAAAAqWEAAAAAAAAAAAAAqWEAAAAAAACqYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqGEAAAAAAACoYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					198,
+					2,
+					"left_delete",
+					null,
+					"AgAAAKlhAAAAAAAAqWEAAAAAAAABAAAAbKhhAAAAAAAAqGEAAAAAAAABAAAALA",
+					"AQAAAAAAAAABAAAAqmEAAAAAAACqYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					199,
+					1,
+					"insert",
+					{
+						"characters": ".lea"
+					},
+					"BAAAAKhhAAAAAAAAqWEAAAAAAAAAAAAAqWEAAAAAAACqYQAAAAAAAAAAAACqYQAAAAAAAKthAAAAAAAAAAAAAKthAAAAAAAArGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqGEAAAAAAACoYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					200,
+					1,
+					"insert_completion",
+					{
+						"completion": "leader",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "leader"
+					},
+					"AgAAAKlhAAAAAAAAqWEAAAAAAAADAAAAbGVhqWEAAAAAAACvYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAArGEAAAAAAACsYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					201,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAK9hAAAAAAAAsGEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAr2EAAAAAAACvYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					202,
+					1,
+					"left_delete",
+					null,
+					"AQAAAK9hAAAAAAAAr2EAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAsGEAAAAAAACwYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					206,
+					1,
+					"insert",
+					{
+						"characters": ".va"
+					},
+					"AwAAALBhAAAAAAAAsWEAAAAAAAAAAAAAsWEAAAAAAACyYQAAAAAAAAAAAACyYQAAAAAAALNhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsGEAAAAAAACwYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					207,
+					1,
+					"insert_completion",
+					{
+						"completion": "variant",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "variant"
+					},
+					"AgAAALFhAAAAAAAAsWEAAAAAAAACAAAAdmGxYQAAAAAAALhhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAs2EAAAAAAACzYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					208,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAALhhAAAAAAAAuWEAAAAAAAAAAAAAuWEAAAAAAAC6YQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuGEAAAAAAAC4YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					209,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAALphAAAAAAAAu2EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAumEAAAAAAAC6YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					214,
+					1,
+					"insert",
+					{
+						"characters": "bo"
+					},
+					"AgAAALthAAAAAAAAvGEAAAAAAAAAAAAAvGEAAAAAAAC9YQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAu2EAAAAAAAC7YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					215,
+					2,
+					"left_delete",
+					null,
+					"AgAAALxhAAAAAAAAvGEAAAAAAAABAAAAb7thAAAAAAAAu2EAAAAAAAABAAAAYg",
+					"AQAAAAAAAAABAAAAvWEAAAAAAAC9YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					223,
+					1,
+					"insert",
+					{
+						"characters": "sce"
+					},
+					"AwAAALthAAAAAAAAvGEAAAAAAAAAAAAAvGEAAAAAAAC9YQAAAAAAAAAAAAC9YQAAAAAAAL5hAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAu2EAAAAAAAC7YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					224,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAALthAAAAAAAAu2EAAAAAAAADAAAAc2Nlu2EAAAAAAADAYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvmEAAAAAAAC+YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					225,
+					1,
+					"insert",
+					{
+						"characters": "."
+					},
+					"AQAAAMBhAAAAAAAAwWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwGEAAAAAAADAYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					230,
+					1,
+					"insert",
+					{
+						"characters": "se"
+					},
+					"AgAAAMFhAAAAAAAAwmEAAAAAAAAAAAAAwmEAAAAAAADDYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwWEAAAAAAADBYQAAAAAAAAAAAAAAwH1A"
+				],
+				[
+					236,
+					3,
+					"left_delete",
+					null,
+					"AwAAAMJhAAAAAAAAwmEAAAAAAAABAAAAZcFhAAAAAAAAwWEAAAAAAAABAAAAc8BhAAAAAAAAwGEAAAAAAAABAAAALg",
+					"AQAAAAAAAAABAAAAw2EAAAAAAADDYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					237,
+					1,
+					"insert",
+					{
+						"characters": "."
+					},
+					"AQAAAMBhAAAAAAAAwWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwGEAAAAAAADAYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					245,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAMFhAAAAAAAAwmEAAAAAAAAAAAAAwmEAAAAAAADOYQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwWEAAAAAAADBYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					246,
+					1,
+					"paste",
+					null,
+					"AQAAAM5hAAAAAAAAK2QAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzmEAAAAAAADOYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					253,
+					1,
+					"cut",
+					null,
+					"AQAAAIlhAAAAAAAAiWEAAAAAAAAvAAAAc2NlbmUucGxhdGZvcm1zW3NjZW5lLnNlbGVjdGlvbi5sZWFkZXJdLnZhcmlhbnQ",
+					"AQAAAAAAAAABAAAAiWEAAAAAAAC4YQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					255,
+					1,
+					"left_delete",
+					null,
+					"AQAAAIlhAAAAAAAAiWEAAAAAAAAWAAAAID0gc2NlbmUuCiAgICAgICAgICAgIA",
+					"AQAAAAAAAAABAAAAiWEAAAAAAACfYQAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					260,
+					1,
+					"insert",
+					{
+						"characters": "\n\t"
+					},
+					"AwAAAM5hAAAAAAAAz2EAAAAAAAAAAAAAz2EAAAAAAADfYQAAAAAAAAAAAADfYQAAAAAAAONhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzmEAAAAAAADOYQAAAAAAAAAAAAAAoGdA"
+				],
+				[
+					261,
+					1,
+					"paste",
+					null,
+					"AQAAAONhAAAAAAAAEmIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA42EAAAAAAADjYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					262,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAABJiAAAAAAAAE2IAAAAAAAAAAAAAE2IAAAAAAAAUYgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAEmIAAAAAAAASYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					263,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAABRiAAAAAAAAFWIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFGIAAAAAAAAUYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					274,
+					1,
+					"left_delete",
+					null,
+					"AQAAABViAAAAAAAAFWIAAAAAAAAuAAAACiAgICAgICAgICAgICAgICAgICAgYXBwZW5kKCZzY2VuZS5wbGF0Zm9ybXMsIA",
+					"AQAAAAAAAAABAAAAQ2IAAAAAAAAVYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					276,
+					1,
+					"left_delete",
+					null,
+					"AQAAALZiAAAAAAAAtmIAAAAAAAABAAAAKQ",
+					"AQAAAAAAAAABAAAAt2IAAAAAAAC3YgAAAAAAAAAAAAAAoH5A"
+				],
+				[
+					287,
+					1,
+					"left_delete",
+					null,
+					"AQAAABViAAAAAAAAFWIAAAAAAAB7AAAAewogICAgICAgICAgICAgICAgICAgICAgICBvcmlnaW4gID0gc3Bhd25fcG9zaXRpb24sCiAgICAgICAgICAgICAgICAgICAgICAgIHNpemUgICAgPSAxLAogICAgICAgICAgICAgICAgICAgICAgICB2YXJpYW50ID0g",
+					"AQAAAAAAAAABAAAAkGIAAAAAAAAVYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					292,
+					1,
+					"left_delete",
+					null,
+					"AQAAADpiAAAAAAAAOmIAAAAAAAABAAAAfQ",
+					"AQAAAAAAAAABAAAAO2IAAAAAAAA7YgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					293,
+					1,
+					"cut",
+					null,
+					"AQAAACZiAAAAAAAAJmIAAAAAAAAVAAAAICAgICAgICAgICAgICAgICAgICAK",
+					"AQAAAAAAAAABAAAAOmIAAAAAAAA6YgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					299,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAEJiAAAAAAAAQ2IAAAAAAAAAAAAAQ2IAAAAAAABTYgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQmIAAAAAAABCYgAAAAAAAAAAAAAA4GxA"
+				],
+				[
+					300,
+					1,
+					"paste",
+					null,
+					"AQAAAENiAAAAAAAAmmIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAU2IAAAAAAABTYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					309,
+					1,
+					"left_delete",
+					null,
+					"AQAAAIliAAAAAAAAiWIAAAAAAADKAAAAUGxhdGZvcm1fQm94IHt9LAogICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgYXBwZW5kKCZzY2VuZS5wbGF0Zm9ybXMsIHsKICAgICAgICAgICAgICAgICAgICAgICAgb3JpZ2luICA9IHNwYXduX3Bvc2l0aW9uLAogICAgICAgICAgICAgICAgICAgICAgICBzaXplICAgID0gMSwKICAgICAgICAgICAgICAgICAgICAgICAgdmFyaWFudCA9IA",
+					"AQAAAAAAAAABAAAAU2MAAAAAAACJYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					310,
+					1,
+					"insert",
+					{
+						"characters": "Pl"
+					},
+					"AgAAAIliAAAAAAAAimIAAAAAAAAAAAAAimIAAAAAAACLYgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAiWIAAAAAAACJYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					311,
+					2,
+					"left_delete",
+					null,
+					"AgAAAIpiAAAAAAAAimIAAAAAAAABAAAAbIliAAAAAAAAiWIAAAAAAAABAAAAUA",
+					"AQAAAAAAAAABAAAAi2IAAAAAAACLYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					316,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJliAAAAAAAAmWIAAAAAAABiAAAACiAgICAgICAgICAgICAgICAgICAgICAgICAgICBjb3JuZXIgPSAuQm90dG9tX0xlZnQsCiAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICA",
+					"AQAAAAAAAAABAAAAmWIAAAAAAAD7YgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					318,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJpiAAAAAAAAmmIAAAAAAAABAAAAKQ",
+					"AQAAAAAAAAABAAAAm2IAAAAAAACbYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					320,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJdiAAAAAAAAl2IAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAmGIAAAAAAACYYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					323,
+					1,
+					"left_delete",
+					null,
+					"AQAAACFiAAAAAAAAIWIAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAImIAAAAAAAAiYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					328,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAJhiAAAAAAAAmWIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAmGIAAAAAAACYYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					334,
+					1,
+					"unindent",
+					null,
+					"BAAAALRhAAAAAAAAtGEAAAAAAAAEAAAAICAgIMthAAAAAAAAy2EAAAAAAAAEAAAAICAgIB1iAAAAAAAAHWIAAAAAAAAEAAAAICAgIDZiAAAAAAAANmIAAAAAAAAEAAAAICAgIA",
+					"AQAAAAAAAAABAAAAzmEAAAAAAABiYgAAAAAAAAAAAAAAAGxA"
+				],
+				[
+					341,
+					1,
+					"insert",
+					{
+						"characters": "d"
+					},
+					"AQAAACBhAAAAAAAAIWEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAIGEAAAAAAAAgYQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					348,
+					1,
+					"cut",
+					null,
+					"AQAAAItiAAAAAAAAi2IAAAAAAAAOAAAAICAgICAgICAgICAgfQo",
+					"AQAAAAAAAAABAAAAmGIAAAAAAACYYgAAAAAAAAAAAAAAQFpA"
+				],
+				[
+					351,
+					1,
+					"left_delete",
+					null,
+					"AQAAAIliAAAAAAAAiWIAAAAAAAABAAAALA",
+					"AQAAAAAAAAABAAAAimIAAAAAAACKYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					353,
+					1,
+					"left_delete",
+					null,
+					"AQAAABxiAAAAAAAAHGIAAAAAAAABAAAALA",
+					"AQAAAAAAAAABAAAAHWIAAAAAAAAdYgAAAAAAAAAAAAAA8IFA"
+				],
+				[
+					364,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAJFiAAAAAAAAkmIAAAAAAAAAAAAAkmIAAAAAAACaYgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAkWIAAAAAAACRYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					366,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AQAAAJFiAAAAAAAAlWIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAkWIAAAAAAACRYgAAAAAAAAAAAAAAAExA"
+				],
+				[
+					367,
+					1,
+					"insert_snippet",
+					{
+						"contents": "[$0]"
+					},
+					"AQAAAJViAAAAAAAAl2IAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAlWIAAAAAAACVYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					368,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Delete Left Right.sublime-macro"
+					},
+					"AgAAAJViAAAAAAAAlWIAAAAAAAABAAAAW5ViAAAAAAAAlWIAAAAAAAABAAAAXQ",
+					"AQAAAAAAAAABAAAAlmIAAAAAAACWYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					369,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAAJViAAAAAAAAl2IAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAlWIAAAAAAACVYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					370,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Delete Left Right.sublime-macro"
+					},
+					"AgAAAJViAAAAAAAAlWIAAAAAAAABAAAAe5ViAAAAAAAAlWIAAAAAAAABAAAAfQ",
+					"AQAAAAAAAAABAAAAlmIAAAAAAACWYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					371,
+					1,
+					"insert",
+					{
+						"characters": "}"
+					},
+					"AQAAAJViAAAAAAAAlmIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAlWIAAAAAAACVYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					379,
+					1,
+					"insert",
+					{
+						"characters": ".?"
+					},
+					"AgAAAAJiAAAAAAAAA2IAAAAAAAAAAAAAA2IAAAAAAAAEYgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAmIAAAAAAAACYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					382,
+					1,
+					"insert",
+					{
+						"characters": ".?"
+					},
+					"AgAAAG5iAAAAAAAAb2IAAAAAAAAAAAAAb2IAAAAAAABwYgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbmIAAAAAAABuYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					385,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAJpiAAAAAAAAm2IAAAAAAAAAAAAAm2IAAAAAAACnYgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAmmIAAAAAAACaYgAAAAAAAAAAAAAAgHhA"
+				],
+				[
+					388,
+					1,
+					"insert",
+					{
+						"characters": "push"
+					},
+					"BAAAAKdiAAAAAAAAqGIAAAAAAAAAAAAAqGIAAAAAAACpYgAAAAAAAAAAAACpYgAAAAAAAKpiAAAAAAAAAAAAAKpiAAAAAAAAq2IAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAp2IAAAAAAACnYgAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					391,
+					1,
+					"insert",
+					{
+						"characters": "_"
+					},
+					"AQAAAKtiAAAAAAAArGIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAq2IAAAAAAACrYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					392,
+					1,
+					"insert_completion",
+					{
+						"completion": "push_snapshot",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "push_snapshot"
+					},
+					"AgAAAKdiAAAAAAAAp2IAAAAAAAAFAAAAcHVzaF+nYgAAAAAAALRiAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAArGIAAAAAAACsYgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					393,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAALRiAAAAAAAAtWIAAAAAAAAAAAAAtWIAAAAAAAC2YgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtGIAAAAAAAC0YgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					394,
+					1,
+					"insert",
+					{
+						"characters": " true"
+					},
+					"BQAAALZiAAAAAAAAt2IAAAAAAAAAAAAAt2IAAAAAAAC4YgAAAAAAAAAAAAC4YgAAAAAAALliAAAAAAAAAAAAALliAAAAAAAAumIAAAAAAAAAAAAAumIAAAAAAAC7YgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtmIAAAAAAAC2YgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					395,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAALtiAAAAAAAAvGIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAu2IAAAAAAAC7YgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					396,
+					1,
+					"left_delete",
+					null,
+					"AQAAALtiAAAAAAAAu2IAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAvGIAAAAAAAC8YgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					451,
+					1,
+					"insert",
+					{
+						"characters": "\n\nedito"
+					},
+					"BwAAAISwAAAAAAAAhbAAAAAAAAAAAAAAhbAAAAAAAACGsAAAAAAAAAAAAACGsAAAAAAAAIewAAAAAAAAAAAAAIewAAAAAAAAiLAAAAAAAAAAAAAAiLAAAAAAAACJsAAAAAAAAAAAAACJsAAAAAAAAIqwAAAAAAAAAAAAAIqwAAAAAAAAi7AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhLAAAAAAAACEsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					452,
+					1,
+					"insert",
+					{
+						"characters": "r"
+					},
+					"AQAAAIuwAAAAAAAAjLAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAi7AAAAAAAACLsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					453,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAIywAAAAAAAAjbAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjLAAAAAAAACMsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					454,
+					1,
+					"left_delete",
+					null,
+					"AQAAAIywAAAAAAAAjLAAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAjbAAAAAAAACNsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					455,
+					1,
+					"insert",
+					{
+						"characters": "_"
+					},
+					"AQAAAIywAAAAAAAAjbAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjLAAAAAAAACMsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					456,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAI2wAAAAAAAAjrAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjbAAAAAAAACNsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					457,
+					1,
+					"left_delete",
+					null,
+					"AQAAAI2wAAAAAAAAjbAAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAjrAAAAAAAACOsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					458,
+					1,
+					"insert",
+					{
+						"characters": "load_p"
+					},
+					"BgAAAI2wAAAAAAAAjrAAAAAAAAAAAAAAjrAAAAAAAACPsAAAAAAAAAAAAACPsAAAAAAAAJCwAAAAAAAAAAAAAJCwAAAAAAAAkbAAAAAAAAAAAAAAkbAAAAAAAACSsAAAAAAAAAAAAACSsAAAAAAAAJOwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjbAAAAAAAACNsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					459,
+					1,
+					"insert",
+					{
+						"characters": "latforms"
+					},
+					"CAAAAJOwAAAAAAAAlLAAAAAAAAAAAAAAlLAAAAAAAACVsAAAAAAAAAAAAACVsAAAAAAAAJawAAAAAAAAAAAAAJawAAAAAAAAl7AAAAAAAAAAAAAAl7AAAAAAAACYsAAAAAAAAAAAAACYsAAAAAAAAJmwAAAAAAAAAAAAAJmwAAAAAAAAmrAAAAAAAAAAAAAAmrAAAAAAAACbsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAk7AAAAAAAACTsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					460,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAJuwAAAAAAAAnLAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAm7AAAAAAAACbsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					472,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJKwAAAAAAAAkrAAAAAAAAAKAAAAcGxhdGZvcm1zIA",
+					"AQAAAAAAAAABAAAAnLAAAAAAAACSsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					473,
+					1,
+					"insert",
+					{
+						"characters": "map0s"
+					},
+					"BQAAAJKwAAAAAAAAk7AAAAAAAAAAAAAAk7AAAAAAAACUsAAAAAAAAAAAAACUsAAAAAAAAJWwAAAAAAAAAAAAAJWwAAAAAAAAlrAAAAAAAAAAAAAAlrAAAAAAAACXsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAkrAAAAAAAACSsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					474,
+					2,
+					"left_delete",
+					null,
+					"AgAAAJawAAAAAAAAlrAAAAAAAAABAAAAc5WwAAAAAAAAlbAAAAAAAAABAAAAMA",
+					"AQAAAAAAAAABAAAAl7AAAAAAAACXsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					475,
+					1,
+					"insert",
+					{
+						"characters": "_sc"
+					},
+					"AwAAAJWwAAAAAAAAlrAAAAAAAAAAAAAAlrAAAAAAAACXsAAAAAAAAAAAAACXsAAAAAAAAJiwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAlbAAAAAAAACVsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					476,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJewAAAAAAAAl7AAAAAAAAABAAAAYw",
+					"AQAAAAAAAAABAAAAmLAAAAAAAACYsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					477,
+					1,
+					"insert",
+					{
+						"characters": "ave"
+					},
+					"AwAAAJewAAAAAAAAmLAAAAAAAAAAAAAAmLAAAAAAAACZsAAAAAAAAAAAAACZsAAAAAAAAJqwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAl7AAAAAAAACXsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					478,
+					1,
+					"insert",
+					{
+						"characters": "  "
+					},
+					"AgAAAJqwAAAAAAAAm7AAAAAAAAAAAAAAm7AAAAAAAACcsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAmrAAAAAAAACasAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					479,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJuwAAAAAAAAm7AAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAnLAAAAAAAACcsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					480,
+					1,
+					"insert",
+					{
+						"characters": "->"
+					},
+					"AgAAAJuwAAAAAAAAnLAAAAAAAAAAAAAAnLAAAAAAAACdsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAm7AAAAAAAACbsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					481,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAJ2wAAAAAAAAnrAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnbAAAAAAAACdsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					482,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAAJ6wAAAAAAAAoLAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnrAAAAAAAACesAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					483,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"AwAAAJ+wAAAAAAAAoLAAAAAAAAAAAAAAoLAAAAAAAAChsAAAAAAAAAAAAACgsAAAAAAAAKSwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAn7AAAAAAAACfsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					487,
+					1,
+					"insert",
+					{
+						"characters": "()"
+					},
+					"AwAAAJ6wAAAAAAAAn7AAAAAAAAAAAAAAobAAAAAAAAChsAAAAAAAAAQAAAAgICAgn7AAAAAAAACgsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnrAAAAAAAACesAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					489,
+					1,
+					"insert",
+					{
+						"characters": "ok"
+					},
+					"AgAAAJ+wAAAAAAAAoLAAAAAAAAAAAAAAoLAAAAAAAAChsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAn7AAAAAAAACfsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					490,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKGwAAAAAAAAorAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAobAAAAAAAAChsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					491,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKGwAAAAAAAAobAAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAorAAAAAAAACisAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					492,
+					1,
+					"insert",
+					{
+						"characters": ":"
+					},
+					"AQAAAKGwAAAAAAAAorAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAobAAAAAAAAChsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					493,
+					1,
+					"insert",
+					{
+						"characters": " bool"
+					},
+					"BQAAAKKwAAAAAAAAo7AAAAAAAAAAAAAAo7AAAAAAAACksAAAAAAAAAAAAACksAAAAAAAAKWwAAAAAAAAAAAAAKWwAAAAAAAAprAAAAAAAAAAAAAAprAAAAAAAACnsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorAAAAAAAACisAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					494,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKewAAAAAAAAqLAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAp7AAAAAAAACnsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					496,
+					1,
+					"insert",
+					{
+						"characters": "::"
+					},
+					"AgAAAJuwAAAAAAAAnLAAAAAAAAAAAAAAnLAAAAAAAACdsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAm7AAAAAAAACbsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					497,
+					1,
+					"insert",
+					{
+						"characters": " proc"
+					},
+					"BQAAAJ2wAAAAAAAAnrAAAAAAAAAAAAAAnrAAAAAAAACfsAAAAAAAAAAAAACfsAAAAAAAAKCwAAAAAAAAAAAAAKCwAAAAAAAAobAAAAAAAAAAAAAAobAAAAAAAACisAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnbAAAAAAAACdsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					498,
+					1,
+					"insert",
+					{
+						"characters": " 9"
+					},
+					"AgAAAKKwAAAAAAAAo7AAAAAAAAAAAAAAo7AAAAAAAACksAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorAAAAAAAACisAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					499,
+					2,
+					"left_delete",
+					null,
+					"AgAAAKOwAAAAAAAAo7AAAAAAAAABAAAAOaKwAAAAAAAAorAAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAApLAAAAAAAACksAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					500,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKKwAAAAAAAAo7AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorAAAAAAAACisAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					501,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKKwAAAAAAAAorAAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAo7AAAAAAAACjsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					502,
+					1,
+					"insert",
+					{
+						"characters": "()"
+					},
+					"AgAAAKKwAAAAAAAAo7AAAAAAAAAAAAAAo7AAAAAAAACksAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorAAAAAAAACisAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					503,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKSwAAAAAAAApbAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAApLAAAAAAAACksAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					508,
+					1,
+					"insert",
+					{
+						"characters": "sce"
+					},
+					"AwAAAKOwAAAAAAAApLAAAAAAAAAAAAAApLAAAAAAAAClsAAAAAAAAAAAAAClsAAAAAAAAKawAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAo7AAAAAAAACjsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					509,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAAKOwAAAAAAAAo7AAAAAAAAADAAAAc2Nlo7AAAAAAAACosAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAprAAAAAAAACmsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					510,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKiwAAAAAAAAqbAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqLAAAAAAAACosAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					511,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKiwAAAAAAAAqLAAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAqbAAAAAAAACpsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					512,
+					1,
+					"insert",
+					{
+						"characters": ":"
+					},
+					"AQAAAKiwAAAAAAAAqbAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqLAAAAAAAACosAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					513,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKmwAAAAAAAAqrAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqbAAAAAAAACpsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					514,
+					2,
+					"left_delete",
+					null,
+					"AgAAAKmwAAAAAAAAqbAAAAAAAAABAAAAIKiwAAAAAAAAqLAAAAAAAAABAAAAOg",
+					"AQAAAAAAAAABAAAAqrAAAAAAAACqsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					515,
+					1,
+					"insert",
+					{
+						"characters": " :"
+					},
+					"AgAAAKiwAAAAAAAAqbAAAAAAAAAAAAAAqbAAAAAAAACqsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqLAAAAAAAACosAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					516,
+					1,
+					"insert",
+					{
+						"characters": " ^Sce"
+					},
+					"BQAAAKqwAAAAAAAAq7AAAAAAAAAAAAAAq7AAAAAAAACssAAAAAAAAAAAAACssAAAAAAAAK2wAAAAAAAAAAAAAK2wAAAAAAAArrAAAAAAAAAAAAAArrAAAAAAAACvsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqrAAAAAAAACqsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					517,
+					1,
+					"insert_completion",
+					{
+						"completion": "Scene_Editor",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "Scene_Editor"
+					},
+					"AgAAAKywAAAAAAAArLAAAAAAAAADAAAAU2NlrLAAAAAAAAC4sAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAr7AAAAAAAACvsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					518,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAALiwAAAAAAAAubAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuLAAAAAAAAC4sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					519,
+					1,
+					"insert",
+					{
+						"characters": " ctx"
+					},
+					"BAAAALmwAAAAAAAAurAAAAAAAAAAAAAAurAAAAAAAAC7sAAAAAAAAAAAAAC7sAAAAAAAALywAAAAAAAAAAAAALywAAAAAAAAvbAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAubAAAAAAAAC5sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					520,
+					1,
+					"insert",
+					{
+						"characters": " :"
+					},
+					"AgAAAL2wAAAAAAAAvrAAAAAAAAAAAAAAvrAAAAAAAAC/sAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvbAAAAAAAAC9sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					521,
+					1,
+					"insert",
+					{
+						"characters": " C"
+					},
+					"AgAAAL+wAAAAAAAAwLAAAAAAAAAAAAAAwLAAAAAAAADBsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAv7AAAAAAAAC/sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					522,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMCwAAAAAAAAwLAAAAAAAAABAAAAQw",
+					"AQAAAAAAAAABAAAAwbAAAAAAAADBsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					523,
+					1,
+					"insert",
+					{
+						"characters": "Ga"
+					},
+					"AgAAAMCwAAAAAAAAwbAAAAAAAAAAAAAAwbAAAAAAAADCsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwLAAAAAAAADAsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					524,
+					1,
+					"insert_completion",
+					{
+						"completion": "Game_Context",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "Game_Context"
+					},
+					"AgAAAMCwAAAAAAAAwLAAAAAAAAACAAAAR2HAsAAAAAAAAMywAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwrAAAAAAAADCsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					525,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAMywAAAAAAAAzbAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzLAAAAAAAADMsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					526,
+					1,
+					"insert",
+					{
+						"characters": " a"
+					},
+					"AgAAAM2wAAAAAAAAzrAAAAAAAAAAAAAAzrAAAAAAAADPsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzbAAAAAAAADNsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					527,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAM6wAAAAAAAAzrAAAAAAAAABAAAAYc6wAAAAAAAA17AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAz7AAAAAAAADPsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					528,
+					1,
+					"insert",
+					{
+						"characters": " :="
+					},
+					"AwAAANewAAAAAAAA2LAAAAAAAAAAAAAA2LAAAAAAAADZsAAAAAAAAAAAAADZsAAAAAAAANqwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA17AAAAAAAADXsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					529,
+					1,
+					"insert",
+					{
+						"characters": " con"
+					},
+					"BAAAANqwAAAAAAAA27AAAAAAAAAAAAAA27AAAAAAAADcsAAAAAAAAAAAAADcsAAAAAAAAN2wAAAAAAAAAAAAAN2wAAAAAAAA3rAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA2rAAAAAAAADasAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					530,
+					1,
+					"insert_completion",
+					{
+						"completion": "context",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "context"
+					},
+					"AgAAANuwAAAAAAAA27AAAAAAAAADAAAAY29u27AAAAAAAADisAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA3rAAAAAAAADesAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					531,
+					1,
+					"insert",
+					{
+						"characters": ".a"
+					},
+					"AgAAAOKwAAAAAAAA47AAAAAAAAAAAAAA47AAAAAAAADksAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4rAAAAAAAADisAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					532,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOOwAAAAAAAA47AAAAAAAAABAAAAYQ",
+					"AQAAAAAAAAABAAAA5LAAAAAAAADksAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					533,
+					1,
+					"insert",
+					{
+						"characters": "tr"
+					},
+					"AgAAAOOwAAAAAAAA5LAAAAAAAAAAAAAA5LAAAAAAAADlsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA47AAAAAAAADjsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					534,
+					1,
+					"insert_completion",
+					{
+						"completion": "temp_allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "temp_allocator"
+					},
+					"AgAAAOOwAAAAAAAA47AAAAAAAAACAAAAdHLjsAAAAAAAAPGwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5bAAAAAAAADlsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					544,
+					1,
+					"left_delete",
+					null,
+					"AQAAALa1AAAAAAAAtrUAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAAt7UAAAAAAAC3tQAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					553,
+					1,
+					"reindent",
+					null,
+					"AQAAAAOxAAAAAAAAB7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAA7EAAAAAAAADsQAAAAAAAAAAAAAAADxA"
+				],
+				[
+					554,
+					1,
+					"paste",
+					null,
+					"AQAAAAexAAAAAAAAP7UAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAB7EAAAAAAAAHsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					572,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AgAAAEG1AAAAAAAAQrUAAAAAAAAAAAAAQrUAAAAAAABDtQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQbUAAAAAAABBtQAAAAAAAAAAAAAAgGFA"
+				],
+				[
+					576,
+					1,
+					"insert",
+					{
+						"characters": "editor_unlo"
+					},
+					"CwAAAEO1AAAAAAAARLUAAAAAAAAAAAAARLUAAAAAAABFtQAAAAAAAAAAAABFtQAAAAAAAEa1AAAAAAAAAAAAAEa1AAAAAAAAR7UAAAAAAAAAAAAAR7UAAAAAAABItQAAAAAAAAAAAABItQAAAAAAAEm1AAAAAAAAAAAAAEm1AAAAAAAASrUAAAAAAAAAAAAASrUAAAAAAABLtQAAAAAAAAAAAABLtQAAAAAAAEy1AAAAAAAAAAAAAEy1AAAAAAAATbUAAAAAAAAAAAAATbUAAAAAAABOtQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQ7UAAAAAAABDtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					577,
+					1,
+					"insert",
+					{
+						"characters": "d"
+					},
+					"AQAAAE61AAAAAAAAT7UAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATrUAAAAAAABOtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					578,
+					1,
+					"left_delete",
+					null,
+					"AQAAAE61AAAAAAAATrUAAAAAAAABAAAAZA",
+					"AQAAAAAAAAABAAAAT7UAAAAAAABPtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					579,
+					1,
+					"insert",
+					{
+						"characters": "ad_map"
+					},
+					"BgAAAE61AAAAAAAAT7UAAAAAAAAAAAAAT7UAAAAAAABQtQAAAAAAAAAAAABQtQAAAAAAAFG1AAAAAAAAAAAAAFG1AAAAAAAAUrUAAAAAAAAAAAAAUrUAAAAAAABTtQAAAAAAAAAAAABTtQAAAAAAAFS1AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATrUAAAAAAABOtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					580,
+					1,
+					"insert",
+					{
+						"characters": "_save"
+					},
+					"BQAAAFS1AAAAAAAAVbUAAAAAAAAAAAAAVbUAAAAAAABWtQAAAAAAAAAAAABWtQAAAAAAAFe1AAAAAAAAAAAAAFe1AAAAAAAAWLUAAAAAAAAAAAAAWLUAAAAAAABZtQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAVLUAAAAAAABUtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					581,
+					1,
+					"insert",
+					{
+						"characters": " ::"
+					},
+					"AwAAAFm1AAAAAAAAWrUAAAAAAAAAAAAAWrUAAAAAAABbtQAAAAAAAAAAAABbtQAAAAAAAFy1AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAWbUAAAAAAABZtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					582,
+					1,
+					"insert",
+					{
+						"characters": " proc"
+					},
+					"BQAAAFy1AAAAAAAAXbUAAAAAAAAAAAAAXbUAAAAAAABetQAAAAAAAAAAAABetQAAAAAAAF+1AAAAAAAAAAAAAF+1AAAAAAAAYLUAAAAAAAAAAAAAYLUAAAAAAABhtQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXLUAAAAAAABctQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					583,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAGG1AAAAAAAAYrUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAYbUAAAAAAABhtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					584,
+					1,
+					"left_delete",
+					null,
+					"AQAAAGG1AAAAAAAAYbUAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAYrUAAAAAAABitQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					585,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAGG1AAAAAAAAY7UAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAYbUAAAAAAABhtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					586,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAGK1AAAAAAAAY7UAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAYrUAAAAAAABitQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					587,
+					1,
+					"left_delete",
+					null,
+					"AQAAAGK1AAAAAAAAYrUAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAY7UAAAAAAABjtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					589,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAGO1AAAAAAAAZLUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAY7UAAAAAAABjtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					590,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAAGS1AAAAAAAAZrUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAZLUAAAAAAABktQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					591,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"AwAAAGW1AAAAAAAAZrUAAAAAAAAAAAAAZrUAAAAAAABntQAAAAAAAAAAAABmtQAAAAAAAGq1AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAZbUAAAAAAABltQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					604,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEK1AAAAAAAAQrUAAAAAAAArAAAACmVkaXRvcl91bmxvYWRfbWFwX3NhdmUgOjogcHJvYygpIHsKICAgIAp9Cg",
+					"AQAAAAAAAAABAAAAbbUAAAAAAABCtQAAAAAAAAAAAAAAADxA"
+				],
+				[
+					632,
+					1,
+					"insert",
+					{
+						"characters": ":="
+					},
+					"BAAAAEO1AAAAAAAARLUAAAAAAAAAAAAAih4AAAAAAACLHgAAAAAAAAAAAABFtQAAAAAAAEa1AAAAAAAAAAAAAIseAAAAAAAAjB4AAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAih4AAAAAAACKHgAAAAAAAAAAAAAAAPC/Q7UAAAAAAABDtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					633,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AgAAAEe1AAAAAAAASLUAAAAAAAAAAAAAjB4AAAAAAACNHgAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAjB4AAAAAAACMHgAAAAAAAAAAAAAAAPC/R7UAAAAAAABHtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					635,
+					1,
+					"insert",
+					{
+						"characters": "ok"
+					},
+					"BAAAAEa1AAAAAAAAR7UAAAAAAAAAAAAAih4AAAAAAACLHgAAAAAAAAAAAABItQAAAAAAAEm1AAAAAAAAAAAAAIseAAAAAAAAjB4AAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAih4AAAAAAACKHgAAAAAAAAAAAAAAAPC/RrUAAAAAAABGtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					636,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AgAAAEq1AAAAAAAAS7UAAAAAAAAAAAAAjB4AAAAAAACNHgAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAjB4AAAAAAACMHgAAAAAAAAAAAAAAAPC/SrUAAAAAAABKtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					639,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AwAAAMi1AAAAAAAAybUAAAAAAAAAAAAAtB4AAAAAAAC1HgAAAAAAAAAAAAC1HgAAAAAAAL0eAAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAtB4AAAAAAAC0HgAAAAAAAAAAAAAAAPC/yLUAAAAAAADItQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					641,
+					1,
+					"insert",
+					{
+						"characters": "if"
+					},
+					"BAAAANG1AAAAAAAA0rUAAAAAAAAAAAAAtB4AAAAAAAC1HgAAAAAAAAAAAADTtQAAAAAAANS1AAAAAAAAAAAAALUeAAAAAAAAth4AAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAtB4AAAAAAAC0HgAAAAAAAAAAAAAAAExA0bUAAAAAAADRtQAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					649,
+					1,
+					"insert",
+					{
+						"characters": " !ok"
+					},
+					"CAAAANW1AAAAAAAA1rUAAAAAAAAAAAAAth4AAAAAAAC3HgAAAAAAAAAAAADXtQAAAAAAANi1AAAAAAAAAAAAALceAAAAAAAAuB4AAAAAAAAAAAAA2bUAAAAAAADatQAAAAAAAAAAAAC4HgAAAAAAALkeAAAAAAAAAAAAANu1AAAAAAAA3LUAAAAAAAAAAAAAuR4AAAAAAAC6HgAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAth4AAAAAAAC2HgAAAAAAAAAAAAAAgFhA1bUAAAAAAADVtQAAAAAAAAAAAAAAAEVA"
+				],
+				[
+					650,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AgAAAN21AAAAAAAA3rUAAAAAAAAAAAAAuh4AAAAAAAC7HgAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAuh4AAAAAAAC6HgAAAAAAAAAAAAAAAPC/3bUAAAAAAADdtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					651,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AgAAALseAAAAAAAAvR4AAAAAAAAAAAAA4bUAAAAAAADjtQAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAux4AAAAAAAC7HgAAAAAAAAAAAAAAAPC/37UAAAAAAADftQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					655,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"CQAAAOK1AAAAAAAA47UAAAAAAAAAAAAAvB4AAAAAAAC9HgAAAAAAAAAAAAC9HgAAAAAAAMUeAAAAAAAAAAAAAOy1AAAAAAAA7bUAAAAAAAAAAAAAxR4AAAAAAADGHgAAAAAAAAAAAADGHgAAAAAAAM4eAAAAAAAAAAAAAL0eAAAAAAAAvR4AAAAAAAAIAAAAICAgICAgICC9HgAAAAAAAMkeAAAAAAAAAAAAAPm1AAAAAAAA/bUAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAvB4AAAAAAAC8HgAAAAAAAAAAAAAAAPC/4rUAAAAAAADitQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					662,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"BAAAANMeAAAAAAAA1B4AAAAAAAAAAAAA1B4AAAAAAADcHgAAAAAAAAAAAAACtgAAAAAAAAK2AAAAAAAABAAAACAgICC9HgAAAAAAAL0eAAAAAAAADAAAACAgICAgICAgICAgIA",
+					"AQAAAAAAAAABAAAA0x4AAAAAAADTHgAAAAAAAAAAAAAAgFFA"
+				],
+				[
+					670,
+					1,
+					"reindent",
+					null,
+					"AQAAAL0eAAAAAAAAyR4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvR4AAAAAAAC9HgAAAAAAAAAAAAAAgFhA"
+				],
+				[
+					671,
+					1,
+					"insert",
+					{
+						"characters": "ediotr_Loa"
+					},
+					"CwAAAMkeAAAAAAAAyh4AAAAAAAAAAAAA1R4AAAAAAADVHgAAAAAAAAgAAAAgICAgICAgIMoeAAAAAAAAyx4AAAAAAAAAAAAAyx4AAAAAAADMHgAAAAAAAAAAAADMHgAAAAAAAM0eAAAAAAAAAAAAAM0eAAAAAAAAzh4AAAAAAAAAAAAAzh4AAAAAAADPHgAAAAAAAAAAAADPHgAAAAAAANAeAAAAAAAAAAAAANAeAAAAAAAA0R4AAAAAAAAAAAAA0R4AAAAAAADSHgAAAAAAAAAAAADSHgAAAAAAANMeAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyR4AAAAAAADJHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					672,
+					3,
+					"left_delete",
+					null,
+					"AwAAANIeAAAAAAAA0h4AAAAAAAABAAAAYdEeAAAAAAAA0R4AAAAAAAABAAAAb9AeAAAAAAAA0B4AAAAAAAABAAAATA",
+					"AQAAAAAAAAABAAAA0x4AAAAAAADTHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					673,
+					1,
+					"insert",
+					{
+						"characters": "load_map"
+					},
+					"CAAAANAeAAAAAAAA0R4AAAAAAAAAAAAA0R4AAAAAAADSHgAAAAAAAAAAAADSHgAAAAAAANMeAAAAAAAAAAAAANMeAAAAAAAA1B4AAAAAAAAAAAAA1B4AAAAAAADVHgAAAAAAAAAAAADVHgAAAAAAANYeAAAAAAAAAAAAANYeAAAAAAAA1x4AAAAAAAAAAAAA1x4AAAAAAADYHgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA0B4AAAAAAADQHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					674,
+					1,
+					"insert",
+					{
+						"characters": "_default"
+					},
+					"CAAAANgeAAAAAAAA2R4AAAAAAAAAAAAA2R4AAAAAAADaHgAAAAAAAAAAAADaHgAAAAAAANseAAAAAAAAAAAAANseAAAAAAAA3B4AAAAAAAAAAAAA3B4AAAAAAADdHgAAAAAAAAAAAADdHgAAAAAAAN4eAAAAAAAAAAAAAN4eAAAAAAAA3x4AAAAAAAAAAAAA3x4AAAAAAADgHgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA2B4AAAAAAADYHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					675,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAOAeAAAAAAAA4R4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4B4AAAAAAADgHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					676,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOAeAAAAAAAA4B4AAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA4R4AAAAAAADhHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					677,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAOAeAAAAAAAA4h4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4B4AAAAAAADgHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					679,
+					4,
+					"left_delete",
+					null,
+					"BAAAANMeAAAAAAAA0x4AAAAAAAABAAAAZNIeAAAAAAAA0h4AAAAAAAABAAAAYdEeAAAAAAAA0R4AAAAAAAABAAAAb9AeAAAAAAAA0B4AAAAAAAABAAAAbA",
+					"AQAAAAAAAAABAAAA1B4AAAAAAADUHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					680,
+					1,
+					"insert",
+					{
+						"characters": "int"
+					},
+					"AwAAANAeAAAAAAAA0R4AAAAAAAAAAAAA0R4AAAAAAADSHgAAAAAAAAAAAADSHgAAAAAAANMeAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA0B4AAAAAAADQHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					681,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAANMeAAAAAAAA1B4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA0x4AAAAAAADTHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					682,
+					1,
+					"left_delete",
+					null,
+					"AQAAANMeAAAAAAAA0x4AAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA1B4AAAAAAADUHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					687,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAwfAAAAAAAADB8AAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAADR8AAAAAAAANHwAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					692,
+					2,
+					"left_delete",
+					null,
+					"AgAAAM0eAAAAAAAAzR4AAAAAAAABAAAAdMweAAAAAAAAzB4AAAAAAAABAAAAbw",
+					"AQAAAAAAAAABAAAAzh4AAAAAAADOHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					693,
+					1,
+					"insert",
+					{
+						"characters": "to"
+					},
+					"AgAAAMweAAAAAAAAzR4AAAAAAAAAAAAAzR4AAAAAAADOHgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzB4AAAAAAADMHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					700,
+					1,
+					"insert",
+					{
+						"characters": "map_loaded"
+					},
+					"CgAAALgeAAAAAAAAuR4AAAAAAAACAAAAb2u5HgAAAAAAALoeAAAAAAAAAAAAALoeAAAAAAAAux4AAAAAAAAAAAAAux4AAAAAAAC8HgAAAAAAAAAAAAC8HgAAAAAAAL0eAAAAAAAAAAAAAL0eAAAAAAAAvh4AAAAAAAAAAAAAvh4AAAAAAAC/HgAAAAAAAAAAAAC/HgAAAAAAAMAeAAAAAAAAAAAAAMAeAAAAAAAAwR4AAAAAAAAAAAAAwR4AAAAAAADCHgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuh4AAAAAAAC4HgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					706,
+					1,
+					"paste",
+					null,
+					"AQAAAIoeAAAAAAAAlB4AAAAAAAACAAAAb2s",
+					"AQAAAAAAAAABAAAAih4AAAAAAACMHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					713,
+					1,
+					"insert",
+					{
+						"characters": "\n\nedio"
+					},
+					"BgAAANqwAAAAAAAA27AAAAAAAAAAAAAA27AAAAAAAADcsAAAAAAAAAAAAADcsAAAAAAAAN2wAAAAAAAAAAAAAN2wAAAAAAAA3rAAAAAAAAAAAAAA3rAAAAAAAADfsAAAAAAAAAAAAADfsAAAAAAAAOCwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA2rAAAAAAAADasAAAAAAAAAAAAAAAQFpA"
+				],
+				[
+					714,
+					1,
+					"insert_completion",
+					{
+						"completion": "editor",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "editor"
+					},
+					"AgAAANywAAAAAAAA3LAAAAAAAAAEAAAAZWRpb9ywAAAAAAAA4rAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4LAAAAAAAADgsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					715,
+					1,
+					"insert",
+					{
+						"characters": "_init+"
+					},
+					"BgAAAOKwAAAAAAAA47AAAAAAAAAAAAAA47AAAAAAAADksAAAAAAAAAAAAADksAAAAAAAAOWwAAAAAAAAAAAAAOWwAAAAAAAA5rAAAAAAAAAAAAAA5rAAAAAAAADnsAAAAAAAAAAAAADnsAAAAAAAAOiwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4rAAAAAAAADisAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					716,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOewAAAAAAAA57AAAAAAAAABAAAAKw",
+					"AQAAAAAAAAABAAAA6LAAAAAAAADosAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					717,
+					1,
+					"insert",
+					{
+						"characters": "_map"
+					},
+					"BAAAAOewAAAAAAAA6LAAAAAAAAAAAAAA6LAAAAAAAADpsAAAAAAAAAAAAADpsAAAAAAAAOqwAAAAAAAAAAAAAOqwAAAAAAAA67AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA57AAAAAAAADnsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					718,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAOuwAAAAAAAA7LAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA67AAAAAAAADrsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					719,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOuwAAAAAAAA67AAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA7LAAAAAAAADssAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					720,
+					1,
+					"insert",
+					{
+						"characters": "_dega"
+					},
+					"BQAAAOuwAAAAAAAA7LAAAAAAAAAAAAAA7LAAAAAAAADtsAAAAAAAAAAAAADtsAAAAAAAAO6wAAAAAAAAAAAAAO6wAAAAAAAA77AAAAAAAAAAAAAA77AAAAAAAADwsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA67AAAAAAAADrsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					721,
+					2,
+					"left_delete",
+					null,
+					"AgAAAO+wAAAAAAAA77AAAAAAAAABAAAAYe6wAAAAAAAA7rAAAAAAAAABAAAAZw",
+					"AQAAAAAAAAABAAAA8LAAAAAAAADwsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					722,
+					1,
+					"insert",
+					{
+						"characters": "fault"
+					},
+					"BQAAAO6wAAAAAAAA77AAAAAAAAAAAAAA77AAAAAAAADwsAAAAAAAAAAAAADwsAAAAAAAAPGwAAAAAAAAAAAAAPGwAAAAAAAA8rAAAAAAAAAAAAAA8rAAAAAAAADzsAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7rAAAAAAAADusAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					723,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAPOwAAAAAAAA9LAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA87AAAAAAAADzsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					724,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPOwAAAAAAAA87AAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA9LAAAAAAAAD0sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					725,
+					1,
+					"insert",
+					{
+						"characters": " ::"
+					},
+					"AwAAAPOwAAAAAAAA9LAAAAAAAAAAAAAA9LAAAAAAAAD1sAAAAAAAAAAAAAD1sAAAAAAAAPawAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA87AAAAAAAADzsAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					726,
+					1,
+					"insert",
+					{
+						"characters": " proc"
+					},
+					"BQAAAPawAAAAAAAA97AAAAAAAAAAAAAA97AAAAAAAAD4sAAAAAAAAAAAAAD4sAAAAAAAAPmwAAAAAAAAAAAAAPmwAAAAAAAA+rAAAAAAAAAAAAAA+rAAAAAAAAD7sAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9rAAAAAAAAD2sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					727,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAPuwAAAAAAAA/LAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+7AAAAAAAAD7sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					728,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPuwAAAAAAAA+7AAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA/LAAAAAAAAD8sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					729,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAPuwAAAAAAAA/bAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+7AAAAAAAAD7sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					730,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAPywAAAAAAAA/bAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/LAAAAAAAAD8sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					731,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPywAAAAAAAA/LAAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA/bAAAAAAAAD9sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					732,
+					1,
+					"insert",
+					{
+						"characters": "sce"
+					},
+					"AwAAAPywAAAAAAAA/bAAAAAAAAAAAAAA/bAAAAAAAAD+sAAAAAAAAAAAAAD+sAAAAAAAAP+wAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/LAAAAAAAAD8sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					733,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAAPywAAAAAAAA/LAAAAAAAAADAAAAc2Nl/LAAAAAAAAABsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/7AAAAAAAAD/sAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					734,
+					1,
+					"insert",
+					{
+						"characters": " :"
+					},
+					"AgAAAAGxAAAAAAAAArEAAAAAAAAAAAAAArEAAAAAAAADsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAbEAAAAAAAABsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					735,
+					1,
+					"insert",
+					{
+						"characters": " ^Sce"
+					},
+					"BQAAAAOxAAAAAAAABLEAAAAAAAAAAAAABLEAAAAAAAAFsQAAAAAAAAAAAAAFsQAAAAAAAAaxAAAAAAAAAAAAAAaxAAAAAAAAB7EAAAAAAAAAAAAAB7EAAAAAAAAIsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAA7EAAAAAAAADsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					736,
+					1,
+					"insert_completion",
+					{
+						"completion": "Scene_Editor",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "Scene_Editor"
+					},
+					"AgAAAAWxAAAAAAAABbEAAAAAAAADAAAAU2NlBbEAAAAAAAARsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACLEAAAAAAAAIsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					737,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAABGxAAAAAAAAErEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAEbEAAAAAAAARsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					738,
+					1,
+					"left_delete",
+					null,
+					"AQAAABGxAAAAAAAAEbEAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAErEAAAAAAAASsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					740,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAABKxAAAAAAAAE7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAErEAAAAAAAASsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					741,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAABOxAAAAAAAAFbEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAE7EAAAAAAAATsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					742,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"AwAAABSxAAAAAAAAFbEAAAAAAAAAAAAAFbEAAAAAAAAWsQAAAAAAAAAAAAAVsQAAAAAAABmxAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFLEAAAAAAAAUsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					746,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AQAAABmxAAAAAAAAHbEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAGbEAAAAAAAAZsQAAAAAAAAAAAAAAADxA"
+				],
+				[
+					747,
+					1,
+					"delete_word",
+					{
+						"forward": false
+					},
+					"AQAAABWxAAAAAAAAFbEAAAAAAAAIAAAAICAgICAgICA",
+					"AQAAAAAAAAABAAAAHbEAAAAAAAAdsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					748,
+					1,
+					"paste",
+					null,
+					"AQAAABWxAAAAAAAAVbEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFbEAAAAAAAAVsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					750,
+					1,
+					"unindent",
+					null,
+					"AQAAABWxAAAAAAAAFbEAAAAAAAAEAAAAICAgIA",
+					"AQAAAAAAAAABAAAAFbEAAAAAAAAVsQAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					752,
+					1,
+					"left_delete",
+					null,
+					"AQAAAFCxAAAAAAAAULEAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAAUbEAAAAAAABRsQAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					760,
+					1,
+					"cut",
+					null,
+					"AQAAAPSxAAAAAAAA9LEAAAAAAABAAAAAICAgICAgICBmcmVlX2NhbWVyYV9pbml0X2RlZmF1bHQoJnNjZW5lLmZyZWVfY2FtLCBjdHgudmlld3BvcnQpCg",
+					"AQAAAAAAAAABAAAADLIAAAAAAAAMsgAAAAAAAAAAAAAAAGVA"
+				],
+				[
+					781,
+					1,
+					"left_delete",
+					null,
+					"AQAAANG1AAAAAAAA0bUAAAAAAACKAAAAb2sgOj0gZWRpdG9yX2xvYWRfbWFwIDo6IHByb2Moc2NlbmUgOiBeU2NlbmVfRWRpdG9yLCBjdHggOiBHYW1lX0NvbnRleHQsIGFsbG9jYXRvciA6PSBjb250ZXh0LnRlbXBfYWxsb2NhdG9yKSAtPiAob2sgOiBib29sKSB7CmlmICFvayB7Cgp9",
+					"AQAAAAAAAAABAAAA0bUAAAAAAABbtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					810,
+					1,
+					"left_delete",
+					null,
+					"AQAAANCxAAAAAAAA0LEAAAAAAAABBAAACiAgICBpZiAhb3MuZXhpc3RzKE1BUF9GSUxFX1BBVEgpIHsKICAgICAgICByZXR1cm4KICAgIH0KCiAgICBtYXBfZGF0YSwgZXJyIDo9IG9zLnJlYWRfZW50aXJlX2ZpbGUoTUFQX0ZJTEVfUEFUSCwgYWxsb2NhdG9yID0gYWxsb2NhdG9yKQogICAgZGVmZXIgZGVsZXRlKG1hcF9kYXRhLCBhbGxvY2F0b3IgPSBhbGxvY2F0b3IpCgogICAgaWYgZXJyICE9IG5pbCB7CiAgICAgICAgZm10LmVwcmludGZsbigiQ2Fubm90IHJlYWQgbWFwIGZpbGUhIikKICAgICAgICByZXR1cm4KICAgIH0KCiAgICBoZWFkZXIgOj0gY2FzdCheRWRpdG9yX01hcF9TYXZlX0hlYWRlcilyYXdfZGF0YShtYXBfZGF0YSkKCiAgICBpZiBoZWFkZXIubWFnaWMgIT0gTUFQX1NBVkVfTUFHSUMgewogICAgICAgIGZtdC5lcHJpbnRmbG4oIkluY29ycmVjdCBtYWdpYyEiKQogICAgICAgIHJldHVybgogICAgfQoKICAgIGlmIGhlYWRlci52ZXJzaW9uICE9IE1BUF9TQVZFX1ZFUlNJT04gewogICAgICAgIGZtdC5lcHJpbnRmbG4oIkluY29ycmVjdCB2ZXJzaW9uISIpCiAgICAgICAgcmV0dXJuCiAgICB9CgogICAgbWFwX3NhdmUgOj0gRWRpdG9yX01hcF9TYXZlIHsKICAgICAgICBmcmVlX2NhbSAgPSBoZWFkZXIuZnJlZV9jYW0sCiAgICAgICAgcGxhdGZvcm1zID0gc2xpY2UucmVpbnRlcnByZXQoCiAgICAgICAgICAgIFtdUGxhdGZvcm0sCiAgICAgICAgICAgIG1hcF9kYXRhW2hlYWRlci5wbGF0Zm9ybXMub2Zmc2V0Ol1bOmhlYWRlci5wbGF0Zm9ybXMubGVuZ3RoXSwKICAgICAgICApLAogICAgICAgIHNlbGVjdGlvbiA9IHsKICAgICAgICAgICAgc2V0ICAgID0gc2xpY2UucmVpbnRlcnByZXQoCiAgICAgICAgICAgICAgICBbXWkzMiwKICAgICAgICAgICAgICAgIG1hcF9kYXRhW2hlYWRlci5zZWxlY3Rpb24uc2V0Lm9mZnNldDpdWzpoZWFkZXIuc2VsZWN0aW9uLnNldC5sZW5ndGhdLAogICAgICAgICAgICApLAogICAgICAgICAgICBsZWFkZXIgPSBoZWFkZXIuc2VsZWN0aW9uLmxlYWRlciwgCiAgICAgICAgfQogICAgfQp9Cgo",
+					"AQAAAAAAAAABAAAA0LEAAAAAAADRtQAAAAAAAAAAAAAAIItA"
+				],
+				[
+					816,
+					1,
+					"left_delete",
+					null,
+					"AQAAAGOxAAAAAAAAY7EAAAAAAAAFAAAAX3NhdmU",
+					"AQAAAAAAAAABAAAAY7EAAAAAAABosQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					820,
+					1,
+					"cut",
+					null,
+					"AQAAAO+xAAAAAAAA77EAAAAAAABAAAAAICAgICAgICBmcmVlX2NhbWVyYV9pbml0X2RlZmF1bHQoJnNjZW5lLmZyZWVfY2FtLCBjdHgudmlld3BvcnQpCg",
+					"AQAAAAAAAAABAAAA/LEAAAAAAAD8sQAAAAAAAAAAAAAAwFZA"
+				],
+				[
+					831,
+					1,
+					"insert",
+					{
+						"characters": " fas"
+					},
+					"BAAAAP2xAAAAAAAA/rEAAAAAAAAAAAAA/rEAAAAAAAD/sQAAAAAAAAAAAAD/sQAAAAAAAACyAAAAAAAAAAAAAACyAAAAAAAAAbIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/bEAAAAAAAD9sQAAAAAAAAAAAAAAwG1A"
+				],
+				[
+					832,
+					1,
+					"insert_completion",
+					{
+						"completion": "false",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "false"
+					},
+					"AgAAAP6xAAAAAAAA/rEAAAAAAAADAAAAZmFz/rEAAAAAAAADsgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAbIAAAAAAAABsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					835,
+					1,
+					"insert",
+					{
+						"characters": " false"
+					},
+					"BgAAAN6yAAAAAAAA37IAAAAAAAAAAAAA37IAAAAAAADgsgAAAAAAAAAAAADgsgAAAAAAAOGyAAAAAAAAAAAAAOGyAAAAAAAA4rIAAAAAAAAAAAAA4rIAAAAAAADjsgAAAAAAAAAAAADjsgAAAAAAAOSyAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA3rIAAAAAAADesgAAAAAAAAAAAAAAgGFA"
+				],
+				[
+					836,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAOSyAAAAAAAA5bIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5LIAAAAAAADksgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					837,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOSyAAAAAAAA5LIAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA5bIAAAAAAADlsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					839,
+					1,
+					"insert",
+					{
+						"characters": " false"
+					},
+					"BgAAAIuzAAAAAAAAjLMAAAAAAAAAAAAAjLMAAAAAAACNswAAAAAAAAAAAACNswAAAAAAAI6zAAAAAAAAAAAAAI6zAAAAAAAAj7MAAAAAAAAAAAAAj7MAAAAAAACQswAAAAAAAAAAAACQswAAAAAAAJGzAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAi7MAAAAAAACLswAAAAAAAAAAAAAAgGFA"
+				],
+				[
+					841,
+					1,
+					"insert",
+					{
+						"characters": " false"
+					},
+					"BgAAAP+zAAAAAAAAALQAAAAAAAAAAAAAALQAAAAAAAABtAAAAAAAAAAAAAABtAAAAAAAAAK0AAAAAAAAAAAAAAK0AAAAAAAAA7QAAAAAAAAAAAAAA7QAAAAAAAAEtAAAAAAAAAAAAAAEtAAAAAAAAAW0AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/7MAAAAAAAD/swAAAAAAAAAAAAAAgGFA"
+				],
+				[
+					842,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAAW0AAAAAAAABrQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABbQAAAAAAAAFtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					843,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAW0AAAAAAAABbQAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAABrQAAAAAAAAGtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					888,
+					1,
+					"paste",
+					null,
+					"AQAAANkeAAAAAAAA8B4AAAAAAAAWAAAAZWRpdG9yX2ludF9tYXBfZGVmYXVsdA",
+					"AQAAAAAAAAABAAAA7x4AAAAAAADZHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					905,
+					1,
+					"",
+					null,
+					"CgAAAFKhAAAAAAAAZqEAAAAAAAAUAAAAZWRpdG9yX3B1c2hfc25hcHNob3SCoAAAAAAAAJagAAAAAAAAFAAAAGVkaXRvcl9wdXNoX3NuYXBzaG90ImQAAAAAAAA2ZAAAAAAAABQAAABlZGl0b3JfcHVzaF9zbmFwc2hvdMVAAAAAAAAA2UAAAAAAAAAUAAAAZWRpdG9yX3B1c2hfc25hcHNob3Q7PwAAAAAAAE8/AAAAAAAAFAAAAGVkaXRvcl9wdXNoX3NuYXBzaG90aT0AAAAAAAB9PQAAAAAAABQAAABlZGl0b3JfcHVzaF9zbmFwc2hvdF07AAAAAAAAcTsAAAAAAAAUAAAAZWRpdG9yX3B1c2hfc25hcHNob3R8OQAAAAAAAJA5AAAAAAAAFAAAAGVkaXRvcl9wdXNoX3NuYXBzaG90MhYAAAAAAABGFgAAAAAAABQAAABlZGl0b3JfcHVzaF9zbmFwc2hvdN4UAAAAAAAA8hQAAAAAAAAUAAAAZWRpdG9yX3B1c2hfc25hcHNob3Q",
+					"AQAAAAAAAAABAAAAMhYAAAAAAABGFgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					913,
+					1,
+					"",
+					null,
+					"BAAAAKm3AAAAAAAAwLcAAAAAAAAXAAAAZWRpdG9yX2Rlc3Ryb3lfc25hcHNob3TytQAAAAAAAAm2AAAAAAAAFwAAAGVkaXRvcl9kZXN0cm95X3NuYXBzaG90+x8AAAAAAAASIAAAAAAAABcAAABlZGl0b3JfZGVzdHJveV9zbmFwc2hvdM4XAAAAAAAA5RcAAAAAAAAXAAAAZWRpdG9yX2Rlc3Ryb3lfc25hcHNob3Q",
+					"AQAAAAAAAAABAAAAzhcAAAAAAADlFwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					921,
+					1,
+					"",
+					null,
+					"BAAAAEW3AAAAAAAAXLcAAAAAAAAXAAAAZWRpdG9yX3Jlc3RvcmVfc25hcHNob3TdGwAAAAAAAPQbAAAAAAAAFwAAAGVkaXRvcl9yZXN0b3JlX3NuYXBzaG90OhoAAAAAAABRGgAAAAAAABcAAABlZGl0b3JfcmVzdG9yZV9zbmFwc2hvdGwYAAAAAAAAgxgAAAAAAAAXAAAAZWRpdG9yX3Jlc3RvcmVfc25hcHNob3Q",
+					"AQAAAAAAAAABAAAAbBgAAAAAAACDGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					973,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AgAAAFOxAAAAAAAAVLEAAAAAAAAAAAAAVLEAAAAAAABVsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAU7EAAAAAAABTsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					974,
+					1,
+					"paste",
+					null,
+					"AQAAAFWxAAAAAAAAZLEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAVbEAAAAAAABVsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					975,
+					1,
+					"insert",
+					{
+						"characters": "_save"
+					},
+					"BQAAAGSxAAAAAAAAZbEAAAAAAAAAAAAAZbEAAAAAAABmsQAAAAAAAAAAAABmsQAAAAAAAGexAAAAAAAAAAAAAGexAAAAAAAAaLEAAAAAAAAAAAAAaLEAAAAAAABpsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAZLEAAAAAAABksQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					976,
+					1,
+					"insert",
+					{
+						"characters": " ::"
+					},
+					"AwAAAGmxAAAAAAAAarEAAAAAAAAAAAAAarEAAAAAAABrsQAAAAAAAAAAAABrsQAAAAAAAGyxAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAabEAAAAAAABpsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					977,
+					1,
+					"insert",
+					{
+						"characters": " p"
+					},
+					"AgAAAGyxAAAAAAAAbbEAAAAAAAAAAAAAbbEAAAAAAABusQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbLEAAAAAAABssQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					978,
+					1,
+					"left_delete",
+					null,
+					"AQAAAG2xAAAAAAAAbbEAAAAAAAABAAAAcA",
+					"AQAAAAAAAAABAAAAbrEAAAAAAABusQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					979,
+					1,
+					"insert",
+					{
+						"characters": "proc9"
+					},
+					"BQAAAG2xAAAAAAAAbrEAAAAAAAAAAAAAbrEAAAAAAABvsQAAAAAAAAAAAABvsQAAAAAAAHCxAAAAAAAAAAAAAHCxAAAAAAAAcbEAAAAAAAAAAAAAcbEAAAAAAABysQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbbEAAAAAAABtsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					980,
+					1,
+					"left_delete",
+					null,
+					"AQAAAHGxAAAAAAAAcbEAAAAAAAABAAAAOQ",
+					"AQAAAAAAAAABAAAAcrEAAAAAAABysQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					981,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAHGxAAAAAAAAc7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcbEAAAAAAABxsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					994,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAABKxAAAAAAAAE7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAErEAAAAAAAASsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					995,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAABOxAAAAAAAAFLEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAE7EAAAAAAAATsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					996,
+					1,
+					"paste",
+					null,
+					"AQAAABSxAAAAAAAAJrEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFLEAAAAAAAAUsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1002,
+					1,
+					"insert",
+					{
+						"characters": "sc"
+					},
+					"AgAAAPEeAAAAAAAA8h4AAAAAAAAAAAAA8h4AAAAAAADzHgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA8R4AAAAAAADxHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1003,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAAPEeAAAAAAAA8R4AAAAAAAACAAAAc2PxHgAAAAAAAPYeAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA8x4AAAAAAADzHgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1004,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAPYeAAAAAAAA9x4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9h4AAAAAAAD2HgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1005,
+					1,
+					"insert",
+					{
+						"characters": " ct"
+					},
+					"AwAAAPceAAAAAAAA+B4AAAAAAAAAAAAA+B4AAAAAAAD5HgAAAAAAAAAAAAD5HgAAAAAAAPoeAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9x4AAAAAAAD3HgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1006,
+					1,
+					"insert_completion",
+					{
+						"completion": "ctx",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "ctx"
+					},
+					"AgAAAPgeAAAAAAAA+B4AAAAAAAACAAAAY3T4HgAAAAAAAPseAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+h4AAAAAAAD6HgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1014,
+					1,
+					"insert",
+					{
+						"characters": " ->"
+					},
+					"AwAAAJGxAAAAAAAAkrEAAAAAAAAAAAAAkrEAAAAAAACTsQAAAAAAAAAAAACTsQAAAAAAAJSxAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAkbEAAAAAAACRsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1015,
+					1,
+					"insert",
+					{
+						"characters": " map"
+					},
+					"BAAAAJSxAAAAAAAAlbEAAAAAAAAAAAAAlbEAAAAAAACWsQAAAAAAAAAAAACWsQAAAAAAAJexAAAAAAAAAAAAAJexAAAAAAAAmLEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAlLEAAAAAAACUsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1017,
+					1,
+					"insert_completion",
+					{
+						"completion": "map_save",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "map_save"
+					},
+					"AgAAAJWxAAAAAAAAlbEAAAAAAAADAAAAbWFwlbEAAAAAAACdsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAmLEAAAAAAACYsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1018,
+					1,
+					"insert",
+					{
+						"characters": " ;"
+					},
+					"AgAAAJ2xAAAAAAAAnrEAAAAAAAAAAAAAnrEAAAAAAACfsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnbEAAAAAAACdsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1019,
+					1,
+					"insert",
+					{
+						"characters": " M"
+					},
+					"AgAAAJ+xAAAAAAAAoLEAAAAAAAAAAAAAoLEAAAAAAAChsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAn7EAAAAAAACfsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1020,
+					3,
+					"left_delete",
+					null,
+					"AwAAAKCxAAAAAAAAoLEAAAAAAAABAAAATZ+xAAAAAAAAn7EAAAAAAAABAAAAIJ6xAAAAAAAAnrEAAAAAAAABAAAAOw",
+					"AQAAAAAAAAABAAAAobEAAAAAAAChsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1021,
+					1,
+					"insert",
+					{
+						"characters": ":"
+					},
+					"AQAAAJ6xAAAAAAAAn7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnrEAAAAAAACesQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1022,
+					1,
+					"insert",
+					{
+						"characters": " Ma"
+					},
+					"AwAAAJ+xAAAAAAAAoLEAAAAAAAAAAAAAoLEAAAAAAAChsQAAAAAAAAAAAAChsQAAAAAAAKKxAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAn7EAAAAAAACfsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1025,
+					1,
+					"insert",
+					{
+						"characters": "pS"
+					},
+					"AgAAAKKxAAAAAAAAo7EAAAAAAAAAAAAAo7EAAAAAAACksQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorEAAAAAAACisQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1027,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKOxAAAAAAAAo7EAAAAAAAABAAAAUw",
+					"AQAAAAAAAAABAAAApLEAAAAAAACksQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1028,
+					1,
+					"insert",
+					{
+						"characters": "_Sa"
+					},
+					"AwAAAKOxAAAAAAAApLEAAAAAAAAAAAAApLEAAAAAAAClsQAAAAAAAAAAAAClsQAAAAAAAKaxAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAo7EAAAAAAACjsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1029,
+					6,
+					"left_delete",
+					null,
+					"BgAAAKWxAAAAAAAApbEAAAAAAAABAAAAYaSxAAAAAAAApLEAAAAAAAABAAAAU6OxAAAAAAAAo7EAAAAAAAABAAAAX6KxAAAAAAAAorEAAAAAAAABAAAAcKGxAAAAAAAAobEAAAAAAAABAAAAYaCxAAAAAAAAoLEAAAAAAAABAAAATQ",
+					"AQAAAAAAAAABAAAAprEAAAAAAACmsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1030,
+					1,
+					"insert",
+					{
+						"characters": "Ediotr_M"
+					},
+					"CAAAAKCxAAAAAAAAobEAAAAAAAAAAAAAobEAAAAAAACisQAAAAAAAAAAAACisQAAAAAAAKOxAAAAAAAAAAAAAKOxAAAAAAAApLEAAAAAAAAAAAAApLEAAAAAAAClsQAAAAAAAAAAAAClsQAAAAAAAKaxAAAAAAAAAAAAAKaxAAAAAAAAp7EAAAAAAAAAAAAAp7EAAAAAAACosQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAoLEAAAAAAACgsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1031,
+					1,
+					"insert",
+					{
+						"characters": "a"
+					},
+					"AQAAAKixAAAAAAAAqbEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqLEAAAAAAACosQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1032,
+					1,
+					"insert_completion",
+					{
+						"completion": "Editor_Map_Save",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "Editor_Map_Save"
+					},
+					"AgAAAKCxAAAAAAAAoLEAAAAAAAAJAAAARWRpb3RyX01hoLEAAAAAAACvsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqbEAAAAAAACpsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1033,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAK+xAAAAAAAAsLEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAr7EAAAAAAACvsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1034,
+					1,
+					"insert",
+					{
+						"characters": " loaded"
+					},
+					"BwAAALCxAAAAAAAAsbEAAAAAAAAAAAAAsbEAAAAAAACysQAAAAAAAAAAAACysQAAAAAAALOxAAAAAAAAAAAAALOxAAAAAAAAtLEAAAAAAAAAAAAAtLEAAAAAAAC1sQAAAAAAAAAAAAC1sQAAAAAAALaxAAAAAAAAAAAAALaxAAAAAAAAt7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsLEAAAAAAACwsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1035,
+					1,
+					"insert",
+					{
+						"characters": " :"
+					},
+					"AgAAALexAAAAAAAAuLEAAAAAAAAAAAAAuLEAAAAAAAC5sQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAt7EAAAAAAAC3sQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1036,
+					1,
+					"insert",
+					{
+						"characters": " op"
+					},
+					"AwAAALmxAAAAAAAAurEAAAAAAAAAAAAAurEAAAAAAAC7sQAAAAAAAAAAAAC7sQAAAAAAALyxAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAubEAAAAAAAC5sQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1037,
+					2,
+					"left_delete",
+					null,
+					"AgAAALuxAAAAAAAAu7EAAAAAAAABAAAAcLqxAAAAAAAAurEAAAAAAAABAAAAbw",
+					"AQAAAAAAAAABAAAAvLEAAAAAAAC8sQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1038,
+					1,
+					"insert",
+					{
+						"characters": "bo"
+					},
+					"AgAAALqxAAAAAAAAu7EAAAAAAAAAAAAAu7EAAAAAAAC8sQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAurEAAAAAAAC6sQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1039,
+					1,
+					"insert_completion",
+					{
+						"completion": "bool",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "bool"
+					},
+					"AgAAALqxAAAAAAAAurEAAAAAAAACAAAAYm+6sQAAAAAAAL6xAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvLEAAAAAAAC8sQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1043,
+					1,
+					"insert_snippet",
+					{
+						"contents": "(${0:$SELECTION})"
+					},
+					"AgAAAJWxAAAAAAAAlbEAAAAAAAApAAAAbWFwX3NhdmUgOiBFZGl0b3JfTWFwX1NhdmUsIGxvYWRlZCA6IGJvb2yVsQAAAAAAAMCxAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvrEAAAAAAACVsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1045,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAMCxAAAAAAAAwbEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwLEAAAAAAADAsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1046,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAAMGxAAAAAAAAw7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwbEAAAAAAADBsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1047,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"AwAAAMKxAAAAAAAAw7EAAAAAAAAAAAAAw7EAAAAAAADEsQAAAAAAAAAAAADDsQAAAAAAAMexAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwrEAAAAAAADCsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1054,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AwAAAMmxAAAAAAAAyrEAAAAAAAAAAAAAw7EAAAAAAADDsQAAAAAAAAQAAAAgICAgxrEAAAAAAADHsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAybEAAAAAAADJsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1055,
+					1,
+					"paste",
+					null,
+					"AQAAAMexAAAAAAAAHbIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAx7EAAAAAAADHsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1058,
+					1,
+					"insert",
+					{
+						"characters": "un"
+					},
+					"AgAAAM6xAAAAAAAAz7EAAAAAAAAAAAAAz7EAAAAAAADQsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzrEAAAAAAADOsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1062,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAL+xAAAAAAAAwLEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAv7EAAAAAAAC/sQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1063,
+					1,
+					"insert",
+					{
+						"characters": " all"
+					},
+					"BAAAAMCxAAAAAAAAwbEAAAAAAAAAAAAAwbEAAAAAAADCsQAAAAAAAAAAAADCsQAAAAAAAMOxAAAAAAAAAAAAAMOxAAAAAAAAxLEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwLEAAAAAAADAsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1064,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAMGxAAAAAAAAwbEAAAAAAAADAAAAYWxswbEAAAAAAADKsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAxLEAAAAAAADEsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1065,
+					1,
+					"insert",
+					{
+						"characters": " :"
+					},
+					"AgAAAMqxAAAAAAAAy7EAAAAAAAAAAAAAy7EAAAAAAADMsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyrEAAAAAAADKsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1066,
+					1,
+					"insert",
+					{
+						"characters": " t"
+					},
+					"AgAAAMyxAAAAAAAAzbEAAAAAAAAAAAAAzbEAAAAAAADOsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzLEAAAAAAADMsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1067,
+					1,
+					"left_delete",
+					null,
+					"AQAAAM2xAAAAAAAAzbEAAAAAAAABAAAAdA",
+					"AQAAAAAAAAABAAAAzrEAAAAAAADOsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1068,
+					1,
+					"insert",
+					{
+						"characters": "t"
+					},
+					"AQAAAM2xAAAAAAAAzrEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzbEAAAAAAADNsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1069,
+					2,
+					"left_delete",
+					null,
+					"AgAAAM2xAAAAAAAAzbEAAAAAAAABAAAAdMyxAAAAAAAAzLEAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAzrEAAAAAAADOsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1070,
+					1,
+					"insert",
+					{
+						"characters": "="
+					},
+					"AQAAAMyxAAAAAAAAzbEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzLEAAAAAAADMsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1071,
+					1,
+					"insert",
+					{
+						"characters": " a"
+					},
+					"AgAAAM2xAAAAAAAAzrEAAAAAAAAAAAAAzrEAAAAAAADPsQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzbEAAAAAAADNsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1072,
+					1,
+					"left_delete",
+					null,
+					"AQAAAM6xAAAAAAAAzrEAAAAAAAABAAAAYQ",
+					"AQAAAAAAAAABAAAAz7EAAAAAAADPsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1073,
+					1,
+					"insert",
+					{
+						"characters": "c"
+					},
+					"AQAAAM6xAAAAAAAAz7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzrEAAAAAAADOsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1074,
+					1,
+					"insert_completion",
+					{
+						"completion": "context",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "context"
+					},
+					"AgAAAM6xAAAAAAAAzrEAAAAAAAABAAAAY86xAAAAAAAA1bEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAz7EAAAAAAADPsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1075,
+					1,
+					"insert",
+					{
+						"characters": ".te"
+					},
+					"AwAAANWxAAAAAAAA1rEAAAAAAAAAAAAA1rEAAAAAAADXsQAAAAAAAAAAAADXsQAAAAAAANixAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA1bEAAAAAAADVsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1076,
+					1,
+					"insert_completion",
+					{
+						"completion": "temp_allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "temp_allocator"
+					},
+					"AgAAANaxAAAAAAAA1rEAAAAAAAACAAAAdGXWsQAAAAAAAOSxAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA2LEAAAAAAADYsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1077,
+					1,
+					"insert",
+					{
+						"characters": "S"
+					},
+					"AQAAAOSxAAAAAAAA5bEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5LEAAAAAAADksQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1086,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAADuyAAAAAAAAPLIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAO7IAAAAAAAA7sgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1087,
+					1,
+					"insert",
+					{
+						"characters": " all"
+					},
+					"BAAAADyyAAAAAAAAPbIAAAAAAAAAAAAAPbIAAAAAAAA+sgAAAAAAAAAAAAA+sgAAAAAAAD+yAAAAAAAAAAAAAD+yAAAAAAAAQLIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAPLIAAAAAAAA8sgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1088,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAD2yAAAAAAAAPbIAAAAAAAADAAAAYWxsPbIAAAAAAABGsgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQLIAAAAAAABAsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1089,
+					1,
+					"insert",
+					{
+						"characters": " :="
+					},
+					"AwAAAEayAAAAAAAAR7IAAAAAAAAAAAAAR7IAAAAAAABIsgAAAAAAAAAAAABIsgAAAAAAAEmyAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARrIAAAAAAABGsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1090,
+					1,
+					"insert",
+					{
+						"characters": " c"
+					},
+					"AgAAAEmyAAAAAAAASrIAAAAAAAAAAAAASrIAAAAAAABLsgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAASbIAAAAAAABJsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1091,
+					1,
+					"insert_completion",
+					{
+						"completion": "context",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "context"
+					},
+					"AgAAAEqyAAAAAAAASrIAAAAAAAABAAAAY0qyAAAAAAAAUbIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAS7IAAAAAAABLsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1092,
+					1,
+					"insert",
+					{
+						"characters": ".t"
+					},
+					"AgAAAFGyAAAAAAAAUrIAAAAAAAAAAAAAUrIAAAAAAABTsgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAUbIAAAAAAABRsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1093,
+					1,
+					"insert_completion",
+					{
+						"completion": "temp_allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "temp_allocator"
+					},
+					"AgAAAFKyAAAAAAAAUrIAAAAAAAABAAAAdFKyAAAAAAAAYLIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAU7IAAAAAAABTsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1096,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOSxAAAAAAAA5LEAAAAAAAABAAAAUw",
+					"AQAAAAAAAAABAAAA5bEAAAAAAADlsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1111,
+					1,
+					"paste",
+					null,
+					"AQAAAOixAAAAAAAA+bUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6LEAAAAAAADosQAAAAAAAAAAAAAAADxA"
+				],
+				[
+					1112,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPi1AAAAAAAA+LUAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAA+bUAAAAAAAD5tQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1116,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AQAAAOixAAAAAAAA7LEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6LEAAAAAAADosQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1119,
+					1,
+					"insert",
+					{
+						"characters": "->"
+					},
+					"AgAAAOaxAAAAAAAA57EAAAAAAAAAAAAA57EAAAAAAADosQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5rEAAAAAAADmsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1120,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAOixAAAAAAAA6bEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6LEAAAAAAADosQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1133,
+					1,
+					"cut",
+					null,
+					"AQAAAMGxAAAAAAAAwbEAAAAAAAAjAAAAYWxsb2NhdG9yIDo9IGNvbnRleHQudGVtcF9hbGxvY2F0b3I",
+					"AQAAAAAAAAABAAAAwbEAAAAAAADksQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1134,
+					2,
+					"left_delete",
+					null,
+					"AgAAAMCxAAAAAAAAwLEAAAAAAAABAAAAIL+xAAAAAAAAv7EAAAAAAAABAAAALA",
+					"AQAAAAAAAAABAAAAwbEAAAAAAADBsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1137,
+					1,
+					"paste",
+					null,
+					"AQAAAJCxAAAAAAAAs7EAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAkLEAAAAAAACQsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1161,
+					1,
+					"left_delete",
+					null,
+					"AQAAACC2AAAAAAAAILYAAAAAAAAxAAAAKSAtPiAobWFwX3NhdmUgOiBFZGl0b3JfTWFwX1NhdmUsIGxvYWRlZCA6IGJvb2wsIA",
+					"AQAAAAAAAAABAAAAILYAAAAAAABRtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1163,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AQAAAEu2AAAAAAAAT7YAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAS7YAAAAAAABLtgAAAAAAAAAAAAAAIGtA"
+				],
+				[
+					1164,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEu2AAAAAAAAS7YAAAAAAAAEAAAAICAgIA",
+					"AQAAAAAAAAABAAAAT7YAAAAAAABPtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1165,
+					1,
+					"insert",
+					{
+						"characters": "free"
+					},
+					"BAAAAEu2AAAAAAAATLYAAAAAAAAAAAAATLYAAAAAAABNtgAAAAAAAAAAAABNtgAAAAAAAE62AAAAAAAAAAAAAE62AAAAAAAAT7YAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAS7YAAAAAAABLtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1167,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEu2AAAAAAAAS7YAAAAAAAAEAAAAZnJlZQ",
+					"AQAAAAAAAAABAAAAT7YAAAAAAABLtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1177,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAACC2AAAAAAAAIbYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAILYAAAAAAAAgtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1183,
+					1,
+					"insert",
+					{
+						"characters": "MapS"
+					},
+					"BAAAACC2AAAAAAAAIbYAAAAAAAAAAAAAIbYAAAAAAAAitgAAAAAAAAAAAAAitgAAAAAAACO2AAAAAAAAAAAAACO2AAAAAAAAJLYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAILYAAAAAAAAgtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1184,
+					1,
+					"insert_completion",
+					{
+						"completion": "map_save",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "map_save"
+					},
+					"AgAAACC2AAAAAAAAILYAAAAAAAAEAAAATWFwUyC2AAAAAAAAKLYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAJLYAAAAAAAAktgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1185,
+					1,
+					"insert",
+					{
+						"characters": " :"
+					},
+					"AgAAACi2AAAAAAAAKbYAAAAAAAAAAAAAKbYAAAAAAAAqtgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAKLYAAAAAAAAotgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1186,
+					1,
+					"insert",
+					{
+						"characters": " Edior"
+					},
+					"BgAAACq2AAAAAAAAK7YAAAAAAAAAAAAAK7YAAAAAAAAstgAAAAAAAAAAAAAstgAAAAAAAC22AAAAAAAAAAAAAC22AAAAAAAALrYAAAAAAAAAAAAALrYAAAAAAAAvtgAAAAAAAAAAAAAvtgAAAAAAADC2AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAKrYAAAAAAAAqtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1193,
+					1,
+					"insert_completion",
+					{
+						"completion": "Editor_Map_Save",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "Editor_Map_Save"
+					},
+					"AgAAACu2AAAAAAAAK7YAAAAAAAAFAAAARWRpb3IrtgAAAAAAADq2AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAMLYAAAAAAAAwtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1194,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAADq2AAAAAAAAO7YAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOrYAAAAAAAA6tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1197,
+					1,
+					"insert",
+					{
+						"characters": "^"
+					},
+					"AQAAACu2AAAAAAAALLYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAK7YAAAAAAAArtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1209,
+					1,
+					"insert",
+					{
+						"characters": "all"
+					},
+					"AwAAAKWxAAAAAAAAprEAAAAAAAAOAAAAdGVtcF9hbGxvY2F0b3KmsQAAAAAAAKexAAAAAAAAAAAAAKexAAAAAAAAqLEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAs7EAAAAAAAClsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1211,
+					1,
+					"insert",
+					{
+						"characters": "a"
+					},
+					"AQAAAKixAAAAAAAAqbEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqLEAAAAAAACosQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1212,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKixAAAAAAAAqLEAAAAAAAABAAAAYQ",
+					"AQAAAAAAAAABAAAAqbEAAAAAAACpsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1213,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAKWxAAAAAAAApbEAAAAAAAADAAAAYWxspbEAAAAAAACusQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqLEAAAAAAACosQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1225,
+					1,
+					"insert",
+					{
+						"characters": "\nslci"
+					},
+					"BgAAAKq0AAAAAAAAq7QAAAAAAAAAAAAAq7QAAAAAAAC3tAAAAAAAAAAAAAC3tAAAAAAAALi0AAAAAAAAAAAAALi0AAAAAAAAubQAAAAAAAAAAAAAubQAAAAAAAC6tAAAAAAAAAAAAAC6tAAAAAAAALu0AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqrQAAAAAAACqtAAAAAAAAAAAAAAAMHBA"
+				],
+				[
+					1226,
+					2,
+					"left_delete",
+					null,
+					"AgAAALq0AAAAAAAAurQAAAAAAAABAAAAabm0AAAAAAAAubQAAAAAAAABAAAAYw",
+					"AQAAAAAAAAABAAAAu7QAAAAAAAC7tAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1227,
+					1,
+					"insert",
+					{
+						"characters": "ice.clo"
+					},
+					"BwAAALm0AAAAAAAAurQAAAAAAAAAAAAAurQAAAAAAAC7tAAAAAAAAAAAAAC7tAAAAAAAALy0AAAAAAAAAAAAALy0AAAAAAAAvbQAAAAAAAAAAAAAvbQAAAAAAAC+tAAAAAAAAAAAAAC+tAAAAAAAAL+0AAAAAAAAAAAAAL+0AAAAAAAAwLQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAubQAAAAAAAC5tAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1228,
+					1,
+					"insert",
+					{
+						"characters": "ne"
+					},
+					"AgAAAMC0AAAAAAAAwbQAAAAAAAAAAAAAwbQAAAAAAADCtAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwLQAAAAAAADAtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1229,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAMK0AAAAAAAAw7QAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwrQAAAAAAADCtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1230,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMK0AAAAAAAAwrQAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAw7QAAAAAAADDtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1231,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAMK0AAAAAAAAxLQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwrQAAAAAAADCtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1232,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAMO0AAAAAAAAxLQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAw7QAAAAAAADDtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1233,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMO0AAAAAAAAw7QAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAxLQAAAAAAADEtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1236,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"BAAAAMO0AAAAAAAAxLQAAAAAAAAAAAAAxLQAAAAAAADQtAAAAAAAAAAAAADEtAAAAAAAAMS0AAAAAAAADAAAACAgICAgICAgICAgIMS0AAAAAAAA1LQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAw7QAAAAAAADDtAAAAAAAAAAAAAAAAGVA"
+				],
+				[
+					1239,
+					1,
+					"left_delete",
+					null,
+					"AQAAANC0AAAAAAAA0LQAAAAAAAAEAAAAICAgIA",
+					"AQAAAAAAAAABAAAA1LQAAAAAAADUtAAAAAAAAAAAAAAAAFxA"
+				],
+				[
+					1241,
+					1,
+					"swap_line_up",
+					null,
+					"AgAAANK0AAAAAAAA0rQAAAAAAABKAAAAICAgICAgICAgICAgbWFwX2RhdGFbaGVhZGVyLnBsYXRmb3Jtcy5vZmZzZXQ6XVs6aGVhZGVyLnBsYXRmb3Jtcy5sZW5ndGhdLArEtAAAAAAAAA61AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA3rQAAAAAAADetAAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					1242,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AQAAANC0AAAAAAAA1LQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA0LQAAAAAAADQtAAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					1261,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAB61AAAAAAAAH7UAAAAAAAAAAAAAH7UAAAAAAAArtQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHrUAAAAAAAAetQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1263,
+					1,
+					"insert",
+					{
+						"characters": "\tallo"
+					},
+					"BQAAAB61AAAAAAAAIrUAAAAAAAAAAAAAIrUAAAAAAAAjtQAAAAAAAAAAAAAjtQAAAAAAACS1AAAAAAAAAAAAACS1AAAAAAAAJbUAAAAAAAAAAAAAJbUAAAAAAAAmtQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHrUAAAAAAAAetQAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					1264,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAACK1AAAAAAAAIrUAAAAAAAAEAAAAYWxsbyK1AAAAAAAAK7UAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAJrUAAAAAAAAmtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1265,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAACu1AAAAAAAALLUAAAAAAAAAAAAALLUAAAAAAAAttQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAK7UAAAAAAAArtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1266,
+					1,
+					"insert",
+					{
+						"characters": " al"
+					},
+					"AwAAAC21AAAAAAAALrUAAAAAAAAAAAAALrUAAAAAAAAvtQAAAAAAAAAAAAAvtQAAAAAAADC1AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAALbUAAAAAAAAttQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1267,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAC61AAAAAAAALrUAAAAAAAACAAAAYWwutQAAAAAAADe1AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAMLUAAAAAAAAwtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1268,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAADe1AAAAAAAAOLUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAN7UAAAAAAAA3tQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1278,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAMK0AAAAAAAAw7QAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwrQAAAAAAADCtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1281,
+					4,
+					"left_delete",
+					null,
+					"BAAAALO0AAAAAAAAs7QAAAAAAAAEAAAAICAgIK+0AAAAAAAAr7QAAAAAAAAEAAAAICAgIKu0AAAAAAAAq7QAAAAAAAAEAAAAICAgIKq0AAAAAAAAqrQAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAAt7QAAAAAAAC3tAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1282,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKq0AAAAAAAAq7QAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqrQAAAAAAACqtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1290,
+					1,
+					"left_delete",
+					null,
+					"AQAAALa0AAAAAAAAtrQAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAt7QAAAAAAAC3tAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1292,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAJq1AAAAAAAAm7UAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAmrUAAAAAAACatQAAAAAAAAAAAAAAoG5A"
+				],
+				[
+					1293,
+					1,
+					"paste",
+					null,
+					"AQAAAJu1AAAAAAAAqLUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAm7UAAAAAAACbtQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1295,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKa1AAAAAAAAprUAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAp7UAAAAAAACntQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1297,
+					1,
+					"insert",
+					{
+						"characters": "\n)"
+					},
+					"BQAAAKe1AAAAAAAAqLUAAAAAAAAAAAAAqLUAAAAAAAC4tQAAAAAAAAAAAACotQAAAAAAAKi1AAAAAAAAEAAAACAgICAgICAgICAgICAgICCotQAAAAAAALy1AAAAAAAAAAAAALy1AAAAAAAAvbUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAp7UAAAAAAACntQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1298,
+					2,
+					"left_delete",
+					null,
+					"AgAAALy1AAAAAAAAvLUAAAAAAAABAAAAKbi1AAAAAAAAuLUAAAAAAAAEAAAAICAgIA",
+					"AQAAAAAAAAABAAAAvbUAAAAAAAC9tQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1299,
+					1,
+					"insert",
+					{
+						"characters": ")"
+					},
+					"AQAAALi1AAAAAAAAubUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuLUAAAAAAAC4tQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1301,
+					1,
+					"swap_line_up",
+					null,
+					"AgAAALq1AAAAAAAAurUAAAAAAABWAAAAICAgICAgICAgICAgICAgIG1hcF9kYXRhW2hlYWRlci5zZWxlY3Rpb24uc2V0Lm9mZnNldDpdWzpoZWFkZXIuc2VsZWN0aW9uLnNldC5sZW5ndGhdLAqotQAAAAAAAP61AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAy7UAAAAAAADLtQAAAAAAAAAAAAAAwF1A"
+				],
+				[
+					1303,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AQAAALi1AAAAAAAAvLUAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuLUAAAAAAAC4tQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1305,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAABO2AAAAAAAAFLYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAE7YAAAAAAAATtgAAAAAAAAAAAAAAgGFA"
+				],
+				[
+					1307,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAADq1AAAAAAAAO7UAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOrUAAAAAAAA6tQAAAAAAAAAAAAAAgF9A"
+				],
+				[
+					1315,
+					2,
+					"left_delete",
+					null,
+					"AgAAAN+xAAAAAAAA37EAAAAAAAACAAAALT7esQAAAAAAAN6xAAAAAAAAAQAAACA",
+					"AQAAAAAAAAABAAAA4bEAAAAAAADfsQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1319,
+					2,
+					"left_delete",
+					null,
+					"AgAAABOyAAAAAAAAE7IAAAAAAAAFAAAAZmFsc2USsgAAAAAAABKyAAAAAAAAAQAAACA",
+					"AQAAAAAAAAABAAAAGLIAAAAAAAATsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1323,
+					1,
+					"left_delete",
+					null,
+					"AQAAAO2yAAAAAAAA7bIAAAAAAAAGAAAAIGZhbHNl",
+					"AQAAAAAAAAABAAAA7bIAAAAAAADzsgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1327,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJSzAAAAAAAAlLMAAAAAAAAGAAAAIGZhbHNl",
+					"AQAAAAAAAAABAAAAlLMAAAAAAACaswAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1331,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAK0AAAAAAAAArQAAAAAAAAGAAAAIGZhbHNl",
+					"AQAAAAAAAAABAAAAArQAAAAAAAAItAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1340,
+					1,
+					"left_delete",
+					null,
+					"AQAAABe0AAAAAAAAF7QAAAAAAAABAAAAOg",
+					"AQAAAAAAAAABAAAAGLQAAAAAAAAYtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1342,
+					1,
+					"insert",
+					{
+						"characters": "\nreturn"
+					},
+					"CAAAAEe2AAAAAAAASLYAAAAAAAAAAAAASLYAAAAAAABMtgAAAAAAAAAAAABMtgAAAAAAAE22AAAAAAAAAAAAAE22AAAAAAAATrYAAAAAAAAAAAAATrYAAAAAAABPtgAAAAAAAAAAAABPtgAAAAAAAFC2AAAAAAAAAAAAAFC2AAAAAAAAUbYAAAAAAAAAAAAAUbYAAAAAAABStgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAR7YAAAAAAABHtgAAAAAAAAAAAAAAwFZA"
+				],
+				[
+					1344,
+					1,
+					"cut",
+					null,
+					"AQAAAEy2AAAAAAAATLYAAAAAAAAGAAAAcmV0dXJu",
+					"AQAAAAAAAAABAAAAUrYAAAAAAABMtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1348,
+					1,
+					"paste",
+					null,
+					"AQAAAA60AAAAAAAAFLQAAAAAAAAKAAAAbWFwX3NhdmUgPQ",
+					"AQAAAAAAAAABAAAADrQAAAAAAAAYtAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1350,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AgAAAEO2AAAAAAAARLYAAAAAAAAAAAAARbYAAAAAAABFtgAAAAAAAAQAAAAgICAg",
+					"AQAAAAAAAAABAAAAQ7YAAAAAAABDtgAAAAAAAAAAAAAAgFFA"
+				],
+				[
+					1351,
+					1,
+					"insert",
+					{
+						"characters": "\ntrue"
+					},
+					"BgAAAES2AAAAAAAARbYAAAAAAAAAAAAARbYAAAAAAABJtgAAAAAAAAAAAABJtgAAAAAAAEq2AAAAAAAAAAAAAEq2AAAAAAAAS7YAAAAAAAAAAAAAS7YAAAAAAABMtgAAAAAAAAAAAABMtgAAAAAAAE22AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARLYAAAAAAABEtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1352,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAE22AAAAAAAATrYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATbYAAAAAAABNtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1353,
+					1,
+					"left_delete",
+					null,
+					"AQAAAE22AAAAAAAATbYAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAATrYAAAAAAABOtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1355,
+					1,
+					"left_delete",
+					null,
+					"AQAAAE22AAAAAAAATbYAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAATrYAAAAAAABOtgAAAAAAAAAAAAAAAExA"
+				],
+				[
+					1370,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AQAAALS2AAAAAAAAuLYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtLYAAAAAAAC0tgAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					1373,
+					1,
+					"insert",
+					{
+						"characters": "ma"
+					},
+					"AgAAALi2AAAAAAAAubYAAAAAAAAAAAAAubYAAAAAAAC6tgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuLYAAAAAAAC4tgAAAAAAAAAAAAAAADxA"
+				],
+				[
+					1374,
+					1,
+					"insert_completion",
+					{
+						"completion": "map_data",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "map_data"
+					},
+					"AgAAALi2AAAAAAAAuLYAAAAAAAACAAAAbWG4tgAAAAAAAMC2AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAurYAAAAAAAC6tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1375,
+					1,
+					"insert",
+					{
+						"characters": "."
+					},
+					"AQAAAMC2AAAAAAAAwbYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwLYAAAAAAADAtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1378,
+					1,
+					"insert",
+					{
+						"characters": "all"
+					},
+					"AwAAAKK2AAAAAAAAo7YAAAAAAAAOAAAAdGVtcF9hbGxvY2F0b3KjtgAAAAAAAKS2AAAAAAAAAAAAAKS2AAAAAAAApbYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorYAAAAAAACwtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1379,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAKK2AAAAAAAAorYAAAAAAAADAAAAYWxsorYAAAAAAACrtgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAApbYAAAAAAACltgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1384,
+					2,
+					"left_delete",
+					null,
+					"AgAAALy2AAAAAAAAvLYAAAAAAAAEAAAAICAgILu2AAAAAAAAu7YAAAAAAAABAAAALg",
+					"AQAAAAAAAAABAAAAwLYAAAAAAAC8tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1385,
+					1,
+					"insert",
+					{
+						"characters": ".ma"
+					},
+					"AwAAALu2AAAAAAAAvLYAAAAAAAAAAAAAvLYAAAAAAAC9tgAAAAAAAAAAAAC9tgAAAAAAAL62AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAu7YAAAAAAAC7tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1386,
+					1,
+					"insert_completion",
+					{
+						"completion": "map_data",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "map_data"
+					},
+					"AgAAALy2AAAAAAAAvLYAAAAAAAACAAAAbWG8tgAAAAAAAMS2AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvrYAAAAAAAC+tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1387,
+					1,
+					"insert",
+					{
+						"characters": "."
+					},
+					"AQAAAMS2AAAAAAAAxbYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAxLYAAAAAAADEtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1389,
+					1,
+					"left_delete",
+					null,
+					"AQAAALy2AAAAAAAAvLYAAAAAAAAJAAAAbWFwX2RhdGEu",
+					"AQAAAAAAAAABAAAAxbYAAAAAAAC8tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1395,
+					1,
+					"insert",
+					{
+						"characters": "pla"
+					},
+					"AwAAALy2AAAAAAAAvbYAAAAAAAAAAAAAvbYAAAAAAAC+tgAAAAAAAAAAAAC+tgAAAAAAAL+2AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvLYAAAAAAAC8tgAAAAAAAAAAAAAAwFZA"
+				],
+				[
+					1396,
+					1,
+					"insert_completion",
+					{
+						"completion": "platforms",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "platforms"
+					},
+					"AgAAALy2AAAAAAAAvLYAAAAAAAADAAAAcGxhvLYAAAAAAADFtgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAv7YAAAAAAAC/tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1397,
+					1,
+					"insert",
+					{
+						"characters": "."
+					},
+					"AQAAAMW2AAAAAAAAxrYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAxbYAAAAAAADFtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1398,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMW2AAAAAAAAxbYAAAAAAAABAAAALg",
+					"AQAAAAAAAAABAAAAxrYAAAAAAADGtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1400,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAALO2AAAAAAAAtLYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAs7YAAAAAAACztgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1402,
+					1,
+					"insert",
+					{
+						"characters": "dele"
+					},
+					"BAAAALO2AAAAAAAAtLYAAAAAAAAAAAAAtLYAAAAAAAC1tgAAAAAAAAAAAAC1tgAAAAAAALa2AAAAAAAAAAAAALa2AAAAAAAAt7YAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAs7YAAAAAAACztgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1403,
+					1,
+					"insert_completion",
+					{
+						"completion": "delete",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "delete"
+					},
+					"AgAAALO2AAAAAAAAs7YAAAAAAAAEAAAAZGVsZbO2AAAAAAAAubYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAt7YAAAAAAAC3tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1405,
+					1,
+					"left_delete",
+					null,
+					"AQAAALm2AAAAAAAAubYAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAurYAAAAAAAC6tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1407,
+					1,
+					"insert_snippet",
+					{
+						"contents": "(${0:$SELECTION})"
+					},
+					"AgAAALm2AAAAAAAAubYAAAAAAAASAAAAbWFwX2RhdGEucGxhdGZvcm1zubYAAAAAAADNtgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAubYAAAAAAADLtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1409,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAMy2AAAAAAAAzbYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzLYAAAAAAADMtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1410,
+					1,
+					"insert",
+					{
+						"characters": " all"
+					},
+					"BAAAAM22AAAAAAAAzrYAAAAAAAAAAAAAzrYAAAAAAADPtgAAAAAAAAAAAADPtgAAAAAAANC2AAAAAAAAAAAAANC2AAAAAAAA0bYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzbYAAAAAAADNtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1411,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAM62AAAAAAAAzrYAAAAAAAADAAAAYWxszrYAAAAAAADXtgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA0bYAAAAAAADRtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1412,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAANe2AAAAAAAA2LYAAAAAAAAAAAAA2LYAAAAAAADZtgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA17YAAAAAAADXtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1413,
+					1,
+					"insert",
+					{
+						"characters": " al"
+					},
+					"AwAAANm2AAAAAAAA2rYAAAAAAAAAAAAA2rYAAAAAAADbtgAAAAAAAAAAAADbtgAAAAAAANy2AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA2bYAAAAAAADZtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1414,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAANq2AAAAAAAA2rYAAAAAAAACAAAAYWzatgAAAAAAAOO2AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA3LYAAAAAAADctgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1416,
+					1,
+					"paste",
+					null,
+					"AQAAAK+2AAAAAAAA5bYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA47YAAAAAAADjtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1429,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPm2AAAAAAAA+bYAAAAAAAAJAAAAcGxhdGZvcm1z",
+					"AQAAAAAAAAABAAAA+bYAAAAAAAACtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1430,
+					1,
+					"insert",
+					{
+						"characters": "se"
+					},
+					"AgAAAPm2AAAAAAAA+rYAAAAAAAAAAAAA+rYAAAAAAAD7tgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+bYAAAAAAAD5tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1431,
+					1,
+					"insert_completion",
+					{
+						"completion": "selection",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "selection"
+					},
+					"AgAAAPm2AAAAAAAA+bYAAAAAAAACAAAAc2X5tgAAAAAAAAK3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+7YAAAAAAAD7tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1432,
+					1,
+					"insert",
+					{
+						"characters": ".set"
+					},
+					"BAAAAAK3AAAAAAAAA7cAAAAAAAAAAAAAA7cAAAAAAAAEtwAAAAAAAAAAAAAEtwAAAAAAAAW3AAAAAAAAAAAAAAW3AAAAAAAABrcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAArcAAAAAAAACtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1433,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAAa3AAAAAAAAB7cAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABrcAAAAAAAAGtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1434,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAa3AAAAAAAABrcAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAB7cAAAAAAAAHtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1437,
+					1,
+					"insert",
+					{
+						"characters": "    "
+					},
+					"BAAAAM62AAAAAAAAz7YAAAAAAAAAAAAAz7YAAAAAAADQtgAAAAAAAAAAAADQtgAAAAAAANG2AAAAAAAAAAAAANG2AAAAAAAA0rYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzrYAAAAAAADOtgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1451,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAKK3AAAAAAAAo7cAAAAAAAAAAAAAo7cAAAAAAACntwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorcAAAAAAACitwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1453,
+					1,
+					"insert",
+					{
+						"characters": "loaded"
+					},
+					"BgAAAKK3AAAAAAAAo7cAAAAAAAAAAAAAo7cAAAAAAACktwAAAAAAAAAAAACktwAAAAAAAKW3AAAAAAAAAAAAAKW3AAAAAAAAprcAAAAAAAAAAAAAprcAAAAAAACntwAAAAAAAAAAAACntwAAAAAAAKi3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorcAAAAAAACitwAAAAAAAAAAAAAAADxA"
+				],
+				[
+					1455,
+					1,
+					"insert",
+					{
+						"characters": " m"
+					},
+					"AgAAAKK3AAAAAAAAo7cAAAAAAAAAAAAAo7cAAAAAAACktwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorcAAAAAAACitwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1456,
+					2,
+					"left_delete",
+					null,
+					"AgAAAKO3AAAAAAAAo7cAAAAAAAABAAAAbaK3AAAAAAAAorcAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAApLcAAAAAAACktwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1457,
+					1,
+					"insert",
+					{
+						"characters": "map_savce"
+					},
+					"CQAAAKK3AAAAAAAAo7cAAAAAAAAAAAAAo7cAAAAAAACktwAAAAAAAAAAAACktwAAAAAAAKW3AAAAAAAAAAAAAKW3AAAAAAAAprcAAAAAAAAAAAAAprcAAAAAAACntwAAAAAAAAAAAACntwAAAAAAAKi3AAAAAAAAAAAAAKi3AAAAAAAAqbcAAAAAAAAAAAAAqbcAAAAAAACqtwAAAAAAAAAAAACqtwAAAAAAAKu3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAorcAAAAAAACitwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1458,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKu3AAAAAAAArLcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAq7cAAAAAAACrtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1459,
+					3,
+					"left_delete",
+					null,
+					"AwAAAKu3AAAAAAAAq7cAAAAAAAABAAAAIKq3AAAAAAAAqrcAAAAAAAABAAAAZam3AAAAAAAAqbcAAAAAAAABAAAAYw",
+					"AQAAAAAAAAABAAAArLcAAAAAAACstwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1460,
+					1,
+					"insert",
+					{
+						"characters": "e"
+					},
+					"AQAAAKm3AAAAAAAAqrcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqbcAAAAAAACptwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1461,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKq3AAAAAAAAq7cAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqrcAAAAAAACqtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1462,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKq3AAAAAAAAqrcAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAq7cAAAAAAACrtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1463,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAKq3AAAAAAAAq7cAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqrcAAAAAAACqtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1464,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKu3AAAAAAAArLcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAq7cAAAAAAACrtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1466,
+					1,
+					"insert",
+					{
+						"characters": " ;+"
+					},
+					"AwAAALK3AAAAAAAAs7cAAAAAAAAAAAAAs7cAAAAAAAC0twAAAAAAAAAAAAC0twAAAAAAALW3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsrcAAAAAAACytwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1467,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAALW3AAAAAAAAtrcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtbcAAAAAAAC1twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1468,
+					3,
+					"left_delete",
+					null,
+					"AwAAALW3AAAAAAAAtbcAAAAAAAABAAAAILS3AAAAAAAAtLcAAAAAAAABAAAAK7O3AAAAAAAAs7cAAAAAAAABAAAAOw",
+					"AQAAAAAAAAABAAAAtrcAAAAAAAC2twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1469,
+					1,
+					"insert",
+					{
+						"characters": ":"
+					},
+					"AQAAALO3AAAAAAAAtLcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAs7cAAAAAAACztwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1470,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAALS3AAAAAAAAtbcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtLcAAAAAAAC0twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1471,
+					1,
+					"left_delete",
+					null,
+					"AQAAALS3AAAAAAAAtLcAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAtbcAAAAAAAC1twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1472,
+					1,
+					"insert",
+					{
+						"characters": "="
+					},
+					"AQAAALS3AAAAAAAAtbcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtLcAAAAAAAC0twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1473,
+					1,
+					"insert",
+					{
+						"characters": " editor_load"
+					},
+					"DAAAALW3AAAAAAAAtrcAAAAAAAAAAAAAtrcAAAAAAAC3twAAAAAAAAAAAAC3twAAAAAAALi3AAAAAAAAAAAAALi3AAAAAAAAubcAAAAAAAAAAAAAubcAAAAAAAC6twAAAAAAAAAAAAC6twAAAAAAALu3AAAAAAAAAAAAALu3AAAAAAAAvLcAAAAAAAAAAAAAvLcAAAAAAAC9twAAAAAAAAAAAAC9twAAAAAAAL63AAAAAAAAAAAAAL63AAAAAAAAv7cAAAAAAAAAAAAAv7cAAAAAAADAtwAAAAAAAAAAAADAtwAAAAAAAMG3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtbcAAAAAAAC1twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1475,
+					1,
+					"insert_completion",
+					{
+						"completion": "editor_load_map_save",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "editor_load_map_save"
+					},
+					"AgAAALa3AAAAAAAAtrcAAAAAAAALAAAAZWRpdG9yX2xvYWS2twAAAAAAAMq3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwbcAAAAAAADBtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1476,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAMq3AAAAAAAAzLcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyrcAAAAAAADKtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1478,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAMy3AAAAAAAAzbcAAAAAAAAAAAAAzbcAAAAAAADRtwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzLcAAAAAAADMtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1483,
+					1,
+					"insert",
+					{
+						"characters": "all"
+					},
+					"BAAAAMu3AAAAAAAAzLcAAAAAAAAAAAAAzrcAAAAAAADOtwAAAAAAAAQAAAAgICAgzLcAAAAAAADNtwAAAAAAAAAAAADNtwAAAAAAAM63AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAy7cAAAAAAADLtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1484,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAMu3AAAAAAAAy7cAAAAAAAADAAAAYWxsy7cAAAAAAADUtwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzrcAAAAAAADOtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1485,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAANS3AAAAAAAA1bcAAAAAAAAAAAAA1bcAAAAAAADWtwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA1LcAAAAAAADUtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1486,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAANa3AAAAAAAA17cAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA1rcAAAAAAADWtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1490,
+					1,
+					"insert",
+					{
+						"characters": "all"
+					},
+					"AwAAAH63AAAAAAAAf7cAAAAAAAAOAAAAdGVtcF9hbGxvY2F0b3J/twAAAAAAAIC3AAAAAAAAAAAAAIC3AAAAAAAAgbcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjLcAAAAAAAB+twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1491,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAH63AAAAAAAAfrcAAAAAAAADAAAAYWxsfrcAAAAAAACHtwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAgbcAAAAAAACBtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1494,
+					1,
+					"insert",
+					{
+						"characters": "al"
+					},
+					"AgAAANK3AAAAAAAA07cAAAAAAAAAAAAA07cAAAAAAADUtwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA0rcAAAAAAADStwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1495,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAANK3AAAAAAAA0rcAAAAAAAACAAAAYWzStwAAAAAAANu3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA1LcAAAAAAADUtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1497,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAANy3AAAAAAAA3bcAAAAAAAAAAAAA3bcAAAAAAADhtwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA3LcAAAAAAADctwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1502,
+					1,
+					"insert",
+					{
+						"characters": "\nif"
+					},
+					"BQAAAOG3AAAAAAAA4rcAAAAAAAAAAAAA4rcAAAAAAADmtwAAAAAAAAAAAADdtwAAAAAAAN23AAAAAAAABAAAACAgICDitwAAAAAAAOO3AAAAAAAAAAAAAOO3AAAAAAAA5LcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4bcAAAAAAADhtwAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					1503,
+					1,
+					"insert",
+					{
+						"characters": " loa"
+					},
+					"BAAAAOS3AAAAAAAA5bcAAAAAAAAAAAAA5bcAAAAAAADmtwAAAAAAAAAAAADmtwAAAAAAAOe3AAAAAAAAAAAAAOe3AAAAAAAA6LcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5LcAAAAAAADktwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1505,
+					1,
+					"insert",
+					{
+						"characters": "ded"
+					},
+					"AwAAAOi3AAAAAAAA6bcAAAAAAAAAAAAA6bcAAAAAAADqtwAAAAAAAAAAAADqtwAAAAAAAOu3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6LcAAAAAAADotwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1506,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAOu3AAAAAAAA7LcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA67cAAAAAAADrtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1507,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAAOy3AAAAAAAA7rcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7LcAAAAAAADstwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1508,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"BgAAAO23AAAAAAAA7rcAAAAAAAAAAAAA7rcAAAAAAADytwAAAAAAAAAAAADytwAAAAAAAPO3AAAAAAAAAAAAAPO3AAAAAAAA97cAAAAAAAAAAAAA7rcAAAAAAADutwAAAAAAAAQAAAAgICAg7rcAAAAAAAD2twAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7bcAAAAAAADttwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1509,
+					1,
+					"insert",
+					{
+						"characters": "return"
+					},
+					"BgAAAPa3AAAAAAAA97cAAAAAAAAAAAAA97cAAAAAAAD4twAAAAAAAAAAAAD4twAAAAAAAPm3AAAAAAAAAAAAAPm3AAAAAAAA+rcAAAAAAAAAAAAA+rcAAAAAAAD7twAAAAAAAAAAAAD7twAAAAAAAPy3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9rcAAAAAAAD2twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1510,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAPy3AAAAAAAA/bcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/LcAAAAAAAD8twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1511,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPy3AAAAAAAA/LcAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA/bcAAAAAAAD9twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1515,
+					1,
+					"insert",
+					{
+						"characters": "!"
+					},
+					"AQAAAOW3AAAAAAAA5rcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5bcAAAAAAADltwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1517,
+					1,
+					"left_delete",
+					null,
+					"AQAAANy3AAAAAAAA3LcAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAA3bcAAAAAAADdtwAAAAAAAAAAAAAAAExA"
+				],
+				[
+					1522,
+					3,
+					"left_delete",
+					null,
+					"AwAAAKe3AAAAAAAAp7cAAAAAAAAGAAAAbG9hZGVkprcAAAAAAACmtwAAAAAAAAEAAAAgpbcAAAAAAACltwAAAAAAAAEAAAAs",
+					"AQAAAAAAAAABAAAAp7cAAAAAAACttwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1527,
+					1,
+					"insert",
+					{
+						"characters": " r"
+					},
+					"AgAAANS3AAAAAAAA1bcAAAAAAAAAAAAA1bcAAAAAAADWtwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA1LcAAAAAAADUtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1528,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAANa3AAAAAAAA17cAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA1rcAAAAAAADWtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1529,
+					2,
+					"left_delete",
+					null,
+					"AgAAANa3AAAAAAAA1rcAAAAAAAABAAAAINW3AAAAAAAA1bcAAAAAAAABAAAAcg",
+					"AQAAAAAAAAABAAAA17cAAAAAAADXtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1530,
+					1,
+					"insert",
+					{
+						"characters": "or_r"
+					},
+					"BAAAANW3AAAAAAAA1rcAAAAAAAAAAAAA1rcAAAAAAADXtwAAAAAAAAAAAADXtwAAAAAAANi3AAAAAAAAAAAAANi3AAAAAAAA2bcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA1bcAAAAAAADVtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1531,
+					1,
+					"insert_completion",
+					{
+						"completion": "or_return",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "or_return"
+					},
+					"AgAAANW3AAAAAAAA1bcAAAAAAAAEAAAAb3JfctW3AAAAAAAA3rcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA2bcAAAAAAADZtwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1533,
+					1,
+					"insert",
+					{
+						"characters": "\\"
+					},
+					"AQAAAN63AAAAAAAA37cAAAAAAAAmAAAACiAgICBpZiAhbG9hZGVkIHsKICAgICAgICByZXR1cm4KICAgIH0",
+					"AQAAAAAAAAABAAAA3rcAAAAAAAAEuAAAAAAAAAAAAAAAMH5A"
+				],
+				[
+					1534,
+					1,
+					"left_delete",
+					null,
+					"AQAAAN63AAAAAAAA3rcAAAAAAAABAAAAXA",
+					"AQAAAAAAAAABAAAA37cAAAAAAADftwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1540,
+					1,
+					"left_delete",
+					null,
+					"AQAAAN+3AAAAAAAA37cAAAAAAAAWBAAACiAgICBpZiAhb3MuZXhpc3RzKE1BUF9GSUxFX1BBVEgpIHsKICAgICAgICByZXR1cm4gZmFsc2UKICAgIH0KCiAgICBtYXBfZGF0YSwgZXJyIDo9IG9zLnJlYWRfZW50aXJlX2ZpbGUoTUFQX0ZJTEVfUEFUSCwgYWxsb2NhdG9yID0gYWxsb2NhdG9yKQogICAgZGVmZXIgZGVsZXRlKG1hcF9kYXRhLCBhbGxvY2F0b3IgPSBhbGxvY2F0b3IpCgogICAgaWYgZXJyICE9IG5pbCB7CiAgICAgICAgZm10LmVwcmludGZsbigiQ2Fubm90IHJlYWQgbWFwIGZpbGUhIikKICAgICAgICByZXR1cm4gZmFsc2UKICAgIH0KCiAgICBoZWFkZXIgOj0gY2FzdCheRWRpdG9yX01hcF9TYXZlX0hlYWRlcilyYXdfZGF0YShtYXBfZGF0YSkKCiAgICBpZiBoZWFkZXIubWFnaWMgIT0gTUFQX1NBVkVfTUFHSUMgewogICAgICAgIGZtdC5lcHJpbnRmbG4oIkluY29ycmVjdCBtYWdpYyEiKQogICAgICAgIHJldHVybiBmYWxzZQogICAgfQoKICAgIGlmIGhlYWRlci52ZXJzaW9uICE9IE1BUF9TQVZFX1ZFUlNJT04gewogICAgICAgIGZtdC5lcHJpbnRmbG4oIkluY29ycmVjdCB2ZXJzaW9uISIpCiAgICAgICAgcmV0dXJuIGZhbHNlCiAgICB9CgogICAgbWFwX3NhdmUgOj0gRWRpdG9yX01hcF9TYXZlIHsKICAgICAgICBmcmVlX2NhbSAgPSBoZWFkZXIuZnJlZV9jYW0sCiAgICAgICAgcGxhdGZvcm1zID0gc2xpY2UucmVpbnRlcnByZXQoCiAgICAgICAgICAgIFtdUGxhdGZvcm0sCiAgICAgICAgICAgIG1hcF9kYXRhW2hlYWRlci5wbGF0Zm9ybXMub2Zmc2V0Ol1bOmhlYWRlci5wbGF0Zm9ybXMubGVuZ3RoXSwKICAgICAgICApLAogICAgICAgIHNlbGVjdGlvbiA9IHsKICAgICAgICAgICAgc2V0ICAgID0gc2xpY2UucmVpbnRlcnByZXQoCiAgICAgICAgICAgICAgICBbXWkzMiwKICAgICAgICAgICAgICAgIG1hcF9kYXRhW2hlYWRlci5zZWxlY3Rpb24uc2V0Lm9mZnNldDpdWzpoZWFkZXIuc2VsZWN0aW9uLnNldC5sZW5ndGhdLAogICAgICAgICAgICApLAogICAgICAgICAgICBsZWFkZXIgPSBoZWFkZXIuc2VsZWN0aW9uLmxlYWRlciwgCiAgICAgICAgfQogICAgfQo",
+					"AQAAAAAAAAABAAAA37cAAAAAAAD1uwAAAAAAAAAAAAAAMH5A"
+				],
+				[
+					1550,
+					1,
+					"insert",
+					{
+						"characters": " not"
+					},
+					"BAAAAOm3AAAAAAAA6rcAAAAAAAAAAAAA6rcAAAAAAADrtwAAAAAAAAAAAADrtwAAAAAAAOy3AAAAAAAAAAAAAOy3AAAAAAAA7bcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6bcAAAAAAADptwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1554,
+					1,
+					"cut",
+					null,
+					"AQAAAAO4AAAAAAAAA7gAAAAAAAAHAAAAZGVzdHJveQ",
+					"AQAAAAAAAAABAAAAA7gAAAAAAAAKuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1556,
+					1,
+					"paste",
+					null,
+					"AQAAAPq3AAAAAAAAAbgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+rcAAAAAAAD6twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1557,
+					1,
+					"insert",
+					{
+						"characters": "_"
+					},
+					"AQAAAAG4AAAAAAAAArgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAbgAAAAAAAABuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1561,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAq4AAAAAAAACrgAAAAAAAABAAAAXw",
+					"AQAAAAAAAAABAAAAC7gAAAAAAAALuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1564,
+					1,
+					"insert",
+					{
+						"characters": "\ndefer"
+					},
+					"BwAAAN63AAAAAAAA37cAAAAAAAAAAAAA37cAAAAAAADjtwAAAAAAAAAAAADjtwAAAAAAAOS3AAAAAAAAAAAAAOS3AAAAAAAA5bcAAAAAAAAAAAAA5bcAAAAAAADmtwAAAAAAAAAAAADmtwAAAAAAAOe3AAAAAAAAAAAAAOe3AAAAAAAA6LcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA3rcAAAAAAADetwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1565,
+					1,
+					"insert",
+					{
+						"characters": " edirt"
+					},
+					"BgAAAOi3AAAAAAAA6bcAAAAAAAAAAAAA6bcAAAAAAADqtwAAAAAAAAAAAADqtwAAAAAAAOu3AAAAAAAAAAAAAOu3AAAAAAAA7LcAAAAAAAAAAAAA7LcAAAAAAADttwAAAAAAAAAAAADttwAAAAAAAO63AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6LcAAAAAAADotwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1566,
+					2,
+					"left_delete",
+					null,
+					"AgAAAO23AAAAAAAA7bcAAAAAAAABAAAAdOy3AAAAAAAA7LcAAAAAAAABAAAAcg",
+					"AQAAAAAAAAABAAAA7rcAAAAAAADutwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1567,
+					1,
+					"insert",
+					{
+						"characters": "tor_un"
+					},
+					"BgAAAOy3AAAAAAAA7bcAAAAAAAAAAAAA7bcAAAAAAADutwAAAAAAAAAAAADutwAAAAAAAO+3AAAAAAAAAAAAAO+3AAAAAAAA8LcAAAAAAAAAAAAA8LcAAAAAAADxtwAAAAAAAAAAAADxtwAAAAAAAPK3AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7LcAAAAAAADstwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1570,
+					1,
+					"insert_completion",
+					{
+						"completion": "editor_unload_map_save",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "editor_unload_map_save"
+					},
+					"AgAAAOm3AAAAAAAA6bcAAAAAAAAJAAAAZWRpdG9yX3Vu6bcAAAAAAAD/twAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA8rcAAAAAAADytwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1571,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAP+3AAAAAAAAAbgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/7cAAAAAAAD/twAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1572,
+					1,
+					"insert",
+					{
+						"characters": "map"
+					},
+					"AwAAAAC4AAAAAAAAAbgAAAAAAAAAAAAAAbgAAAAAAAACuAAAAAAAAAAAAAACuAAAAAAAAAO4AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAALgAAAAAAAAAuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1574,
+					1,
+					"insert",
+					{
+						"characters": "_sa"
+					},
+					"AwAAAAO4AAAAAAAABLgAAAAAAAAAAAAABLgAAAAAAAAFuAAAAAAAAAAAAAAFuAAAAAAAAAa4AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAA7gAAAAAAAADuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1575,
+					1,
+					"insert_completion",
+					{
+						"completion": "map_save",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "map_save"
+					},
+					"AgAAAAC4AAAAAAAAALgAAAAAAAAGAAAAbWFwX3NhALgAAAAAAAAIuAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABrgAAAAAAAAGuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1578,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAAi4AAAAAAAACbgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACLgAAAAAAAAIuAAAAAAAAAAAAAAA8HFA"
+				],
+				[
+					1579,
+					1,
+					"insert",
+					{
+						"characters": " a;"
+					},
+					"AwAAAAm4AAAAAAAACrgAAAAAAAAAAAAACrgAAAAAAAALuAAAAAAAAAAAAAALuAAAAAAAAAy4AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACbgAAAAAAAAJuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1580,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAu4AAAAAAAAC7gAAAAAAAABAAAAOw",
+					"AQAAAAAAAAABAAAADLgAAAAAAAAMuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1581,
+					1,
+					"insert",
+					{
+						"characters": "l"
+					},
+					"AQAAAAu4AAAAAAAADLgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAC7gAAAAAAAALuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1582,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAAAq4AAAAAAAACrgAAAAAAAACAAAAYWwKuAAAAAAAABO4AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADLgAAAAAAAAMuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1583,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAABO4AAAAAAAAFLgAAAAAAAAAAAAAFLgAAAAAAAAVuAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAE7gAAAAAAAATuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1584,
+					1,
+					"insert",
+					{
+						"characters": " al"
+					},
+					"AwAAABW4AAAAAAAAFrgAAAAAAAAAAAAAFrgAAAAAAAAXuAAAAAAAAAAAAAAXuAAAAAAAABi4AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFbgAAAAAAAAVuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1585,
+					1,
+					"insert_completion",
+					{
+						"completion": "allocator",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "allocator"
+					},
+					"AgAAABa4AAAAAAAAFrgAAAAAAAACAAAAYWwWuAAAAAAAAB+4AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAGLgAAAAAAAAYuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1588,
+					1,
+					"cut",
+					null,
+					"AQAAAIS4AAAAAAAAhLgAAAAAAAAxAAAAICAgIC8vIFdlIHdpbGwgZnJlZSBtYXBfZGF0YSBvbmNlIHRoZSBzY29wZSBlbmRzCg",
+					"AQAAAAAAAAABAAAAtLgAAAAAAAC0uAAAAAAAAAAAAAAAAHxA"
+				],
+				[
+					1605,
+					1,
+					"left_delete",
+					null,
+					"AQAAAH+4AAAAAAAAf7gAAAAAAAAEAAAAZGF0YQ",
+					"AQAAAAAAAAABAAAAf7gAAAAAAACDuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1606,
+					1,
+					"insert",
+					{
+						"characters": "save"
+					},
+					"BAAAAH+4AAAAAAAAgLgAAAAAAAAAAAAAgLgAAAAAAACBuAAAAAAAAAAAAACBuAAAAAAAAIK4AAAAAAAAAAAAAIK4AAAAAAAAg7gAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAf7gAAAAAAAB/uAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1607,
+					1,
+					"insert",
+					{
+						"characters": " data"
+					},
+					"BQAAAIO4AAAAAAAAhLgAAAAAAAAAAAAAhLgAAAAAAACFuAAAAAAAAAAAAACFuAAAAAAAAIa4AAAAAAAAAAAAAIa4AAAAAAAAh7gAAAAAAAAAAAAAh7gAAAAAAACIuAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAg7gAAAAAAACDuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1615,
+					1,
+					"reindent",
+					null,
+					"AQAAAFe5AAAAAAAAW7kAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAV7kAAAAAAABXuQAAAAAAAAAAAAAAoG5A"
+				],
+				[
+					1616,
+					1,
+					"insert",
+					{
+						"characters": "///"
+					},
+					"AwAAAFu5AAAAAAAAXLkAAAAAAAAAAAAAXLkAAAAAAABduQAAAAAAAAAAAABduQAAAAAAAF65AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAW7kAAAAAAABbuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1617,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAF65AAAAAAAAX7kAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXrkAAAAAAABeuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1618,
+					2,
+					"left_delete",
+					null,
+					"AgAAAF65AAAAAAAAXrkAAAAAAAABAAAAIF25AAAAAAAAXbkAAAAAAAABAAAALw",
+					"AQAAAAAAAAABAAAAX7kAAAAAAABfuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1619,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAF25AAAAAAAAXrkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXbkAAAAAAABduQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1622,
+					1,
+					"insert",
+					{
+						"characters": "coy"
+					},
+					"AwAAAF65AAAAAAAAX7kAAAAAAAAAAAAAX7kAAAAAAABguQAAAAAAAAAAAABguQAAAAAAAGG5AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXrkAAAAAAABeuQAAAAAAAAAAAAAAgEhA"
+				],
+				[
+					1623,
+					1,
+					"left_delete",
+					null,
+					"AQAAAGC5AAAAAAAAYLkAAAAAAAABAAAAeQ",
+					"AQAAAAAAAAABAAAAYbkAAAAAAABhuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1624,
+					1,
+					"insert",
+					{
+						"characters": "py"
+					},
+					"AgAAAGC5AAAAAAAAYbkAAAAAAAAAAAAAYbkAAAAAAABiuQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAYLkAAAAAAABguQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1625,
+					1,
+					"insert",
+					{
+						"characters": " over"
+					},
+					"BQAAAGK5AAAAAAAAY7kAAAAAAAAAAAAAY7kAAAAAAABkuQAAAAAAAAAAAABkuQAAAAAAAGW5AAAAAAAAAAAAAGW5AAAAAAAAZrkAAAAAAAAAAAAAZrkAAAAAAABnuQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAYrkAAAAAAABiuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1626,
+					1,
+					"insert",
+					{
+						"characters": " the"
+					},
+					"BAAAAGe5AAAAAAAAaLkAAAAAAAAAAAAAaLkAAAAAAABpuQAAAAAAAAAAAABpuQAAAAAAAGq5AAAAAAAAAAAAAGq5AAAAAAAAa7kAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAZ7kAAAAAAABnuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1627,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAGu5AAAAAAAAbLkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAa7kAAAAAAABruQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1630,
+					1,
+					"left_delete",
+					null,
+					"AQAAAF65AAAAAAAAXrkAAAAAAAABAAAAYw",
+					"AQAAAAAAAAABAAAAX7kAAAAAAABfuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1631,
+					1,
+					"insert",
+					{
+						"characters": "C"
+					},
+					"AQAAAF65AAAAAAAAX7kAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXrkAAAAAAABeuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1634,
+					1,
+					"left_delete",
+					null,
+					"AQAAAF65AAAAAAAAXrkAAAAAAAABAAAAQw",
+					"AQAAAAAAAAABAAAAX7kAAAAAAABfuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1635,
+					1,
+					"insert",
+					{
+						"characters": "Resort"
+					},
+					"BgAAAF65AAAAAAAAX7kAAAAAAAAAAAAAX7kAAAAAAABguQAAAAAAAAAAAABguQAAAAAAAGG5AAAAAAAAAAAAAGG5AAAAAAAAYrkAAAAAAAAAAAAAYrkAAAAAAABjuQAAAAAAAAAAAABjuQAAAAAAAGS5AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXrkAAAAAAABeuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1636,
+					3,
+					"left_delete",
+					null,
+					"AwAAAGO5AAAAAAAAY7kAAAAAAAABAAAAdGK5AAAAAAAAYrkAAAAAAAABAAAAcmG5AAAAAAAAYbkAAAAAAAABAAAAbw",
+					"AQAAAAAAAAABAAAAZLkAAAAAAABkuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1645,
+					1,
+					"paste",
+					null,
+					"AQAAAF65AAAAAAAAdbkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXrkAAAAAAABeuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1646,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAHW5AAAAAAAAdrkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAdbkAAAAAAAB1uQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1648,
+					1,
+					"left_delete",
+					null,
+					"AQAAAHa5AAAAAAAAdrkAAAAAAAAPAAAAUmVzb3B5IG92ZXIgdGhl",
+					"AQAAAAAAAAABAAAAdrkAAAAAAACFuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1649,
+					1,
+					"insert",
+					{
+						"characters": "copies"
+					},
+					"BgAAAHa5AAAAAAAAd7kAAAAAAAAAAAAAd7kAAAAAAAB4uQAAAAAAAAAAAAB4uQAAAAAAAHm5AAAAAAAAAAAAAHm5AAAAAAAAerkAAAAAAAAAAAAAerkAAAAAAAB7uQAAAAAAAAAAAAB7uQAAAAAAAHy5AAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAdrkAAAAAAAB2uQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1650,
+					1,
+					"insert",
+					{
+						"characters": " that"
+					},
+					"BQAAAHy5AAAAAAAAfbkAAAAAAAAAAAAAfbkAAAAAAAB+uQAAAAAAAAAAAAB+uQAAAAAAAH+5AAAAAAAAAAAAAH+5AAAAAAAAgLkAAAAAAAAAAAAAgLkAAAAAAACBuQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAfLkAAAAAAAB8uQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1651,
+					1,
+					"insert",
+					{
+						"characters": " snap"
+					},
+					"BQAAAIG5AAAAAAAAgrkAAAAAAAAAAAAAgrkAAAAAAACDuQAAAAAAAAAAAACDuQAAAAAAAIS5AAAAAAAAAAAAAIS5AAAAAAAAhbkAAAAAAAAAAAAAhbkAAAAAAACGuQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAgbkAAAAAAACBuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1652,
+					1,
+					"insert",
+					{
+						"characters": " d"
+					},
+					"AgAAAIa5AAAAAAAAh7kAAAAAAAAAAAAAh7kAAAAAAACIuQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhrkAAAAAAACGuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1653,
+					2,
+					"left_delete",
+					null,
+					"AgAAAIe5AAAAAAAAh7kAAAAAAAABAAAAZIa5AAAAAAAAhrkAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAiLkAAAAAAACIuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1654,
+					1,
+					"insert",
+					{
+						"characters": "shot"
+					},
+					"BAAAAIa5AAAAAAAAh7kAAAAAAAAAAAAAh7kAAAAAAACIuQAAAAAAAAAAAACIuQAAAAAAAIm5AAAAAAAAAAAAAIm5AAAAAAAAirkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhrkAAAAAAACGuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1655,
+					1,
+					"insert",
+					{
+						"characters": " data"
+					},
+					"BQAAAIq5AAAAAAAAi7kAAAAAAAAAAAAAi7kAAAAAAACMuQAAAAAAAAAAAACMuQAAAAAAAI25AAAAAAAAAAAAAI25AAAAAAAAjrkAAAAAAAAAAAAAjrkAAAAAAACPuQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAirkAAAAAAACKuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1656,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAI+5AAAAAAAAkLkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAj7kAAAAAAACPuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1657,
+					1,
+					"left_delete",
+					null,
+					"AQAAAI+5AAAAAAAAj7kAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAkLkAAAAAAACQuQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1661,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOS5AAAAAAAA5LkAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAA5bkAAAAAAADluQAAAAAAAAAAAAAAgHhA"
+				],
+				[
+					1678,
+					4,
+					"left_delete",
+					null,
+					"CAAAAPu2AAAAAAAA+7YAAAAAAAABAAAAYcG2AAAAAAAAwbYAAAAAAAABAAAAYfm2AAAAAAAA+bYAAAAAAAABAAAAdMC2AAAAAAAAwLYAAAAAAAABAAAAdPe2AAAAAAAA97YAAAAAAAABAAAAYb+2AAAAAAAAv7YAAAAAAAABAAAAYfW2AAAAAAAA9bYAAAAAAAABAAAAZL62AAAAAAAAvrYAAAAAAAABAAAAZA",
+					"AQAAAAAAAAACAAAAwrYAAAAAAADCtgAAAAAAAAAAAAAAAPC//LYAAAAAAAD8tgAAAAAAAAAAAAAAoGBA"
+				],
+				[
+					1679,
+					1,
+					"insert",
+					{
+						"characters": "save"
+					},
+					"CAAAAPS2AAAAAAAA9bYAAAAAAAAAAAAAvrYAAAAAAAC/tgAAAAAAAAAAAAD2tgAAAAAAAPe2AAAAAAAAAAAAAL+2AAAAAAAAwLYAAAAAAAAAAAAA+LYAAAAAAAD5tgAAAAAAAAAAAADAtgAAAAAAAMG2AAAAAAAAAAAAAPq2AAAAAAAA+7YAAAAAAAAAAAAAwbYAAAAAAADCtgAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAvrYAAAAAAAC+tgAAAAAAAAAAAAAAAPC/9LYAAAAAAAD0tgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1687,
+					1,
+					"insert",
+					{
+						"characters": "&s"
+					},
+					"AgAAAAC4AAAAAAAAAbgAAAAAAAAAAAAAAbgAAAAAAAACuAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAALgAAAAAAAAAuAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					1688,
+					1,
+					"delete_word",
+					{
+						"forward": false
+					},
+					"AQAAAAG4AAAAAAAAAbgAAAAAAAABAAAAcw",
+					"AQAAAAAAAAABAAAAArgAAAAAAAACuAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "debug.odin",
+			"file_size": 23139,
+			"file_write_time": 134399532591487660,
+			"settings":
+			{
+				"buffer_size": 23139,
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+			]
+		}
 	],
 	"build_system": "",
 	"build_system_choices":
@@ -753,10 +6646,12 @@
 	],
 	"file_history":
 	[
+		"/mnt/fedora-extra/Personal/pistol_boost/scene_gameplay.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/arena.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/mesh.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/settings.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/language.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/physics.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/arena.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/scene_editor.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/player.odin",
 		"/home/hongphuc/odin-lang/odin/base/runtime/core_builtin.odin",
@@ -771,7 +6666,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/frame_time.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/map.pbmp",
 		"/home/hongphuc/odin-lang/odin/core/fmt/fmt.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene_gameplay.odin",
 		"/home/hongphuc/odin-lang/odin/core/nbio/nbio.odin",
 		"/home/hongphuc/odin-lang/odin/core/compress/common.odin",
 		"/home/hongphuc/odin-lang/odin/base/builtin/builtin.odin",
@@ -810,7 +6704,6 @@
 		"/home/hongphuc/Personal/java_stuff/Biet Doi Sieu Robot Zero Xoay Map Key Sykeo99/0006.ie",
 		"/home/hongphuc/Personal/java_stuff/Biet Doi Sieu Robot Zero Xoay Map Key Sykeo99/game/GameMIDlet.class",
 		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/examples/texcube/main.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/mesh.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/sokol/gfx/gfx.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/main.odin",
 		"/home/hongphuc/odin-lang/odin/core/rexcode/isa/rsp/tools/verify_against_armips.sh",
@@ -891,6 +6784,14 @@
 		"case_sensitive": false,
 		"find_history":
 		[
+			"editor_load_map_save",
+			"editor_init_map_default",
+			"editor_restore_snapshot",
+			"editor_destroy_snapshot",
+			"editor_push_snapshot",
+			"editor_init_map_default",
+			"editor_int_map_default",
+			"editor_load_map",
 			"unload_lang_font_configs",
 			"make_dynamic_array",
 			"editor_destroy_snapshot",
@@ -1010,15 +6911,7 @@
 			"clicked_on_3d\n",
 			"editor_drag_state_finish",
 			"editor_drag_state_any_active",
-			"editor_drag_state_finish_all",
-			"get_platform_under_cursor",
-			"finish",
-			"has_hold_state",
-			".A",
-			"assert",
-			"has_delta",
-			"scene.undo.stack_current",
-			"scene.undo.stack[scene.undo.stack_current]"
+			"editor_drag_state_finish_all"
 		],
 		"highlight": true,
 		"in_selection": false,
@@ -1026,6 +6919,9 @@
 		"regex": false,
 		"replace_history":
 		[
+			"editor_snapshot_restore",
+			"editor_snapshot_destroy",
+			"editor_snapshot_push",
 			"editor_selection_contains",
 			"snapshot.selected",
 			"camera",
@@ -1084,6 +6980,103 @@
 		{
 			"sheets":
 			[
+				{
+					"buffer": 0,
+					"file": "physics.odin",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 4023,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								678,
+								678
+							]
+						],
+						"settings":
+						{
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/physics.odin",
+							"syntax": "Packages/Odin/Odin.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 310.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "scene_editor.odin",
+					"selected": true,
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 47899,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								47105,
+								47105
+							]
+						],
+						"settings":
+						{
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/scene_editor.odin",
+							"syntax": "Packages/Odin/Odin.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 22536.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "debug.odin",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 23139,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								14874,
+								16784
+							]
+						],
+						"settings":
+						{
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/debug.odin",
+							"syntax": "Packages/Odin/Odin.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 8044.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"stack_multiselect": false,
+					"type": "text"
+				}
 			]
 		}
 	],
@@ -1185,7 +7178,7 @@
 	"project": "pistol_boost.sublime-project",
 	"replace":
 	{
-		"height": 48.0
+		"height": 68.0
 	},
 	"save_all_on_build": true,
 	"select_file":
@@ -1194,6 +7187,18 @@
 		"last_filter": "",
 		"selected_items":
 		[
+			[
+				"deb",
+				"pistol_boost/debug.odin"
+			],
+			[
+				"de",
+				"pistol_boost/debug.odin"
+			],
+			[
+				"sce",
+				"pistol_boost/scene_gameplay.odin"
+			],
 			[
 				"lan",
 				"pistol_boost/language.odin"
@@ -1291,14 +7296,6 @@
 				"pistol_boost/scene_gameplay.odin"
 			],
 			[
-				"sce",
-				"pistol_boost/scene_editor.odin"
-			],
-			[
-				"deb",
-				"pistol_boost/debug.odin"
-			],
-			[
 				"cam",
 				"pistol_boost/camera.odin"
 			],
@@ -1385,10 +7382,6 @@
 			[
 				"scee",
 				"scene_editor.odin"
-			],
-			[
-				"de",
-				"debug.odin"
 			],
 			[
 				"edtir",
@@ -1607,7 +7600,7 @@
 	"show_minimap": true,
 	"show_open_files": false,
 	"show_tabs": true,
-	"side_bar_visible": false,
+	"side_bar_visible": true,
 	"side_bar_width": 209.0,
 	"status_bar_visible": true,
 	"template_settings":

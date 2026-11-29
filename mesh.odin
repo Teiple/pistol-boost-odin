@@ -43,34 +43,35 @@ mesh_create_from_data :: proc(data : Mesh_Data) -> (mesh : Mesh)  {
     return mesh
 }
 
-mesh_create_box :: proc(half_size : [3]f32) -> Mesh {
+mesh_create_box :: proc(half_size : [3]f32, color : [4]f32, offset : [3]f32 = 0) -> Mesh {
 	// cube vertex buffer
     vertices : []Vertex = {
-        {{-1.0, -1.0, -1.0}, 1, { 0, 0 }},  
-        {{ 1.0, -1.0, -1.0}, 1, { 1, 0 }},  
-        {{ 1.0,  1.0, -1.0}, 1, { 1, 1 }},  
-        {{-1.0,  1.0, -1.0}, 1, { 0, 1 }},  
-        {{-1.0, -1.0,  1.0}, 1, { 0, 0 }},  
-        {{ 1.0, -1.0,  1.0}, 1, { 1, 0 }},  
-        {{ 1.0,  1.0,  1.0}, 1, { 1, 1 }},  
-        {{-1.0,  1.0,  1.0}, 1, { 0, 1 }},  
-        {{-1.0, -1.0, -1.0}, 1, { 0, 0 }},  
-        {{-1.0,  1.0, -1.0}, 1, { 1, 0 }},  
-        {{-1.0,  1.0,  1.0}, 1, { 1, 1 }},  
-        {{-1.0, -1.0,  1.0}, 1, { 0, 1 }},  
-        {{ 1.0, -1.0, -1.0}, 1, { 0, 0 }},  
-        {{ 1.0,  1.0, -1.0}, 1, { 1, 0 }},  
-        {{ 1.0,  1.0,  1.0}, 1, { 1, 1 }},  
-        {{ 1.0, -1.0,  1.0}, 1, { 0, 1 }},  
-        {{-1.0, -1.0, -1.0}, 1, { 0, 0 }},  
-        {{-1.0, -1.0,  1.0}, 1, { 1, 0 }},  
-        {{ 1.0, -1.0,  1.0}, 1, { 1, 1 }},  
-        {{ 1.0, -1.0, -1.0}, 1, { 0, 1 }},  
-        {{-1.0,  1.0, -1.0}, 1, { 0, 0 }},  
-        {{-1.0,  1.0,  1.0}, 1, { 1, 0 }},  
-        {{ 1.0,  1.0,  1.0}, 1, { 1, 1 }},  
-        {{ 1.0,  1.0, -1.0}, 1, { 0, 1 }},  
+        { position = {-1.0, -1.0, -1.0}, uv = { 0, 0 }},  
+        { position = { 1.0, -1.0, -1.0}, uv = { 1, 0 }},  
+        { position = { 1.0,  1.0, -1.0}, uv = { 1, 1 }},  
+        { position = {-1.0,  1.0, -1.0}, uv = { 0, 1 }},  
+        { position = {-1.0, -1.0,  1.0}, uv = { 0, 0 }},  
+        { position = { 1.0, -1.0,  1.0}, uv = { 1, 0 }},  
+        { position = { 1.0,  1.0,  1.0}, uv = { 1, 1 }},  
+        { position = {-1.0,  1.0,  1.0}, uv = { 0, 1 }},  
+        { position = {-1.0, -1.0, -1.0}, uv = { 0, 0 }},  
+        { position = {-1.0,  1.0, -1.0}, uv = { 1, 0 }},  
+        { position = {-1.0,  1.0,  1.0}, uv = { 1, 1 }},  
+        { position = {-1.0, -1.0,  1.0}, uv = { 0, 1 }},  
+        { position = { 1.0, -1.0, -1.0}, uv = { 0, 0 }},  
+        { position = { 1.0,  1.0, -1.0}, uv = { 1, 0 }},  
+        { position = { 1.0,  1.0,  1.0}, uv = { 1, 1 }},  
+        { position = { 1.0, -1.0,  1.0}, uv = { 0, 1 }},  
+        { position = {-1.0, -1.0, -1.0}, uv = { 0, 0 }},  
+        { position = {-1.0, -1.0,  1.0}, uv = { 1, 0 }},  
+        { position = { 1.0, -1.0,  1.0}, uv = { 1, 1 }},  
+        { position = { 1.0, -1.0, -1.0}, uv = { 0, 1 }},  
+        { position = {-1.0,  1.0, -1.0}, uv = { 0, 0 }},  
+        { position = {-1.0,  1.0,  1.0}, uv = { 1, 0 }},  
+        { position = { 1.0,  1.0,  1.0}, uv = { 1, 1 }},  
+        { position = { 1.0,  1.0, -1.0}, uv = { 0, 1 }},  
     }
+
     // create an index buffer for the cube
     indices := []u16 {
          0,  1,  2,   0,  2,  3,
@@ -82,13 +83,62 @@ mesh_create_box :: proc(half_size : [3]f32) -> Mesh {
     }
 
     for &v in vertices {
-    	v.color     = {v.position.x, v.position.y, v.position.z, 1}
-    	v.color.rgb = v.color.xyz * 0.5 + 0.5
-    	v.position  *= half_size
+    	v.color      = color
+        v.color.rgb *= v.position.z * .5 + .5
+    	v.position   = v.position * half_size + offset
     }
 
     return mesh_create_from_data({vertices, indices})
 }
+
+mesh_create_slope :: proc(
+    corner : Slope_Corner,
+    size   : [3]f32,
+    color  : [4]f32,
+) -> Mesh {
+    bl :: [2]f32{0, 0}
+    br :: [2]f32{1, 0}
+    tl :: [2]f32{0, 1}
+    tr :: [2]f32{1, 1}
+
+    p0, p1, p2 : [2]f32
+    switch corner {
+    case .Bottom_Left:
+        p0, p1, p2 = bl, br, tl
+    case .Bottom_Right:
+        p0, p1, p2 = br, tr, bl
+    case .Top_Left:
+        p0, p1, p2 = tl, bl, tr
+    case .Top_Right:
+        p0, p1, p2 = tr, tl, br
+    }
+
+    vertices := [6]Vertex {
+        { position = {p0.x, p0.y, 0}, uv = {0, 0}},
+        { position = {p1.x, p1.y, 0}, uv = {1, 0}},
+        { position = {p2.x, p2.y, 0}, uv = {0, 1}},
+        { position = {p0.x, p0.y, 1}, uv = {0, 0}},
+        { position = {p1.x, p1.y, 1}, uv = {1, 0}},
+        { position = {p2.x, p2.y, 1}, uv = {0, 1}},
+    }
+
+    indices := [24]u16 {
+        1, 2, 0,
+        5, 4, 3,
+        4, 1, 0,  3, 4, 0,
+        5, 2, 1,  4, 5, 1,
+        3, 0, 2,  5, 3, 2,
+    }
+
+    for &v in vertices {
+        v.color      = color
+        v.color.rgb *= v.position.z
+        v.position   = v.position * size
+    }
+
+    return mesh_create_from_data({vertices[:], indices[:]})
+}
+
 
 // convert any triangle indices to line indices that can be used for wire drawing
 // used dynamic here since it keeps the allocator so we don't need to keep track of it
