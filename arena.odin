@@ -29,7 +29,7 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, platforms: []Platform, allo
 		shape_def.baseMaterial.restitution = 0.2
 		shape_def.filter = physics_filter_create(
             {.Static_World},
-            {.Player_Physics, .Enemy_Physics}
+            {.Player_Physics, .Enemy_Physics},
         )
 
         platform_position := p.origin + p.size * .5

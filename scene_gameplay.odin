@@ -26,18 +26,19 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         menu_stack_init(&scene.menu_stack)
         
         physics_init(&scene.physics)
-        player_init(&scene.player, &scene.physics, {0, 0, 0})
+        player_init(&scene.player, &scene.physics, {0, 2, 0})
         follow_camera_init(&scene.follow_camera)
 
         viewport_set_clear_color(ctx.viewport, hsv(140, 0.4, 0.2))
 
         debug_draw_init(&scene.debug_draw)
 
-        // platforms, loaded := editor_load_map_platforms()
-        // if !loaded {
-        //     panic("Cannot load map!")
-        // }
-        // scene.platforms = platforms
+        map_save, loaded := editor_load_map_save()
+        if !loaded do panic("Cannot load map!")
+        defer editor_unload_map_save(&map_save)
+
+        scene.platforms = make([dynamic]Platform, len = 0, cap = 20)
+        append(&scene.platforms, ..map_save.platforms)
 
         arena_init(&scene.arena, &scene.physics, scene.platforms[:])
     },

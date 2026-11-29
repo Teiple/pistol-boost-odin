@@ -85,6 +85,7 @@ Editor_Frame_Action :: enum u8 {
     Save,
     Delete_All,
     Select_All,
+    Replace,
 }
 
 Editor_Settings :: struct {
@@ -218,7 +219,7 @@ editor_selection_select_all :: proc(scene : ^Scene_Editor) {
 editor_undo_init :: proc(scene : ^Scene_Editor) {
     scene.undo.stack_current      = -1
     scene.undo.saved_index        = 0
-    editor_push_snapshot(scene, skip_time_check = true)
+    editor_snapshot_push(scene, skip_time_check = true)
 }
 
 editor_snapshot_make :: proc(scene : ^Scene_Editor) -> Editor_Snapshot {
@@ -231,7 +232,7 @@ editor_snapshot_make :: proc(scene : ^Scene_Editor) -> Editor_Snapshot {
     }
 }
 
-editor_push_snapshot :: proc(scene : ^Scene_Editor, skip_time_check := false) {
+editor_snapshot_push :: proc(scene : ^Scene_Editor, skip_time_check := false) {
     if !skip_time_check && time.tick_diff(scene.undo.last_undo_time, time.tick_now()) <= UNDO_TIMEOUT {
         return
     }
@@ -241,13 +242,13 @@ editor_push_snapshot :: proc(scene : ^Scene_Editor, skip_time_check := false) {
     scene.undo.stack_max = scene.undo.stack_current
 
     resolved_index := scene.undo.stack_current % len(scene.undo.stack)
-    editor_destroy_snapshot(scene.undo.stack[resolved_index])
+    editor_snapshot_destroy(scene.undo.stack[resolved_index])
 
     scene.undo.stack[resolved_index] = snapshot
     scene.undo.last_undo_time = time.tick_now()
 }
 
-editor_restore_snapshot :: proc(scene : ^Scene_Editor, snapshot : Editor_Snapshot) {
+editor_snapshot_restore :: proc(scene : ^Scene_Editor, snapshot : Editor_Snapshot) {
     clear(&scene.platforms)
     clear(&scene.selection.set)
 
@@ -261,7 +262,7 @@ editor_undo :: proc(scene : ^Scene_Editor) {
         return
     } 
     scene.undo.stack_current -= 1
-    editor_restore_snapshot(scene, scene.undo.stack[scene.undo.stack_current % len(scene.undo.stack)])
+    editor_snapshot_restore(scene, scene.undo.stack[scene.undo.stack_current % len(scene.undo.stack)])
 }
 
 editor_has_undo :: proc(scene : ^Scene_Editor) -> bool {
@@ -273,7 +274,7 @@ editor_redo :: proc(scene : ^Scene_Editor) {
         return
     } 
     scene.undo.stack_current += 1
-    editor_restore_snapshot(scene, scene.undo.stack[scene.undo.stack_current % len(scene.undo.stack)])
+    editor_snapshot_restore(scene, scene.undo.stack[scene.undo.stack_current % len(scene.undo.stack)])
 }
 
 editor_has_redo :: proc(scene : ^Scene_Editor) -> bool {
@@ -289,15 +290,18 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         scene.drag_state.
             data.face_extend_targets = make([dynamic]Face_Extend_Target, len = 0, cap = 10)
         
-        editor_load_map(scene, ctx)
-        editor_undo_init(scene)
-        
+        map_loaded := editor_load_map(scene, ctx)
+        if !map_loaded {
+            editor_init_map_default(scene, ctx)
+        }
+
+        editor_undo_init(scene)        
     },
     destroy = proc(scene : ^Scene_Editor, ctx : Game_Context) {
         debug_draw_destroy(&scene.debug_draw)        
         delete(scene.platforms)
         for &snapshot in scene.undo.stack {
-            editor_destroy_snapshot(snapshot)
+            editor_snapshot_destroy(snapshot)
         }
         delete(scene.selection.set)
         delete(scene.drag_state.data.face_extend_targets)
@@ -484,7 +488,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                     value  = platform.origin,
                 ); changed {
                     platform.origin = new_value
-                    editor_push_snapshot(scene)
+                    editor_snapshot_push(scene)
                 }
 
                 if new_value, changed := editor_property_vector3(
@@ -496,7 +500,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                     min_value = MIN_PLATFORM_SIZE, 
                 ); changed {
                     platform.size = new_value
-                    editor_push_snapshot(scene)
+                    editor_snapshot_push(scene)
                 }
 
                 if slope, ok := &platform.variant.(Platform_Slope); ok {
@@ -508,7 +512,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                         value  = slope.corner
                     ); changed {
                         slope.corner = new_value
-                        editor_push_snapshot(scene)
+                        editor_snapshot_push(scene)
                     }
                 }
 
@@ -520,7 +524,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                     slot = ui_slot(&layout, 50),
                 ); clicked {
                     snap_platform_to_grid(platform, ctx.settings.editor.grid_size)
-                    editor_push_snapshot(scene)
+                    editor_snapshot_push(scene)
                 }
 
                 if _, clicked := ui_push_label_button_with_icon(
@@ -531,7 +535,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                     slot = ui_slot(&layout, 50),
                 ); clicked {
                     platform.origin.z = 0
-                    editor_push_snapshot(scene)
+                    editor_snapshot_push(scene)
                 }
             }
         }
@@ -736,6 +740,16 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         if .Select_All in scene.frame_actions {
             editor_selection_select_all(scene)
         } else
+        // Handle replacement
+        if .Replace in scene.frame_actions && len(scene.selection.set) == 1 {
+            switch ctx.settings.editor.next_platform {
+            case .Box:
+                scene.platforms[scene.selection.leader.?].variant = Platform_Box{}
+            case .Slope:
+                scene.platforms[scene.selection.leader.?].variant = Platform_Slope{}
+            }
+            push_snapshot = true
+        } else
         // Handle saving
         if .Save in scene.frame_actions {
             scene.undo.saved_index = scene.undo.stack_current
@@ -744,7 +758,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
 
         // Selection now resolve directly
         if push_snapshot {
-            editor_push_snapshot(scene)
+            editor_snapshot_push(scene)
         }
         
         scene.selection.new_counter    -= 1
@@ -812,6 +826,10 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
 
         if ctrl && ev.type == .KEY_DOWN && ev.key_code == .A {
             scene.frame_actions += { .Add } if shift else { .Select_All } 
+        }
+
+        if ctrl && ev.type == .KEY_DOWN && ev.key_code == .R {
+            scene.frame_actions += { .Replace } 
         }
 
         if ctrl && shift && ev.type == .KEY_DOWN && ev.key_code == .DELETE {
@@ -1127,13 +1145,13 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
 editor_drag_state_finish :: proc(scene : ^Scene_Editor, ctx : Game_Context) {
     if scene.drag_state.face_extend.is_active {
         if scene.drag_state.face_extend.has_delta {
-            editor_push_snapshot(scene, skip_time_check = true)
+            editor_snapshot_push(scene, skip_time_check = true)
         }
         scene.drag_state.face_extend = {}
     }
     if scene.drag_state.move.is_active {
         if scene.drag_state.move.has_delta {
-            editor_push_snapshot(scene, skip_time_check = true)
+            editor_snapshot_push(scene, skip_time_check = true)
         }
         scene.drag_state.move = {}
     }
@@ -1263,9 +1281,12 @@ editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.temp_allocat
     scene.last_save_time = time.tick_now()
 }
 
-editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := context.temp_allocator) -> (ok : bool) {
+editor_init_map_default :: proc(scene : ^Scene_Editor, ctx : Game_Context) {
+    free_camera_init_default(&scene.free_cam, ctx.viewport)
+}
+
+editor_load_map_save :: proc(allocator := context.allocator) -> (map_save : Editor_Map_Save, loaded : bool) {
     if !os.exists(MAP_FILE_PATH) {
-        free_camera_init_default(&scene.free_cam, ctx.viewport)
         return
     }
 
@@ -1289,24 +1310,36 @@ editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := 
         return
     }
 
-    map_save := Editor_Map_Save {
+    return Editor_Map_Save {
         free_cam  = header.free_cam,
         platforms = slice.reinterpret(
-            []Platform,
-            map_data[header.platforms.offset:][:header.platforms.length],
+            []Platform, slice.clone(
+                map_data[header.platforms.offset:][:header.platforms.length],
+                allocator = allocator,
+            ),
         ),
         selection = {
             set    = slice.reinterpret(
-                []i32,
-                map_data[header.selection.set.offset:][:header.selection.set.length],
+                []i32, slice.clone(
+                    map_data[header.selection.set.offset:][:header.selection.set.length],
+                ),
             ),
             leader = header.selection.leader, 
         }
+    },
+    true
+}
 
-    }
+editor_unload_map_save :: proc(map_save : ^Editor_Map_Save, allocator := context.allocator) {
+    delete(map_save.platforms,     allocator = allocator)
+    delete(map_save.selection.set, allocator = allocator)
+}
 
-    // Do call editor_destroy_snapshot on this one, since the platforms point to the map_data
-    // We will free map_data once the scope ends
+editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := context.allocator) -> (ok: bool ){
+    map_save := editor_load_map_save(allocator = allocator) or_return
+    defer editor_unload_map_save(&map_save, allocator = allocator)
+
+    // Do not call editor_destroy_snapshot on this one, since the platforms point to the map_save data
     snapshot := Editor_Snapshot {
         selection = {
             set    = map_save.selection.set,
@@ -1314,14 +1347,13 @@ editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := 
         },
         platforms = map_save.platforms,
     }
-
-    editor_restore_snapshot(scene, snapshot)
+    // editor_snapshot_restore copies that snapshot data 
+    editor_snapshot_restore(scene, snapshot)
     scene.free_cam = map_save.free_cam
-
     return true
 }
 
-editor_destroy_snapshot :: proc(snapshot : Editor_Snapshot) {
+editor_snapshot_destroy :: proc(snapshot : Editor_Snapshot) {
     delete(snapshot.platforms)
     delete(snapshot.selection.set)
 }

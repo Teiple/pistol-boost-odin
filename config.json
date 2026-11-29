@@ -17,8 +17,8 @@
 	},
 	"editor": {
 		"grid_size": 0.25,
-		"view_mode": "Perspective",
-		"next_platform": "Slope",
+		"view_mode": "Ortho_Front",
+		"next_platform": "Box",
 		"lock_z": true,
 		"snap_to_grid": true
 	}
