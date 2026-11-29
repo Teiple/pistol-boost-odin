@@ -339,6 +339,50 @@ debug_draw_push_wire_box :: proc(
     append(&draw.modes[.Lines].indices,  ..indices[:])
 }
 
+debug_draw_push_marker :: proc(
+    draw      : ^Debug_Draw,
+    position  : [3]f32, 
+    color     : [4]f32, 
+    half_size : f32 = .25
+) {
+    assert(draw.active)
+
+    cur_vbuf_len := len(draw.modes[.Lines].vertices)
+    cur_ibuf_len := len(draw.modes[.Lines].indices)
+    
+    vertex_count :: 6
+    index_count  :: 6
+
+    vertices : [vertex_count]Vertex = {
+        { position = { -1,  0,  0} },
+        { position = {  1,  0,  0} },
+        { position = {  0, -1,  0} },
+        { position = {  0,  1,  0} },
+        { position = {  0,  0, -1} },
+        { position = {  0,  0,  1} },
+    }
+
+    indices : [index_count]u16 = { 0, 1, 2, 3, 4, 5}
+    indices += u16(cur_vbuf_len)
+
+    for &v in vertices {
+        v.position = v.position * half_size + position
+        v.color    = color
+    }
+
+    assert(
+        uint(cur_vbuf_len + vertex_count) <= draw.modes[.Lines].current_vbuf_cap,
+        "Exceed vbuf cap!",
+    )
+    assert(
+        uint(cur_ibuf_len + index_count) <= draw.modes[.Lines].current_ibuf_cap,
+        "Exceed ibuf cap!",
+    )
+
+    append(&draw.modes[.Lines].vertices, ..vertices[:])
+    append(&draw.modes[.Lines].indices,  ..indices[:])
+}
+
 debug_draw_push_sphere :: proc(
     draw     : ^Debug_Draw,
     radius   : f32,
@@ -419,9 +463,9 @@ debug_draw_push_wire_sphere :: proc(
     }
 }
 
-debug_draw_push_platform_box :: proc(
+debug_draw_push_brush_box :: proc(
     draw         : ^Debug_Draw,
-    box          : Platform_Instance(Platform_Box),
+    box          : Brush_Instance(Brush_Box),
     color        : [4]f32,
     wire_color   : [4]f32,
 ) {
@@ -434,16 +478,16 @@ debug_draw_push_platform_box :: proc(
         position  = box.origin + box.size * 0.5,
     )
 
-    debug_draw_push_wire_platform_box(
+    debug_draw_push_wire_brush_box(
         draw  = draw,
         box   = box,
         color = wire_color,
     )
 }
 
-debug_draw_push_platform_slope :: proc(
+debug_draw_push_brush_slope :: proc(
     draw         : ^Debug_Draw,
-    slope        : Platform_Instance(Platform_Slope),
+    slope        : Brush_Instance(Brush_Slope),
     color        : [4]f32,
     wire_color   : [4]f32,
 ) {
@@ -497,16 +541,16 @@ debug_draw_push_platform_slope :: proc(
     append(&draw.modes[.Triangles].vertices, ..vertices[:])
     append(&draw.modes[.Triangles].indices,  ..indices[:])
 
-    debug_draw_push_wire_platform_slope(
+    debug_draw_push_wire_brush_slope(
         draw  = draw,
         slope = slope,
         color = wire_color,
     )
 }
 
-debug_draw_push_wire_platform_box :: proc(
+debug_draw_push_wire_brush_box :: proc(
     draw  : ^Debug_Draw,
-    box   : Platform_Instance(Platform_Box),
+    box   : Brush_Instance(Brush_Box),
     color : [4]f32 = {1, 0, 0, 1},
 ) {
     debug_draw_push_wire_box(
@@ -517,9 +561,9 @@ debug_draw_push_wire_platform_box :: proc(
     )
 }
 
-debug_draw_push_wire_platform_slope :: proc(
+debug_draw_push_wire_brush_slope :: proc(
     draw  : ^Debug_Draw,
-    slope : Platform_Instance(Platform_Slope),
+    slope : Brush_Instance(Brush_Slope),
     color : [4]f32 = {1, 0, 0, 1},
 ) {
     assert(draw.active)

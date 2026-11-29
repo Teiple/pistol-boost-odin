@@ -15,7 +15,6 @@ Scene_Gameplay :: struct {
     player        : Player,
     arena         : Arena,
     debug_draw    : Debug_Draw,
-    platforms     : [dynamic]Platform
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
@@ -25,26 +24,17 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         menu_stack_init(&scene.menu_stack)
         
         physics_init(&scene.physics)
+        arena_init(&scene.arena, &scene.physics)
 
-        player_spawn_position : [3]f32 = {0, 2, 0}
+        player_spawn_position := scene.arena.player_spawn_position
 
-        player_init(&scene.player, &scene.physics, player_spawn_position)
-        follow_camera_init(&scene.follow_camera)
+        player_init(&scene.player, &scene.physics, position = player_spawn_position)
+        follow_camera_init(&scene.follow_camera, offset = {0, 1, 5}, smoothness = 12)
 
         viewport_set_clear_color(ctx.viewport, hsv(140, 0.4, 0.2))
+        camera_init_default(ctx.camera)
 
         debug_draw_init(&scene.debug_draw)
-
-        map_save, loaded := editor_load_map_save()
-        if !loaded do panic("Cannot load map!")
-        defer editor_unload_map_save(&map_save)
-
-        scene.platforms = make([dynamic]Platform, len = 0, cap = 20)
-        append(&scene.platforms, ..map_save.platforms)
-
-        arena_init(&scene.arena, &scene.physics, scene.platforms[:])
-
-        camera_init_default(ctx.camera)
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         debug_draw_destroy(&scene.debug_draw)
@@ -59,8 +49,6 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             mesh_destroy(&m)
         }
         delete(scene.meshes)
-
-        delete(scene.platforms)
     },
     update_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         if menu_stack_active(&scene.menu_stack) do ui_capture_input(ctx.ui)
@@ -84,9 +72,9 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             dt  = dt,
         )
         follow_camera_update_3d(
-            follow_cam    = &scene.follow_camera,
-            camera        = ctx.camera,
-            target_pos    = player_get_interpolated_position(
+            follow_cam = &scene.follow_camera,
+            camera     = ctx.camera,
+            target_pos = player_get_interpolated_position(
                 &scene.player,
                 &scene.physics,
             ),

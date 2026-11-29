@@ -9,11 +9,20 @@ Arena_Geometry :: struct {
 }
 
 Arena :: struct {
-	body       : b3.BodyId,
-    geometries : [dynamic]Arena_Geometry
+    geometries : [dynamic]Arena_Geometry,
+    
+    player_spawn_position : [3]f32,
+	
+	body : b3.BodyId,
 }
 
-arena_init :: proc(arena: ^Arena, physics: ^Physics, platforms: []Platform, allocator := context.allocator) {
+arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.allocator) {
+   	map_save, loaded := editor_load_map_save(allocator = allocator)
+    if !loaded {
+    	panic("Cannot load map!")
+    }
+    defer editor_unload_map_save(&map_save, allocator = allocator)
+
     arena.geometries = make([dynamic]Arena_Geometry, allocator = allocator)
 
 	body_def         := b3.DefaultBodyDef()
@@ -21,27 +30,36 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, platforms: []Platform, allo
 	body_def.position = {0, 0, 0}
 	arena.body        = b3.CreateBody(physics.world, body_def)
 
-	for &p in platforms {
-		half_size := p.size * 0.5
+	for &b in map_save.brushes {
+		half_size := b.size * 0.5
 		
-		hull_data      : ^b3.HullData
+		hull : ^b3.HullData
+		defer if hull != nil {
+			b3.DestroyHull(hull)
+		}
 		
-		switch &variant in p.variant {
-		case Platform_Box: 
+		switch &variant in b.variant {
+		case Brush_Box: 
 			points := box_unit_points(half_size, half_size)
-			hull_data  = b3.CreateHull(
+			hull    = b3.CreateHull(
 				points         = raw_data(points[:]),
 				pointCount     = 8, 
 				maxVertexCount = 8,
 			)
-		case Platform_Slope:
-			points := slope_unit_points(variant.corner, p.size)
-			hull_data  = b3.CreateHull(
+		case Brush_Slope:
+			points := slope_unit_points(variant.corner, b.size)
+			hull    = b3.CreateHull(
 				points         = raw_data(points[:]),
 				pointCount     = 6, 
 				maxVertexCount = 6,
 			)
+		case Brush_Spawner:
+			if variant.actor == .Player {
+				arena.player_spawn_position = b.origin
+			}
+			continue
 		}
+
 		shape_def := b3.DefaultShapeDef()
 		shape_def.baseMaterial.friction = 0.6
 		shape_def.baseMaterial.restitution = 0.2
@@ -53,31 +71,32 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, platforms: []Platform, allo
 		_ = b3.CreateTransformedHullShape(
             bodyId      = arena.body,
 			def         = shape_def,
-			hull        = hull_data,
-			transform   = {p = p.origin, q = 1},
+			hull        = hull,
+			transform   = {p = b.origin, q = 1},
 			scale       = {1, 1, 1},
 		)
 		
 		// Create meshes
-		switch &variant in p.variant {
-        case Platform_Box:
+		switch &variant in b.variant {
+        case Brush_Box:
         	append(&arena.geometries, {
-	            position = p.origin,
+	            position = b.origin,
 	            mesh     = mesh_create_box(
 	            	half_size = half_size,
 	            	offset    = half_size,
 	            	color     = 1,
 	            )
 	        })
-        case Platform_Slope:
+        case Brush_Slope:
         	append(&arena.geometries, {
-	            position = p.origin,
+	            position = b.origin,
 	            mesh     = mesh_create_slope(
 	            	corner = variant.corner,
-	            	size   = p.size,
+	            	size   = b.size,
 	            	color  = 1,
 	            )
 	        })
+        case Brush_Spawner:
         }
         
 	}

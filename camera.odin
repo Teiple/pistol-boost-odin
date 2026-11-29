@@ -83,7 +83,7 @@ Follow_Camera :: struct {
     smoothness : f32,
 }
 
-follow_camera_init :: proc(follow_cam: ^Follow_Camera, offset: [3]f32 = {0, 0, 3.0}, smoothness: f32 = 12.0) {
+follow_camera_init :: proc(follow_cam: ^Follow_Camera, offset: [3]f32, smoothness: f32) {
     follow_cam^ = {
         enabled    = true,
         offset     = offset,

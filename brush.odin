@@ -1,27 +1,32 @@
 package main
 
+import "core:math"
+import "core:fmt"
 import "core:math/linalg"
 import "base:intrinsics"
 
-MIN_PLATFORM_SIZE    :: [3]f32{ .1, .1, .1}
+MIN_BRUSH_SIZE :: [3]f32{ .1, .1, .1}
+SPAWNER_RADIUS :: f32(0.1)
 
-Platform :: struct {
+Brush :: struct {
     origin  : [3]f32,
     size    : [3]f32,    
-    variant : Platform_Variant
+    variant : Brush_Variant,
 }
 
-Platform_Type :: enum u8 {
+Brush_Type :: enum u8 {
     Box,
     Slope,
+    Spawner,
 }
 
-Platform_Variant :: union {
-    Platform_Box,
-    Platform_Slope,
+Brush_Variant :: union {
+    Brush_Box,
+    Brush_Slope,
+    Brush_Spawner,
 }
 
-Platform_Box :: struct{
+Brush_Box :: struct {
 }
 
 Slope_Corner :: enum u8 {
@@ -31,19 +36,92 @@ Slope_Corner :: enum u8 {
     Top_Right,
 }
 
-Platform_Slope :: struct {
+Brush_Slope :: struct {
     corner : Slope_Corner,
 }
 
-Platform_Instance :: struct($T: typeid)
-    where intrinsics.type_is_variant_of(Platform_Variant, T)
+Spawn_Actor :: enum u8 {
+    Player
+}
+
+Brush_Spawner :: struct {
+    actor : Spawn_Actor,
+}
+
+Brush_Any :: struct {}
+
+Brush_Instance :: struct($T: typeid)
+    where T == Brush_Any || intrinsics.type_is_variant_of(Brush_Variant, T)
 {
-    using base : ^Platform,
+    using base : ^Brush,
     using var  : ^T,
 }
 
-platform_instance :: proc(platform: ^Platform, variant : ^$T) -> Platform_Instance(T) {
-    return { base = platform, var = variant }
+Brush_Instance_Any  :: Brush_Instance(Brush_Any)
+Brush_Callbacks_Any :: Brush_Callbacks(Brush_Any)
+
+Brush_Callbacks :: struct($T : typeid)
+    where T == Brush_Any || intrinsics.type_is_variant_of(Brush_Variant, T)
+{
+    draw_3d        : proc(brush: Brush_Instance(T), draw: ^Debug_Draw, selected: bool),
+    ray_check_hit  : proc(brush: Brush_Instance(T), ray_origin, ray_dir: [3]f32) -> (dist: f32, hit: bool),
+    draw_inspector : proc(brush: Brush_Instance(T), scene: ^Scene_Editor, ui: ^Ui, layout: ^Ui_Layout, ctx: Game_Context),
+}
+
+brush_instance :: proc(brush: ^Brush, variant : ^$T) -> Brush_Instance(T) {
+    return { base = brush, var = variant }
+}
+
+brush_get_callbacks :: proc(brush : ^Brush, loc := #caller_location) -> (Brush_Callbacks_Any, Brush_Instance_Any) {
+    convert_cbs :: proc(brush : ^Brush, variant : ^$T, cbs : Brush_Callbacks(T)) -> (Brush_Callbacks_Any, Brush_Instance_Any) {
+        return transmute(Brush_Callbacks_Any)cbs, { base = brush, var = cast(^Brush_Any)variant }
+    }
+
+    switch &v in brush.variant {
+    case Brush_Box:
+        return convert_cbs(brush, &v, BRUSH_BOX_CALLBACKS)
+    case Brush_Slope:
+        return convert_cbs(brush, &v, BRUSH_SLOPE_CALLBACKS)
+    case Brush_Spawner:
+        return convert_cbs(brush, &v, BRUSH_SPAWNER_CALLBACKS)
+    }
+
+    panic("Unreachable")
+}
+
+brush_create :: proc(type : Brush_Type, origin : [3]f32) -> Brush {
+    switch type {
+    case .Box:
+        return {
+            origin  = origin,
+            size    = 1,
+            variant = Brush_Box {},
+        }
+    case .Slope:
+        return {
+            origin  = origin,
+            size    = 1,
+            variant = Brush_Slope {
+                corner = .Bottom_Left,
+            },
+        }
+    case .Spawner:
+        return {
+            origin  = origin,
+            variant = Brush_Spawner {},
+        }
+    }
+    panic("Unreachable")
+}
+
+brush_can_face_extend :: proc(brush : Brush) -> bool {
+    switch _ in brush.variant {
+    case Brush_Box, Brush_Slope:
+        return true
+    case Brush_Spawner:
+        return false
+    }
+    return false
 }
 
 // Platform ultility data lookup 
@@ -234,6 +312,28 @@ ray_box_intersect :: proc(
     return t_near, hit_face, true
 }
 
+ray_sphere_intersect :: proc(
+    ray_origin    : [3]f32,
+    ray_direction : [3]f32,
+    center        : [3]f32,
+    radius        : f32,
+) -> (dist : f32, hit : bool) {
+    oc := ray_origin - center
+    a  := linalg.dot(ray_direction, ray_direction)
+    b  := linalg.dot(oc, ray_direction)
+    c  := linalg.dot(oc, oc) - radius * radius
+    discriminant := b * b - a * c
+    if discriminant < 0 do return 0, false
+
+    sqrt_d := math.sqrt(discriminant)
+    t := (-b - sqrt_d) / a
+    if t < 0 {
+        t = (-b + sqrt_d) / a
+    }
+    if t < 0 do return 0, false
+    return t, true
+}
+
 ray_segment_distance_sqr :: proc(ro, rd, p0, p1: [3]f32) -> f32 {
     u := p1 - p0
     v := rd
@@ -314,7 +414,7 @@ pick_box_face :: proc(
 pick_box_face_multi :: proc(
     ray_origin    : [3]f32,
     ray_direction : [3]f32,
-    platforms     : []Platform,
+    brushes       : []Brush,
     indices       : []i32,
 ) -> (pick_index : i32, pick_face: Box_Face) {
     pick_index = -1
@@ -322,11 +422,13 @@ pick_box_face_multi :: proc(
     // Check direct hit first
     best_dist := max(f32)
     for index in indices {
+        if !brush_can_face_extend(brushes[index]) do continue
+
         if dist, face, hit := ray_box_intersect(
             ray_origin    = ray_origin,
             ray_direction = ray_direction,
-            box_origin    = platforms[index].origin,
-            box_size      = platforms[index].size,
+            box_origin    = brushes[index].origin,
+            box_size      = brushes[index].size,
         ); hit && dist < best_dist {
             best_dist  = dist 
             pick_index = index
@@ -339,7 +441,9 @@ pick_box_face_multi :: proc(
     best_dist = max(f32)
     
     for index in indices {
-        edges := get_box_edges(platforms[index].origin, platforms[index].size)
+        if !brush_can_face_extend(brushes[index]) do continue
+
+        edges := get_box_edges(brushes[index].origin, brushes[index].size)
         for edge in edges {
             n0 := box_face_normals[edge.f0]
             n1 := box_face_normals[edge.f1]
@@ -365,23 +469,25 @@ pick_box_face_multi :: proc(
 pick_face_extend_targets :: proc(
     lead_index : i32,
     lead_face  : Box_Face,
-    platforms  : []Platform,
+    brushes    : []Brush,
     indices    : []i32,
     targets    : ^[dynamic]Face_Extend_Target,
 ) {
     lead_normal       := box_face_normals       [lead_face]
     lead_normal_index := box_face_normal_indices[lead_face]
-    lead_center       := platforms[lead_index].origin + platforms[lead_index].size * .5
-    lead_face_pos     := lead_center + lead_normal * platforms[lead_index].size * .5
+    lead_center       := brushes[lead_index].origin + brushes[lead_index].size * .5
+    lead_face_pos     := lead_center + lead_normal * brushes[lead_index].size * .5
 
     for index in indices {
-        center        := platforms[index].origin + platforms[index].size * .5
-        face_position := center + lead_normal * platforms[index].size * .5
+        if !brush_can_face_extend(brushes[index]) do continue
+
+        center        := brushes[index].origin + brushes[index].size * .5
+        face_position := center + lead_normal * brushes[index].size * .5
         if abs(face_position[lead_normal_index] - lead_face_pos[lead_normal_index]) < 1e-8 {
             append(targets, {
                 index          = index,
-                initial_origin = platforms[index].origin,
-                initial_size   = platforms[index].size,
+                initial_origin = brushes[index].origin,
+                initial_size   = brushes[index].size,
             })
         }
     }
@@ -428,17 +534,25 @@ ray_plane_intersect :: proc(
     return ray_origin + t * ray_direction, true
 }
 
-snap_platform_to_grid :: proc(platform : ^Platform, grid_unit : f32) {
-    platform.origin = linalg.round(platform.origin / grid_unit) * grid_unit
-    platform.size   = linalg.round(platform.size / grid_unit) * grid_unit
-    platform.size   = linalg.max(platform.size, MIN_PLATFORM_SIZE)
+snap_brush_to_grid :: proc(brush : ^Brush, grid_unit : f32) {
+    brush.origin = linalg.round(brush.origin / grid_unit) * grid_unit
+    if brush_can_face_extend(brush^) {
+        brush.size = linalg.round(brush.size / grid_unit) * grid_unit
+        brush.size = linalg.max(brush.size, MIN_BRUSH_SIZE)
+    }
 }
 
-get_centroid_of_platforms :: proc(platforms : []Platform, indices : []i32) -> (centroid : [3]f32) {
+get_centroid_of_brushes :: proc(brushes : []Brush, indices : []i32) -> (centroid : [3]f32) {
     if len(indices) == 0 do return
 
     for index in indices {
-        centroid += platforms[index].origin + platforms[index].size * .5 
+        brush := brushes[index]
+        switch _ in brush.variant {
+        case Brush_Box, Brush_Slope:
+            centroid += brush.origin + brush.size * .5
+        case Brush_Spawner:
+            centroid += brush.origin
+        }
     }
     centroid /= cast(f32)len(indices) 
     return

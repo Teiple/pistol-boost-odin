@@ -22,7 +22,7 @@ MAP_FILE_PATH := MAP_DIR + "/" + MAP_FILE
 
 // Stole from ravn scene saving
 MAP_SAVE_MAGIC   :: (u32('p') << 0) | (u32('b') << 8) | (u32('m') << 16) | (u32('p') << 24)
-MAP_SAVE_VERSION :: 0
+MAP_SAVE_VERSION :: 3
 
 Range :: struct {
     offset : u32,
@@ -33,23 +33,17 @@ Editor_Map_Save_Header :: struct {
     magic     : u32,
     version   : u32,
 
-    platforms : Range,
+    brushes   : Range,
     free_cam  : Free_Camera,
     selection : struct {
         set    : Range,
         leader : Maybe(i32),
     },
-    spawner   : struct {
-        player : [3]f32
-    },
 }
 
 Editor_Map_Save :: struct {
-    platforms : []Platform,
+    brushes   : []Brush,
     free_cam  : Free_Camera,
-    spawner   : struct {
-        player : [3]f32
-    },
     selection : struct {
         set    : []i32,
         leader : Maybe(i32) 
@@ -63,7 +57,7 @@ Editor_View_Mode :: enum {
 }  
 
 Editor_Snapshot :: struct {
-    platforms : []Platform,
+    brushes   : []Brush,
     selection : struct {
         set    : []i32,
         leader : Maybe(i32),
@@ -97,7 +91,7 @@ Editor_Frame_Action :: enum u8 {
 Editor_Settings :: struct {
     grid_size      : f32,
     view_mode      : Editor_View_Mode,
-    next_platform  : Platform_Type,
+    next_brush     : Brush_Type,
     lock_z         : bool,
     snap_to_grid   : bool,
 }
@@ -105,7 +99,7 @@ Editor_Settings :: struct {
 DEFAULT_EDITOR_SETTINGS : Editor_Settings : {
     grid_size     = .125,
     view_mode     = .Perspective,
-    next_platform = .Box,
+    next_brush    = .Box,
     lock_z        = true,
     snap_to_grid  = true,
 }
@@ -119,11 +113,7 @@ Face_Extend_Target :: struct {
 Scene_Editor :: struct {
     debug_draw        : Debug_Draw, 
     free_cam          : Free_Camera,
-    platforms         : [dynamic]Platform,
-
-    spawner : struct {
-        player : [3]f32, 
-    },
+    brushes           : [dynamic]Brush,
 
     selection : struct {
         set         : [dynamic]i32,
@@ -210,11 +200,11 @@ editor_selection_toggle :: proc(scene : ^Scene_Editor, index : i32) {
 }
 
 editor_selection_select_all :: proc(scene : ^Scene_Editor) {
-    if len(scene.platforms) == 0 do return
+    if len(scene.brushes) == 0 do return
 
     prev_leader := scene.selection.leader
     editor_selection_clear(scene)
-    for _, index in scene.platforms {
+    for _, index in scene.brushes {
         append(&scene.selection.set, i32(index))
     }
     if prev_leader != nil {
@@ -234,7 +224,7 @@ editor_undo_init :: proc(scene : ^Scene_Editor) {
 
 editor_snapshot_make :: proc(scene : ^Scene_Editor) -> Editor_Snapshot {
     return {
-        platforms  = slice.clone(scene.platforms[:]),
+        brushes    = slice.clone(scene.brushes[:]),
         selection  = {
             set    = slice.clone(scene.selection.set[:]),
             leader = scene.selection.leader,
@@ -259,10 +249,10 @@ editor_snapshot_push :: proc(scene : ^Scene_Editor, skip_time_check := false) {
 }
 
 editor_snapshot_restore :: proc(scene : ^Scene_Editor, snapshot : Editor_Snapshot) {
-    clear(&scene.platforms)
+    clear(&scene.brushes)
     clear(&scene.selection.set)
 
-    append(&scene.platforms,     ..snapshot.platforms[:])
+    append(&scene.brushes,       ..snapshot.brushes[:])
     append(&scene.selection.set, ..snapshot.selection.set[:])
     scene.selection.leader = snapshot.selection.leader
 }
@@ -295,8 +285,8 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
     init = proc(scene : ^Scene_Editor, ctx : Game_Context) {        
         debug_draw_init(&scene.debug_draw)
 
-        scene.platforms         = make([dynamic]Platform,  len = 0, cap = 50)
-        scene.selection.set     = make([dynamic]i32,       len = 0, cap = 10)
+        scene.brushes           = make([dynamic]Brush, len = 0, cap = 50)
+        scene.selection.set     = make([dynamic]i32,   len = 0, cap = 10)
         scene.drag_state.
             data.face_extend_targets = make([dynamic]Face_Extend_Target, len = 0, cap = 10)
         
@@ -309,7 +299,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
     },
     destroy = proc(scene : ^Scene_Editor, ctx : Game_Context) {
         debug_draw_destroy(&scene.debug_draw)        
-        delete(scene.platforms)
+        delete(scene.brushes)
         for &snapshot in scene.undo.stack {
             editor_snapshot_destroy(snapshot)
         }
@@ -447,15 +437,16 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
 
             if new_value, changed := ui_push_combo_box(
                 ui      = ui,
-                id      = "add_platform",
+                id      = "add_brush",
                 slot    = ui_slot(&layout, 150),
-                options = [Platform_Type]string {
-                    .Box   = "Box",
-                    .Slope = "Slope",
+                options = [Brush_Type]string {
+                    .Box     = "Box",
+                    .Slope   = "Slope",
+                    .Spawner = "Spawner",
                 },
-                value   = ctx.settings.editor.next_platform,
+                value   = ctx.settings.editor.next_brush,
             ); changed {
-                ctx.settings.editor.next_platform = new_value
+                ctx.settings.editor.next_brush = new_value
             }
 
             if _, clicked := ui_push_label_button_with_icon(
@@ -486,74 +477,19 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
 
                 layout := ui_layout_begin(ui, .Vertical, pad = 8, gap = 8)
 
-                platform := &scene.platforms[current_selection]
+                brush := &scene.brushes[current_selection]
                 
                 ui_push_layout_text(ui, &layout, fmt.tprintf("Index %03d", current_selection))
 
-                if new_value, changed := editor_property_vector3(
-                    ui     = ui,
-                    layout = &layout,
-                    id     = "origin",
-                    label  = "Origin",
-                    value  = platform.origin,
-                ); changed {
-                    platform.origin = new_value
-                    editor_snapshot_push(scene)
-                }
-
-                if new_value, changed := editor_property_vector3(
-                    ui        = ui,
-                    layout    = &layout,
-                    id        = "size",
-                    label     = "Size",
-                    value  = platform.size,                    
-                    min_value = MIN_PLATFORM_SIZE, 
-                ); changed {
-                    platform.size = new_value
-                    editor_snapshot_push(scene)
-                }
-
-                if slope, ok := &platform.variant.(Platform_Slope); ok {
-                    if new_value, changed := editor_property_slope_corner(
-                        ui     = ui,
-                        layout = &layout,
-                        id     = "slope_corner",
-                        label  = "Slope Corner",
-                        value  = slope.corner
-                    ); changed {
-                        slope.corner = new_value
-                        editor_snapshot_push(scene)
-                    }
-                }
-
-                if _, clicked := ui_push_label_button_with_icon(
-                    ui   = ui,
-                    id   = "snap_to_grid",
-                    text = "Snap to Grid",
-                    icon = .Snap,
-                    slot = ui_slot(&layout, 50),
-                ); clicked {
-                    snap_platform_to_grid(platform, ctx.settings.editor.grid_size)
-                    editor_snapshot_push(scene)
-                }
-
-                if _, clicked := ui_push_label_button_with_icon(
-                    ui   = ui,
-                    id   = "reset_z",
-                    text = "Reset Z",
-                    icon = .Reset,
-                    slot = ui_slot(&layout, 50),
-                ); clicked {
-                    platform.origin.z = 0
-                    editor_snapshot_push(scene)
-                }
+                cbs, inst := brush_get_callbacks(brush)
+                cbs.draw_inspector(inst, scene, ui, &layout, ctx)
             }
         }
         
                 
     },
     update_3d = proc(scene : ^Scene_Editor, ctx : Game_Context, dt : f32) {
-        get_platform_under_cursor :: proc(scene : ^Scene_Editor, ctx : Game_Context) -> (index: Maybe(i32)) {
+        get_brush_under_cursor :: proc(scene : ^Scene_Editor, ctx : Game_Context) -> (index: Maybe(i32)) {
             ray_origin, ray_direction := viewport_get_mouse_world_ray(
                 ctx.viewport,
                 ctx.camera,
@@ -563,29 +499,12 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
             min_select_dist : f32        = max(f32)
             closest_index   : Maybe(i32) = nil
             
-            for &platform, i in scene.platforms {
-                switch &variant in platform.variant {
-                    case Platform_Box:
-                        if dist, _, hit := ray_box_intersect(
-                            ray_origin    = ray_origin,
-                            ray_direction = ray_direction,
-                            box_origin    = platform.origin,
-                            box_size      = platform.size,
-                        ); hit && (dist < min_select_dist || (dist == min_select_dist && editor_selection_contains(scene, i32(i)))) {
-                            min_select_dist = dist
-                            closest_index   = i32(i)
-                        }
-                    case Platform_Slope:
-                        if dist, hit := ray_slope_interesect(
-                            ray_origin    = ray_origin,
-                            ray_direction = ray_direction,
-                            slope_origin  = platform.origin,
-                            slope_size    = platform.size,
-                            slope_corner  = variant.corner,
-                        ); hit && dist < min_select_dist {
-                            min_select_dist = dist
-                            closest_index   = i32(i)
-                        }
+            for &brush, i in scene.brushes {
+                cbs, inst := brush_get_callbacks(&brush)
+                if dist, hit := cbs.ray_check_hit(inst, ray_origin, ray_direction);
+                    hit && (dist < min_select_dist || (dist == min_select_dist && editor_selection_contains(scene, i32(i)))) {
+                    min_select_dist = dist
+                    closest_index   = i32(i)
                 }
             }
 
@@ -594,13 +513,13 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
 
         debug_draw_begin(&scene.debug_draw)
 
-        clicked_platform : Maybe(i32) = nil 
-        clicked_on_3d    : bool       = false
+        clicked_brush : Maybe(i32) = nil 
+        clicked_on_3d : bool       = false
 
         if ctx.mouse.state[.Left] == .Pressed && editor_is_position_in_3d_region(ctx, ctx.mouse.position) {
             clicked_on_3d              = true
             scene.input.focused_region = editor_is_position_in_3d_region(ctx, ctx.mouse.position) ? .Region_3D : .Region_Ui
-            clicked_platform           = get_platform_under_cursor(scene, ctx)  
+            clicked_brush              = get_brush_under_cursor(scene, ctx)  
         }
 
         debug_draw_push_grid(
@@ -612,43 +531,20 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
             planes     = editor_get_grid_axis(ctx),
         )
 
-        for &platform, i in scene.platforms {
-            selected := editor_selection_contains(scene, i32(i))
-
-            switch &variant in platform.variant {
-                case Platform_Box:
-                    debug_draw_push_platform_box(
-                        draw         = &scene.debug_draw,
-                        box          = platform_instance(&platform, &variant),
-                        color        = selected ? hsv(190, 1,  1) : hsv(200, 1, 1),
-                        wire_color   = selected ? hsv(190, 1, .4) : hsv(200, .4, .4),
-                    )
-                case Platform_Slope: 
-                    debug_draw_push_platform_slope(
-                        draw         = &scene.debug_draw,
-                        slope        = platform_instance(&platform, &variant),
-                        color        = selected ? hsv(190, 1,  1) : hsv(200, 1, 1),
-                        wire_color   = selected ? hsv(190, 1, .4) : hsv(200, .4, .4),
-                    )
-            }
+        for &brush, i in scene.brushes {
+            selected  := editor_selection_contains(scene, i32(i))
+            cbs, inst := brush_get_callbacks(&brush)
+            cbs.draw_3d(inst, &scene.debug_draw, selected)
         }
 
-        // Draw spawner
-        debug_draw_push_sphere(
-            draw     = &scene.debug_draw,
-            radius   = .25,
-            color    = hsv(340),
-            position = scene.spawner.player,  
-        )
-
-        editor_drag_state_update(scene, ctx, clicked_platform, clicked_on_3d)
+        editor_drag_state_update(scene, ctx, clicked_brush, clicked_on_3d)
 
         if ctx.mouse.state[.Left] == .Released && scene.input.focused_region == .Region_3D {
             editor_drag_state_finish(scene, ctx)
         }
 
         if clicked_on_3d && !editor_drag_state_active(scene, ctx) {
-            if index, ok := clicked_platform.?; ok {
+            if index, ok := clicked_brush.?; ok {
                 if scene.input.modifiers[.Ctrl] != .Down {
                     editor_selection_clear(scene)
                 }
@@ -687,14 +583,14 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         if .Delete in scene.frame_actions && len(scene.selection.set) > 0 {
             slice.reverse_sort(scene.selection.set[:])
             for index in scene.selection.set {
-                unordered_remove(&scene.platforms, index)
+                unordered_remove(&scene.brushes, index)
             }
             editor_selection_clear(scene)
             push_snapshot = true
         } else
-        // Handle deleting all platforms
+        // Handle deleting all brushes
         if .Delete_All in scene.frame_actions {
-            clear(&scene.platforms)
+            clear(&scene.brushes)
             editor_selection_clear(scene)
             push_snapshot = true
         } else
@@ -707,7 +603,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 spawn_position = min(f32)
                 // find highest point above current selection set as a spawn point 
                 for index in scene.selection.set {
-                    point := scene.platforms[index].origin + scene.platforms[index].size
+                    point := scene.brushes[index].origin + scene.brushes[index].size
                     if point.y > spawn_position.y {
                         spawn_position = point
                     }
@@ -715,22 +611,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 spawn_position.xz -= spawn_size.xz                                
             }
 
-            switch ctx.settings.editor.next_platform {
-                case .Box:
-                    append(&scene.platforms, {
-                        origin  = spawn_position,
-                        size    = 1,
-                        variant = Platform_Box {},
-                    })
-                case .Slope:
-                    append(&scene.platforms, {
-                        origin  = spawn_position,
-                        size    = 1,
-                        variant = Platform_Slope {
-                            corner = .Bottom_Left,
-                        }
-                    })
-            }
+            append(&scene.brushes, brush_create(ctx.settings.editor.next_brush, spawn_position))
 
             // We can technically push snapshot directly now but let go with a standard
             push_snapshot = true
@@ -739,10 +620,10 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         if .Duplicate in scene.frame_actions && len(scene.selection.set) > 0 {
             prev_leader := scene.selection.leader.?
             prev_leader_set_index := -1
-            // Loop through all of the selected platforms, duplicate them in place and then select them
+            // Loop through all of the selected brushes, duplicate them in place and then select them
             for index, i in scene.selection.set {
-                append(&scene.platforms, scene.platforms[index])
-                scene.selection.set[i] = cast(i32)len(scene.platforms) - 1
+                append(&scene.brushes, scene.brushes[index])
+                scene.selection.set[i] = cast(i32)len(scene.brushes) - 1
                 if index == prev_leader {
                     prev_leader_set_index  = i 
                 }
@@ -760,11 +641,13 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         } else
         // Handle replacement
         if .Replace in scene.frame_actions && len(scene.selection.set) == 1 {
-            switch ctx.settings.editor.next_platform {
+            switch ctx.settings.editor.next_brush {
             case .Box:
-                scene.platforms[scene.selection.leader.?].variant = Platform_Box{}
+                scene.brushes[scene.selection.leader.?].variant = Brush_Box{}
             case .Slope:
-                scene.platforms[scene.selection.leader.?].variant = Platform_Slope{}
+                scene.brushes[scene.selection.leader.?].variant = Brush_Slope{}
+            case .Spawner:
+                scene.brushes[scene.selection.leader.?].variant = Brush_Spawner{}
             }
             push_snapshot = true
         } else
@@ -863,14 +746,14 @@ editor_switch_view_mode :: proc(scene : ^Scene_Editor, ctx : Game_Context, view_
             scene.free_cam.mode = .Orthogonal
             scene.free_cam.mode_orthogonal.direction = { 0, 0, dir}
             scene.free_cam.mode_orthogonal.position.z  = -dir * 10
-            scene.free_cam.mode_orthogonal.position.xy = get_centroid_of_platforms(scene.platforms[:], scene.selection.set[:]).xy            
+            scene.free_cam.mode_orthogonal.position.xy = get_centroid_of_brushes(scene.brushes[:], scene.selection.set[:]).xy            
         case .Perspective:
             scene.free_cam.mode = .Perspective
     }
     ctx.settings.editor.view_mode = view_mode
 }
 
-editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clicked_platform : Maybe(i32), clicked_on_3d : bool) {
+editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clicked_brush : Maybe(i32), clicked_on_3d : bool) {
     if len(scene.selection.set)   == 0 {
         return
     }
@@ -886,56 +769,58 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
         lead_index, lead_face := pick_box_face_multi(
             ray_origin    = ray_origin,
             ray_direction = ray_direction,
-            platforms     = scene.platforms[:],
+            brushes       = scene.brushes[:],
             indices       = scene.selection.set[:],
         )
 
         clear(&scene.drag_state.data.face_extend_targets)
 
-        pick_face_extend_targets(
-            lead_index = lead_index, 
-            lead_face  = lead_face,
+        if lead_index >= 0 {
+            pick_face_extend_targets(
+                lead_index = lead_index, 
+                lead_face  = lead_face,
 
-            platforms  = scene.platforms[:],
-            indices    = scene.selection.set[:],
-        
-            targets    = &scene.drag_state.data.face_extend_targets,  
-        )
-
-        lead_face_center : [3]f32
-        for target in scene.drag_state.data.face_extend_targets {
-            quad := get_box_quad_by_face(
-                box_origin = scene.platforms[target.index].origin,
-                box_size   = scene.platforms[target.index].size,
-                face       = lead_face,
-                offset     = .01
-            )
+                brushes    = scene.brushes[:],
+                indices    = scene.selection.set[:],
             
-            if target.index == lead_index {
-                lead_face_center = (quad[0] + quad[1] + quad[2] + quad[3]) / 4
-            }
-        
-            debug_draw_push_quad(
-                draw    = &scene.debug_draw,
-                points  = quad,
-                color   = hsv(40),
-                overlay = true,
+                targets    = &scene.drag_state.data.face_extend_targets,  
             )
-        }
 
-        if clicked_on_3d {
-            if dist, ok := ray_to_line(
-                ray_origin     = ray_origin,
-                ray_direction  = ray_direction,
-                line_point     = lead_face_center,
-                line_direction = box_face_normals[lead_face],
-            ); ok {
-                scene.drag_state.face_extend = {
-                    is_active        = true,
-                    initial_distance = dist,
-                    extend_face      = lead_face,
-                    extend_point     = lead_face_center,
-                    targets          = scene.drag_state.data.face_extend_targets[:],
+            lead_face_center : [3]f32
+            for target in scene.drag_state.data.face_extend_targets {
+                quad := get_box_quad_by_face(
+                    box_origin = scene.brushes[target.index].origin,
+                    box_size   = scene.brushes[target.index].size,
+                    face       = lead_face,
+                    offset     = .01
+                )
+                
+                if target.index == lead_index {
+                    lead_face_center = (quad[0] + quad[1] + quad[2] + quad[3]) / 4
+                }
+            
+                debug_draw_push_quad(
+                    draw    = &scene.debug_draw,
+                    points  = quad,
+                    color   = hsv(40),
+                    overlay = true,
+                )
+            }
+
+            if clicked_on_3d {
+                if dist, ok := ray_to_line(
+                    ray_origin     = ray_origin,
+                    ray_direction  = ray_direction,
+                    line_point     = lead_face_center,
+                    line_direction = box_face_normals[lead_face],
+                ); ok {
+                    scene.drag_state.face_extend = {
+                        is_active        = true,
+                        initial_distance = dist,
+                        extend_face      = lead_face,
+                        extend_point     = lead_face_center,
+                        targets          = scene.drag_state.data.face_extend_targets[:],
+                    }
                 }
             }
         }
@@ -947,8 +832,8 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
         // Draw current extending faces
         for target in scene.drag_state.face_extend.targets {
             quad := get_box_quad_by_face(
-                box_origin = scene.platforms[target.index].origin,
-                box_size   = scene.platforms[target.index].size,
+                box_origin = scene.brushes[target.index].origin,
+                box_size   = scene.brushes[target.index].size,
                 face       = scene.drag_state.face_extend.extend_face,
                 offset     = .01
             )
@@ -978,7 +863,7 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
         extend_distance -= scene.drag_state.face_extend.initial_distance
 
         if can_extend {
-            min_size := MIN_PLATFORM_SIZE
+            min_size := MIN_BRUSH_SIZE
 
             extend_index := box_face_normal_indices[scene.drag_state.face_extend.extend_face]
             
@@ -986,18 +871,18 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
                 initial_origin := target.initial_origin
                 initial_size   := target.initial_size
 
-                platform       := &scene.platforms[target.index]
-                prev_origin    := platform.origin
-                prev_size      := platform.size
+                brush          := &scene.brushes[target.index]
+                prev_origin    := brush.origin
+                prev_size      := brush.size
 
                 if extend_direction[extend_index] > 0 {
                     current_face_pos := initial_origin[extend_index] + initial_size[extend_index] + extend_distance
                     if ctx.settings.editor.snap_to_grid {
                         current_face_pos = linalg.round(current_face_pos / ctx.settings.editor.grid_size) * ctx.settings.editor.grid_size
                     }
-                    platform.origin = initial_origin
-                    platform.size   = initial_size
-                    platform.size[extend_index] = max(min_size[extend_index], current_face_pos - initial_origin[extend_index])
+                    brush.origin = initial_origin
+                    brush.size   = initial_size
+                    brush.size[extend_index] = max(min_size[extend_index], current_face_pos - initial_origin[extend_index])
                 } else {
                     fixed_opposite   := initial_origin[extend_index] + initial_size[extend_index]
                     current_face_pos := initial_origin[extend_index] - extend_distance
@@ -1005,14 +890,14 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
                         current_face_pos = linalg.round(current_face_pos / ctx.settings.editor.grid_size) * ctx.settings.editor.grid_size
                     }
                     current_face_pos = min(current_face_pos, fixed_opposite - min_size[extend_index])
-                    platform.origin  = initial_origin
-                    platform.origin[extend_index] = current_face_pos
-                    platform.size = initial_size
-                    platform.size[extend_index] = fixed_opposite - current_face_pos
+                    brush.origin  = initial_origin
+                    brush.origin[extend_index] = current_face_pos
+                    brush.size = initial_size
+                    brush.size[extend_index] = fixed_opposite - current_face_pos
                 }
 
                 // We don't compare to initial values here to match move state behavior, move state doesn't save intial values, just offsets
-                scene.drag_state.face_extend.has_delta |= platform.origin != prev_origin || platform.size != prev_size
+                scene.drag_state.face_extend.has_delta |= brush.origin != prev_origin || brush.size != prev_size
             }
         }
     }
@@ -1027,15 +912,15 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
         lowest_origin : [3]f32 = max(f32)
         lowest_index  : i32    = 0
         for index in scene.selection.set {
-            if scene.platforms[index].origin.y < lowest_origin.y {
-                lowest_origin = scene.platforms[index].origin
+            if scene.brushes[index].origin.y < lowest_origin.y {
+                lowest_origin = scene.brushes[index].origin
                 lowest_index  = index
             }
         }
         return lowest_index
     }
 
-    mouse_on_selection := clicked_platform != nil && editor_selection_contains(scene, clicked_platform.?) ||
+    mouse_on_selection := clicked_brush != nil && editor_selection_contains(scene, clicked_brush.?) ||
         (ctx.mouse.state[.Left] == .Down && editor_selection_changed(scene))
 
     if !scene.drag_state.move.is_active && !scene.drag_state.face_extend.is_active && len(scene.selection.set) > 0 && mouse_on_selection {
@@ -1045,7 +930,7 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
             ctx.mouse.position
         )
 
-        lowest_origin := scene.platforms[get_lowest_in_selection(scene)].origin
+        lowest_origin := scene.brushes[get_lowest_in_selection(scene)].origin
 
         if point, ok := ray_plane_intersect(
             ray_origin    = ray_origin,
@@ -1089,29 +974,29 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
             if dist, ok := ray_to_line(
                 ray_origin      = ray_origin,
                 ray_direction   = ray_direction,
-                line_point      = scene.platforms[lowest_index].origin,
+                line_point      = scene.brushes[lowest_index].origin,
                 line_direction  = {0, 1, 0},
             ); ok {
-                base_platform := &scene.platforms[lowest_index]
-                prev_origin   := base_platform.origin
-                move_vector   := base_platform.origin + {0, 1, 0} * dist
+                base_brush  := &scene.brushes[lowest_index]
+                prev_origin := base_brush.origin
+                move_vector := base_brush.origin + {0, 1, 0} * dist
 
                 if scene.input.modifiers[.Alt] == .Pressed {
-                    scene.drag_state.move.initial_height = move_vector.y - base_platform.origin.y
+                    scene.drag_state.move.initial_height = move_vector.y - base_brush.origin.y
                 }
                 else {
-                    base_platform.origin.y = move_vector.y - scene.drag_state.move.initial_height
+                    base_brush.origin.y = move_vector.y - scene.drag_state.move.initial_height
                     if ctx.settings.editor.snap_to_grid {
-                        base_platform.origin.y = linalg.round(base_platform.origin.y / ctx.settings.editor.grid_size) * ctx.settings.editor.grid_size
+                        base_brush.origin.y = linalg.round(base_brush.origin.y / ctx.settings.editor.grid_size) * ctx.settings.editor.grid_size
                     }
                 }
 
-                delta := base_platform.origin - prev_origin
+                delta := base_brush.origin - prev_origin
                 
                 scene.drag_state.move.has_delta |= delta != 0
 
                 for index in scene.selection.set do if index != lowest_index {
-                    scene.platforms[index].origin += delta
+                    scene.brushes[index].origin += delta
                 }
             }
         } else {
@@ -1120,9 +1005,9 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
                     ray_origin    = ray_origin,
                     ray_direction = ray_direction,
                     plane_normal  = get_move_plane_normal(scene), 
-                    plane_point   = scene.platforms[lowest_index].origin, 
+                    plane_point   = scene.brushes[lowest_index].origin, 
                 ); ok {
-                    scene.drag_state.move.initial_offset = point - scene.platforms[lowest_index].origin
+                    scene.drag_state.move.initial_offset = point - scene.brushes[lowest_index].origin
                 }
             }
 
@@ -1131,26 +1016,26 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
                 ray_origin    = ray_origin,
                 ray_direction = ray_direction,
                 plane_normal  = move_plane_normal, 
-                plane_point   = scene.platforms[lowest_index].origin, 
+                plane_point   = scene.brushes[lowest_index].origin, 
             ); ok {
-                base_platform := &scene.platforms[lowest_index]
-                prev_origin   := base_platform.origin
+                base_brush  := &scene.brushes[lowest_index]
+                prev_origin := base_brush.origin
                 
-                base_platform.origin = (1 - move_plane_normal) * (point - scene.drag_state.move.initial_offset) + base_platform.origin * move_plane_normal
+                base_brush.origin = (1 - move_plane_normal) * (point - scene.drag_state.move.initial_offset) + base_brush.origin * move_plane_normal
                 
                 if ctx.settings.editor.snap_to_grid {
-                    base_platform.origin = linalg.round(base_platform.origin / ctx.settings.editor.grid_size) * ctx.settings.editor.grid_size
+                    base_brush.origin = linalg.round(base_brush.origin / ctx.settings.editor.grid_size) * ctx.settings.editor.grid_size
                 }
                 if ctx.settings.editor.lock_z {
-                    base_platform.origin.z = prev_origin.z
+                    base_brush.origin.z = prev_origin.z
                 }
 
-                delta := base_platform.origin - prev_origin
+                delta := base_brush.origin - prev_origin
 
                 scene.drag_state.move.has_delta |= delta != 0
 
                 for index in scene.selection.set do if index != lowest_index {
-                    scene.platforms[index].origin += delta
+                    scene.brushes[index].origin += delta
                 }
             }
         }
@@ -1265,21 +1150,18 @@ editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.temp_allocat
         magic     = MAP_SAVE_MAGIC,
         version   = MAP_SAVE_VERSION,
         free_cam  = scene.free_cam,
-        platforms = Range{},
+        brushes   = Range{},
         selection = {
             leader = scene.selection.leader,
             set    = Range{},
-        },
-        spawner   = {
-            player = scene.spawner.player, 
         },
     }
 
     offset := cast(u32)size_of(header)
 
-    platforms_bytes      := slice.to_bytes(scene.platforms[:])
-    header.platforms      = Range{ offset = offset, length = cast(u32)len(platforms_bytes)}
-    offset               += header.platforms.length
+    brushes_bytes        := slice.to_bytes(scene.brushes[:])
+    header.brushes        = Range{ offset = offset, length = cast(u32)len(brushes_bytes)}
+    offset               += header.brushes.length
     selection_set_bytes  := slice.to_bytes(scene.selection.set[:])
     header.selection.set  = Range{ offset = offset, length = cast(u32)len(selection_set_bytes)}
     offset               += header.selection.set.length
@@ -1288,7 +1170,7 @@ editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.temp_allocat
     defer delete(buf)
 
     append(&buf, ..slice.bytes_from_ptr(&header, size_of(header)))
-    append(&buf, ..platforms_bytes)
+    append(&buf, ..brushes_bytes)
     append(&buf, ..selection_set_bytes)
 
     err := os.write_entire_file(MAP_FILE_PATH, buf[:])
@@ -1331,9 +1213,9 @@ editor_load_map_save :: proc(allocator := context.allocator) -> (map_save : Edit
 
     return Editor_Map_Save {
         free_cam  = header.free_cam,
-        platforms = slice.reinterpret(
-            []Platform, slice.clone(
-                map_data[header.platforms.offset:][:header.platforms.length],
+        brushes   = slice.reinterpret(
+            []Brush, slice.clone(
+                map_data[header.brushes.offset:][:header.brushes.length],
                 allocator = allocator,
             ),
         ),
@@ -1350,7 +1232,7 @@ editor_load_map_save :: proc(allocator := context.allocator) -> (map_save : Edit
 }
 
 editor_unload_map_save :: proc(map_save : ^Editor_Map_Save, allocator := context.allocator) {
-    delete(map_save.platforms,     allocator = allocator)
+    delete(map_save.brushes,       allocator = allocator)
     delete(map_save.selection.set, allocator = allocator)
 }
 
@@ -1358,26 +1240,172 @@ editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := 
     map_save := editor_load_map_save(allocator = allocator) or_return
     defer editor_unload_map_save(&map_save, allocator = allocator)
 
-    // Do not call editor_destroy_snapshot on this one, since the platforms point to the map_save data
+    // Do not call editor_destroy_snapshot on this one, since the brushes point to the map_save data
     snapshot := Editor_Snapshot {
         selection = {
             set    = map_save.selection.set,
             leader = map_save.selection.leader,
         },
-        platforms = map_save.platforms,
+        brushes = map_save.brushes,
     }
     // editor_snapshot_restore copies that snapshot data 
     editor_snapshot_restore(scene, snapshot)
     scene.free_cam       = map_save.free_cam
-    scene.spawner.player = map_save.spawner.player  
     return true
 }
 
 editor_snapshot_destroy :: proc(snapshot : Editor_Snapshot) {
-    delete(snapshot.platforms)
+    delete(snapshot.brushes)
     delete(snapshot.selection.set)
 }
 
 editor_get_grid_axis :: proc(ctx : Game_Context) -> bit_set[Debug_Grid_Axis; u8] {
     return ctx.settings.editor.view_mode == .Perspective ? { .Y } : { .Z }
+}
+
+editor_ui_brush_origin :: proc(brush : ^Brush, scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout) {
+    if new_value, changed := editor_property_vector3(
+        ui     = ui,
+        layout = layout,
+        id     = "origin",
+        label  = "Origin",
+        value  = brush.origin,
+    ); changed {
+        brush.origin = new_value
+        editor_snapshot_push(scene)
+    }
+}
+
+editor_ui_brush_size :: proc(brush : ^Brush, scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout) {
+    if new_value, changed := editor_property_vector3(
+        ui        = ui,
+        layout    = layout,
+        id        = "size",
+        label     = "Size",
+        value     = brush.size,
+        min_value = MIN_BRUSH_SIZE,
+    ); changed {
+        brush.size = new_value
+        editor_snapshot_push(scene)
+    }
+}
+
+editor_ui_brush_snap_to_grid :: proc(brush : ^Brush, scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout, ctx : Game_Context) {
+    if _, clicked := ui_push_label_button_with_icon(
+        ui   = ui,
+        id   = "snap_to_grid",
+        text = "Snap to Grid",
+        icon = .Snap,
+        slot = ui_slot(layout, 50),
+    ); clicked {
+        snap_brush_to_grid(brush, ctx.settings.editor.grid_size)
+        editor_snapshot_push(scene)
+    }
+}
+
+editor_ui_brush_reset_z :: proc(brush : ^Brush, scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout) {
+    if _, clicked := ui_push_label_button_with_icon(
+        ui   = ui,
+        id   = "reset_z",
+        text = "Reset Z",
+        icon = .Reset,
+        slot = ui_slot(layout, 50),
+    ); clicked {
+        brush.origin.z = 0
+        editor_snapshot_push(scene)
+    }
+}
+
+BRUSH_BOX_CALLBACKS : Brush_Callbacks(Brush_Box) : {
+    draw_3d = proc(b : Brush_Instance(Brush_Box), draw : ^Debug_Draw, selected : bool) {
+        debug_draw_push_brush_box(
+            draw       = draw,
+            box        = b,
+            color      = selected ? hsv(190, 1,  1) : hsv(210,  1, .9),
+            wire_color = selected ? hsv(190, 1, .4) : hsv(210, .9, .4),
+        )
+    },
+    ray_check_hit = proc(b : Brush_Instance(Brush_Box), ray_origin, ray_dir : [3]f32) -> (f32, bool) {
+        dist, _, hit := ray_box_intersect(
+            ray_origin    = ray_origin,
+            ray_direction = ray_dir,
+            box_origin    = b.origin,
+            box_size      = b.size,
+        )
+        return dist, hit
+    },
+    draw_inspector = proc(b : Brush_Instance(Brush_Box), scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout, ctx : Game_Context) {
+        editor_ui_brush_origin(b.base, scene, ui, layout)
+        editor_ui_brush_size(b.base, scene, ui, layout)
+        editor_ui_brush_snap_to_grid(b.base, scene, ui, layout, ctx)
+        editor_ui_brush_reset_z(b.base, scene, ui, layout)
+    },
+}
+
+BRUSH_SLOPE_CALLBACKS : Brush_Callbacks(Brush_Slope) : {
+    draw_3d = proc(b : Brush_Instance(Brush_Slope), draw : ^Debug_Draw, selected : bool) {
+        debug_draw_push_brush_slope(
+            draw       = draw,
+            slope      = b,
+            color      = selected ? hsv(190, 1,  1) : hsv(210,  1, .9),
+            wire_color = selected ? hsv(190, 1, .4) : hsv(210, .9, .4),
+        )
+    },
+    ray_check_hit = proc(b : Brush_Instance(Brush_Slope), ray_origin, ray_dir : [3]f32) -> (f32, bool) {
+        return ray_slope_interesect(
+            ray_origin    = ray_origin,
+            ray_direction = ray_dir,
+            slope_origin  = b.origin,
+            slope_size    = b.size,
+            slope_corner  = b.corner,
+        )
+    },
+    draw_inspector = proc(b : Brush_Instance(Brush_Slope), scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout, ctx : Game_Context) {
+        editor_ui_brush_origin(b.base, scene, ui, layout)
+        editor_ui_brush_size(b.base, scene, ui, layout)
+
+        if new_value, changed := editor_property_slope_corner(
+            ui     = ui,
+            layout = layout,
+            id     = "slope_corner",
+            label  = "Slope Corner",
+            value  = b.corner,
+        ); changed {
+            b.corner = new_value
+            editor_snapshot_push(scene)
+        }
+
+        editor_ui_brush_snap_to_grid(b.base, scene, ui, layout, ctx)
+        editor_ui_brush_reset_z(b.base, scene, ui, layout)
+    },
+}
+
+BRUSH_SPAWNER_CALLBACKS : Brush_Callbacks(Brush_Spawner) : {
+    draw_3d = proc(b : Brush_Instance(Brush_Spawner), draw : ^Debug_Draw, selected : bool) {
+        debug_draw_push_sphere(
+            draw     = draw,
+            radius   = SPAWNER_RADIUS,
+            color    = selected ? hsv(320) : hsv(340, 1, .5),
+            position = b.origin,
+        )
+        debug_draw_push_marker(
+            draw      = draw,
+            position  = b.origin,
+            half_size = SPAWNER_RADIUS + .5,
+            color     = selected? hsv(320, .8, .8) : hsv(340, .8, .5),
+        )
+    },
+    ray_check_hit = proc(b : Brush_Instance(Brush_Spawner), ray_origin, ray_dir : [3]f32) -> (f32, bool) {
+        return ray_sphere_intersect(
+            ray_origin    = ray_origin,
+            ray_direction = ray_dir,
+            center        = b.origin,
+            radius        = SPAWNER_RADIUS,
+        )
+    },
+    draw_inspector = proc(b : Brush_Instance(Brush_Spawner), scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout, ctx : Game_Context) {
+        editor_ui_brush_origin(b.base, scene, ui, layout)
+        editor_ui_brush_snap_to_grid(b.base, scene, ui, layout, ctx)
+        editor_ui_brush_reset_z(b.base, scene, ui, layout)
+    },
 }
