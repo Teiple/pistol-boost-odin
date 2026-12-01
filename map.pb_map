@@ -1,0 +1,78 @@
+{
+	"free_cam": {
+		"mode_perspective": {
+			"position": [
+				0.5852125,
+				3.5860062,
+				4.3598175
+			],
+			"pitch": -0.69374996,
+			"yaw": 3.2165923,
+			"look_speed": 0.005
+		},
+		"mode_orthogonal": {
+			"size": 8.0,
+			"direction": [
+				0.0,
+				0.0,
+				-1.0
+			],
+			"position": [
+				0.0,
+				2.0,
+				10.0
+			]
+		},
+		"move_direction": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"move_speed": 5.0,
+		"mode": "Perspective"
+	},
+	"selection": {
+		"set": [
+			1
+		],
+		"leader": 1
+	},
+	"brushes": [
+		{
+			"base": {
+				"origin": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"size": [
+					2.0,
+					1.0,
+					1.0
+				]
+		},
+			"variant": {
+
+			},
+			"type": "Brush_Box"
+		},
+		{
+			"base": {
+				"origin": [
+					-2.0,
+					0.0,
+					-0.0
+				],
+				"size": [
+					2.0,
+					1.0,
+					1.0
+				]
+			},
+			"variant": {
+				"corner": 1
+			},
+			"type": "Brush_Slope"
+		}
+	]
+}
