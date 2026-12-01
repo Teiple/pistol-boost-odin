@@ -31,7 +31,7 @@ Using one of these `Specification`s.
 		* Quotes around object keys are optional if the keys are valid identifiers.
 		* : can be replaced with =
 */
-package encoding_json
+package json
 
 import "core:strings"
 
@@ -55,6 +55,11 @@ Boolean :: bool
 String  :: string
 Array   :: distinct [dynamic]Value
 Object  :: distinct map[string]Value
+
+Union_Wrapper :: struct {
+	union_tag   : string,
+	union_value : any, 
+}
 
 Value :: union {
 	Null,

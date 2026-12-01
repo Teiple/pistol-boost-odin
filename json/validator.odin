@@ -1,4 +1,4 @@
-package encoding_json
+package json
 
 import "core:mem"
 

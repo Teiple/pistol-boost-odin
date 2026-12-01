@@ -1,10 +1,29 @@
 package demo
 
-import "core:fmt"
+import "../json"
+import "core:os"
+
+Test_Union :: union {
+	Named_1,
+	Named_2,
+	Named_3
+}
+
+Named_1 :: struct {
+	hello : string,
+}
+
+Named_2 :: struct {}
+
+Named_3 :: struct {
+	world : i32
+}
 
 main :: proc() {
-	for i in 0..<5 {
-		defer fmt.println("Hello ", i)
-		if i == 3 do continue
-	}
+	test  : Test_Union = Named_3 { world = 4 }
+	bytes, m_err := json.marshal(test, opt = {
+	    use_enum_names = true,
+	    pretty         = true,
+	})
+	sav_err := os.write_entire_file("test.json", bytes)
 }

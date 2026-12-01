@@ -1,4 +1,4 @@
-package encoding_json
+package json
 
 Match_Key_Variant :: union #no_nil {
 	int,    // Index

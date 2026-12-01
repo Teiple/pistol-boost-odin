@@ -1,17 +1,30 @@
 package main
 
+import "core:reflect"
 import "core:math"
 import "core:fmt"
 import "core:math/linalg"
 import "base:intrinsics"
+import "base:runtime"
+import "core:encoding/json"
 
 MIN_BRUSH_SIZE :: [3]f32{ .1, .1, .1}
 SPAWNER_RADIUS :: f32(0.1)
 
-Brush :: struct {
+Brush_Base :: struct {
     origin  : [3]f32,
-    size    : [3]f32,    
-    variant : Brush_Variant,
+    size    : [3]f32,
+}
+
+Brush :: struct {
+    using base : Brush_Base,       
+    variant    : Brush_Variant,
+}
+
+Brush_Save :: struct {
+    base    : Brush_Base,
+    variant : json.Value,  
+    type    : string, // name of variant through reflection
 }
 
 Brush_Type :: enum u8 {
@@ -26,8 +39,9 @@ Brush_Variant :: union {
     Brush_Spawner,
 }
 
-Brush_Box :: struct {
-}
+brush_variant_union_info := reflect.type_info_base(type_info_of(Brush_Variant)).variant.(reflect.Type_Info_Union)
+
+Brush_Box :: struct {}
 
 Slope_Corner :: enum u8 {
     Bottom_Left,
@@ -53,8 +67,8 @@ Brush_Any :: struct {}
 Brush_Instance :: struct($T: typeid)
     where T == Brush_Any || intrinsics.type_is_variant_of(Brush_Variant, T)
 {
-    using base : ^Brush,
-    using var  : ^T,
+    using b : ^Brush,
+    using v : ^T,
 }
 
 Brush_Instance_Any  :: Brush_Instance(Brush_Any)
@@ -74,7 +88,7 @@ brush_instance :: proc(brush: ^Brush, variant : ^$T) -> Brush_Instance(T) {
 
 brush_get_callbacks :: proc(brush : ^Brush, loc := #caller_location) -> (Brush_Callbacks_Any, Brush_Instance_Any) {
     convert_cbs :: proc(brush : ^Brush, variant : ^$T, cbs : Brush_Callbacks(T)) -> (Brush_Callbacks_Any, Brush_Instance_Any) {
-        return transmute(Brush_Callbacks_Any)cbs, { base = brush, var = cast(^Brush_Any)variant }
+        return transmute(Brush_Callbacks_Any)cbs, { b = brush, v = cast(^Brush_Any)variant }
     }
 
     switch &v in brush.variant {
@@ -89,29 +103,86 @@ brush_get_callbacks :: proc(brush : ^Brush, loc := #caller_location) -> (Brush_C
     panic("Unreachable")
 }
 
-brush_create :: proc(type : Brush_Type, origin : [3]f32) -> Brush {
-    switch type {
-    case .Box:
-        return {
-            origin  = origin,
-            size    = 1,
-            variant = Brush_Box {},
+@(rodata)
+brush_variant_of_types : [Brush_Type]Brush_Variant = {
+    .Box     = Brush_Box{},
+    .Slope   = Brush_Slope{},
+    .Spawner = Brush_Spawner{},
+}
+
+brush_from_save :: proc(save : Brush_Save, json_opt : json.Marshal_Options = {}, allocator := context.allocator) -> (brush: Brush) {
+    for var_info in brush_variant_union_info.variants {
+        var_name := var_info.variant.(runtime.Type_Info_Named).name
+        if save.type != var_name do continue
+        brush.base = save.base
+
+        variant_bytes, marshal_err  := json.marshal(save.variant, allocator = allocator)
+        if marshal_err != nil {
+            fmt.eprintfln("Error marshalling brush variant: %v", marshal_err)
+            return
         }
-    case .Slope:
-        return {
-            origin  = origin,
-            size    = 1,
-            variant = Brush_Slope {
-                corner = .Bottom_Left,
-            },
+        defer delete(variant_bytes)
+
+        // Set data for variant
+        temp := any{ &brush.variant, var_info.id }
+        unmarshal_err := json.unmarshal(variant_bytes, &temp, allocator = allocator)
+        if unmarshal_err != nil {
+            fmt.eprintfln("Error unmarshalling brush variant: %v", unmarshal_err)
+            return
         }
-    case .Spawner:
-        return {
-            origin  = origin,
-            variant = Brush_Spawner {},
-        }
+        // Set the tag
+        reflect.set_union_variant_type_info(brush.variant, var_info)
+        
+        return   
     }
-    panic("Unreachable")
+    fmt.eprintln("Failed to parse brush variant")
+    return
+}
+
+brush_from_save_batch :: proc(saves : []Brush_Save, brushes : []Brush, json_opt : json.Marshal_Options = {}, allocator := context.allocator) {
+    for &s, i in saves {
+        brushes[i] = brush_from_save(s, json_opt = json_opt, allocator = allocator)
+    }
+}
+
+brush_to_save :: proc(brush : Brush, json_opt : json.Marshal_Options = {}, allocator := context.allocator) -> (save : Brush_Save) {
+    save.base = brush.base
+    save.type = brush_variant_get_name(brush.variant)
+
+    // A trick to save union tag so that we can retrive later
+    // as Odin's json encoder doesn't serialize union tag
+    variant_bytes, marshal_err  := json.marshal(brush.variant, opt = json_opt, allocator = allocator)
+    if marshal_err != nil {
+        fmt.eprintfln("Error marshalling brush variant: %v", marshal_err)
+        return
+    }
+    defer delete(variant_bytes)
+
+    unmarshal_err := json.unmarshal(variant_bytes, &save.variant, allocator = allocator)
+    if unmarshal_err != nil {
+        fmt.eprintfln("Error unmarshalling brush variant: %v", unmarshal_err)
+        return
+    }
+    
+    return
+}
+
+brush_to_save_batch :: proc(brushes : []Brush, saves : []Brush_Save, json_opt : json.Marshal_Options = {}, allocator := context.allocator) {
+    for &b, i in brushes {
+        saves[i] = brush_to_save(b, json_opt = json_opt, allocator = allocator)
+    }
+}
+
+brush_create :: proc(type : Brush_Type, origin : [3]f32) -> (brush: Brush) {
+    brush.variant = brush_variant_of_types[type]
+    brush.origin  = origin
+    brush.size    = 1
+    return brush
+}
+
+brush_variant_get_name :: proc(variant : Brush_Variant) -> string {
+    ti := reflect.union_variant_type_info(variant)
+    return ti.variant.(runtime.Type_Info_Named).name
 }
 
 brush_can_face_extend :: proc(brush : Brush) -> bool {

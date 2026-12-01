@@ -77,7 +77,7 @@ CONTROLS_SETTINGS_DEFAULT :: Controls_Settings {
     invert_y               = false,
 }
 
-settings_save :: proc(settings : Game_Settings, allocator := context.temp_allocator) {
+settings_save :: proc(settings : Game_Settings, allocator := context.allocator) {
     if !os.exists(CONFIG_DIR) {
         err := os.make_directory_all(CONFIG_DIR)
         if err != nil {

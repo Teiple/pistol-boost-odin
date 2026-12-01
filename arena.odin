@@ -30,15 +30,17 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.alloca
 	body_def.position = {0, 0, 0}
 	arena.body        = b3.CreateBody(physics.world, body_def)
 
-	for &b in map_save.brushes {
-		half_size := b.size * 0.5
+	for &brush_save in map_save.brushes {
+		brush := brush_from_save(brush_save)
+
+		half_size := brush.size * 0.5
 		
 		hull : ^b3.HullData
 		defer if hull != nil {
 			b3.DestroyHull(hull)
 		}
 		
-		switch &variant in b.variant {
+		switch &variant in brush.variant {
 		case Brush_Box: 
 			points := box_unit_points(half_size, half_size)
 			hull    = b3.CreateHull(
@@ -47,7 +49,7 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.alloca
 				maxVertexCount = 8,
 			)
 		case Brush_Slope:
-			points := slope_unit_points(variant.corner, b.size)
+			points := slope_unit_points(variant.corner, brush.size)
 			hull    = b3.CreateHull(
 				points         = raw_data(points[:]),
 				pointCount     = 6, 
@@ -55,7 +57,7 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.alloca
 			)
 		case Brush_Spawner:
 			if variant.actor == .Player {
-				arena.player_spawn_position = b.origin
+				arena.player_spawn_position = brush.origin
 			}
 			continue
 		}
@@ -72,15 +74,15 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.alloca
             bodyId      = arena.body,
 			def         = shape_def,
 			hull        = hull,
-			transform   = {p = b.origin, q = 1},
+			transform   = {p = brush.origin, q = 1},
 			scale       = {1, 1, 1},
 		)
 		
 		// Create meshes
-		switch &variant in b.variant {
+		switch &variant in brush.variant {
         case Brush_Box:
         	append(&arena.geometries, {
-	            position = b.origin,
+	            position = brush.origin,
 	            mesh     = mesh_create_box(
 	            	half_size = half_size,
 	            	offset    = half_size,
@@ -89,10 +91,10 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.alloca
 	        })
         case Brush_Slope:
         	append(&arena.geometries, {
-	            position = b.origin,
+	            position = brush.origin,
 	            mesh     = mesh_create_slope(
 	            	corner = variant.corner,
-	            	size   = b.size,
+	            	size   = brush.size,
 	            	color  = 1,
 	            )
 	        })

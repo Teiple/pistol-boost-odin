@@ -1,5 +1,6 @@
-package encoding_json
+package json
 
+import "core:fmt"
 import "core:mem"
 import "core:math"
 import "core:math/bits"
@@ -535,6 +536,10 @@ _marshal_to_writer :: proc(w: io.Writer, v: any, opt: ^Marshal_Options) -> (err:
 					}
 				}
 
+				if v.id == typeid_of(Union_Wrapper) && the_value.id == typeid_of(any) {
+					wrapper   := cast(^Union_Wrapper)v.data
+					the_value = wrapper.union_value
+				}
 
 				_marshal_to_writer(w, the_value, opt) or_return
 			}
@@ -574,8 +579,15 @@ _marshal_to_writer :: proc(w: io.Writer, v: any, opt: ^Marshal_Options) -> (err:
 			}
 			tag -= 1
 		}
+
 		id := info.variants[tag].id
-		return _marshal_to_writer(w, any{v.data, id}, opt)
+
+		wrapper := Union_Wrapper {
+			union_tag   = fmt.tprint(id),
+			union_value = any{v.data, id},
+		}
+
+		return _marshal_to_writer(w, any{&wrapper, typeid_of(Union_Wrapper)}, opt)
 
 	case runtime.Type_Info_Enum:
 		if !opt.use_enum_names || len(info.names) == 0 {

@@ -1,6 +1,7 @@
 package main
 
 import "core:os"
+import "core:strings"
 import "core:fmt"
 import "core:time"
 import "core:slice"
@@ -8,6 +9,7 @@ import "core:math/linalg"
 import "core:math"
 import "base:intrinsics"
 import sapp "sokol-odin/sokol/app"
+import "json"
 
 INSPECTOR_WIDTH         :: 250
 STATUS_BAR_HEIGHT       :: 50
@@ -16,38 +18,26 @@ SAVED_MARKER_TIMEOUT    :: 1   * time.Second
 DUPLICATE_NOTIF_TIMEOUT :: 1   * time.Second
 UNDO_MAX_STEPS          :: 24
 
-MAP_DIR       :: "."
-MAP_FILE      :: "map.pbmp"
-MAP_FILE_PATH := MAP_DIR + "/" + MAP_FILE
-
-// Stole from ravn scene saving
-MAP_SAVE_MAGIC   :: (u32('p') << 0) | (u32('b') << 8) | (u32('m') << 16) | (u32('p') << 24)
-MAP_SAVE_VERSION :: 3
+MAP_DIR           :: "."
+MAP_FILE          :: "map.pb_map"
+MAP_FILE_PATH     := MAP_DIR + "/" + MAP_FILE
+MAP_SAVE_JSON_OPT : json.Marshal_Options : {
+    use_enum_names = true,
+    pretty         = true,
+}
 
 Range :: struct {
     offset : u32,
     length : u32,
 }
 
-Editor_Map_Save_Header :: struct {
-    magic     : u32,
-    version   : u32,
-
-    brushes   : Range,
-    free_cam  : Free_Camera,
-    selection : struct {
-        set    : Range,
-        leader : Maybe(i32),
-    },
-}
-
 Editor_Map_Save :: struct {
-    brushes   : []Brush,
     free_cam  : Free_Camera,
     selection : struct {
         set    : []i32,
-        leader : Maybe(i32) 
+        leader : Maybe(i32),
     },
+    brushes   : []Brush_Save,
 }
 
 Editor_View_Mode :: enum {
@@ -222,14 +212,36 @@ editor_undo_init :: proc(scene : ^Scene_Editor) {
     editor_snapshot_push(scene, skip_time_check = true)
 }
 
-editor_snapshot_make :: proc(scene : ^Scene_Editor) -> Editor_Snapshot {
+editor_snapshot_make :: proc {
+    editor_snapshot_make_from_current,
+    editor_snapshot_make_from_save,
+}
+
+editor_snapshot_make_from_current :: proc(scene : ^Scene_Editor, allocator := context.allocator) -> Editor_Snapshot {
     return {
-        brushes    = slice.clone(scene.brushes[:]),
+        brushes    = slice.clone(scene.brushes[:], allocator = allocator),
         selection  = {
-            set    = slice.clone(scene.selection.set[:]),
+            set    = slice.clone(scene.selection.set[:], allocator = allocator),
             leader = scene.selection.leader,
         }
     }
+}
+
+editor_snapshot_make_from_save :: proc(scene : ^Scene_Editor, save : ^Editor_Map_Save, allocator := context.allocator) -> Editor_Snapshot {
+    brushes := make([]Brush, len = len(save.brushes), allocator = allocator)
+    brush_from_save_batch(save.brushes, brushes)
+    return {
+        brushes    = brushes,
+        selection  = {
+            set    = slice.clone(save.selection.set[:]),
+            leader = save.selection.leader,
+        }
+    }
+}
+
+editor_snapshot_destroy :: proc(snapshot : Editor_Snapshot) {
+    delete(snapshot.brushes)
+    delete(snapshot.selection.set)
 }
 
 editor_snapshot_push :: proc(scene : ^Scene_Editor, skip_time_check := false) {
@@ -1137,7 +1149,7 @@ editor_exit :: proc() {
     game_save_settings() 
 }
 
-editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.temp_allocator) {
+editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.allocator) {
     if !os.exists(MAP_DIR) {
         err := os.make_directory_all(MAP_DIR)
         if err != nil {
@@ -1146,37 +1158,36 @@ editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.temp_allocat
         }
     }
 
-    header := Editor_Map_Save_Header {
-        magic     = MAP_SAVE_MAGIC,
-        version   = MAP_SAVE_VERSION,
+    // Convert all brushes to saveable version
+    brush_saves := make([]Brush_Save, len = len(scene.brushes), allocator = allocator)
+    defer delete(brush_saves)
+
+    brush_to_save_batch(scene.brushes[:], brush_saves, json_opt = MAP_SAVE_JSON_OPT, allocator = allocator)
+
+    map_save := Editor_Map_Save {
         free_cam  = scene.free_cam,
-        brushes   = Range{},
+        brushes   = brush_saves,
         selection = {
+            set    = scene.selection.set[:],
             leader = scene.selection.leader,
-            set    = Range{},
         },
     }
 
-    offset := cast(u32)size_of(header)
+    map_save_json, marshal_err := json.marshal(
+        map_save,
+        opt = MAP_SAVE_JSON_OPT,
+        allocator = allocator,
+    )
+    defer delete(map_save_json, allocator)
 
-    brushes_bytes        := slice.to_bytes(scene.brushes[:])
-    header.brushes        = Range{ offset = offset, length = cast(u32)len(brushes_bytes)}
-    offset               += header.brushes.length
-    selection_set_bytes  := slice.to_bytes(scene.selection.set[:])
-    header.selection.set  = Range{ offset = offset, length = cast(u32)len(selection_set_bytes)}
-    offset               += header.selection.set.length
-    
-    buf := make([dynamic]byte, allocator = allocator)
-    defer delete(buf)
-
-    append(&buf, ..slice.bytes_from_ptr(&header, size_of(header)))
-    append(&buf, ..brushes_bytes)
-    append(&buf, ..selection_set_bytes)
-
-    err := os.write_entire_file(MAP_FILE_PATH, buf[:])
-    if err != nil {
-        fmt.eprintfln("Error saving map file!")
+    if marshal_err != nil {
+        fmt.eprintfln("Error marshalling map: %v", marshal_err)
         return
+    }
+
+    save_err := os.write_entire_file(MAP_FILE_PATH, map_save_json)
+    if save_err != nil {
+        fmt.eprintfln("Error saving map: %v", save_err)
     }
 
     scene.last_save_time = time.tick_now()
@@ -1188,47 +1199,26 @@ editor_init_map_default :: proc(scene : ^Scene_Editor, ctx : Game_Context) {
 
 editor_load_map_save :: proc(allocator := context.allocator) -> (map_save : Editor_Map_Save, loaded : bool) {
     if !os.exists(MAP_FILE_PATH) {
+        fmt.eprintfln("Map file doesnt exist")
+        return
+    }
+    
+    map_data, load_err := os.read_entire_file(MAP_FILE_PATH, allocator = allocator)
+    defer delete(map_data, allocator)
+
+    if load_err != nil {
+        fmt.eprintfln("Error loading map: %v", load_err)
         return
     }
 
-    map_data, err := os.read_entire_file(MAP_FILE_PATH, allocator = allocator)
-    defer delete(map_data, allocator = allocator)
+    unmarshal_err := json.unmarshal(map_data, &map_save, allocator = allocator)
 
-    if err != nil {
-        fmt.eprintfln("Cannot read map file!")
+    if unmarshal_err != nil {
+        fmt.eprintfln("Error unmarshalling map: %v", unmarshal_err)
         return
     }
 
-    header := cast(^Editor_Map_Save_Header)raw_data(map_data)
-
-    if header.magic != MAP_SAVE_MAGIC {
-        fmt.eprintfln("Incorrect magic!")
-        return
-    }
-
-    if header.version != MAP_SAVE_VERSION {
-        fmt.eprintfln("Incorrect version!")
-        return
-    }
-
-    return Editor_Map_Save {
-        free_cam  = header.free_cam,
-        brushes   = slice.reinterpret(
-            []Brush, slice.clone(
-                map_data[header.brushes.offset:][:header.brushes.length],
-                allocator = allocator,
-            ),
-        ),
-        selection = {
-            set    = slice.reinterpret(
-                []i32, slice.clone(
-                    map_data[header.selection.set.offset:][:header.selection.set.length],
-                ),
-            ),
-            leader = header.selection.leader, 
-        }
-    },
-    true
+    return map_save, true
 }
 
 editor_unload_map_save :: proc(map_save : ^Editor_Map_Save, allocator := context.allocator) {
@@ -1240,23 +1230,13 @@ editor_load_map :: proc(scene : ^Scene_Editor, ctx : Game_Context, allocator := 
     map_save := editor_load_map_save(allocator = allocator) or_return
     defer editor_unload_map_save(&map_save, allocator = allocator)
 
-    // Do not call editor_destroy_snapshot on this one, since the brushes point to the map_save data
-    snapshot := Editor_Snapshot {
-        selection = {
-            set    = map_save.selection.set,
-            leader = map_save.selection.leader,
-        },
-        brushes = map_save.brushes,
-    }
+    snapshot := editor_snapshot_make(scene, &map_save)
+    defer editor_snapshot_destroy(snapshot)
+
     // editor_snapshot_restore copies that snapshot data 
     editor_snapshot_restore(scene, snapshot)
     scene.free_cam       = map_save.free_cam
     return true
-}
-
-editor_snapshot_destroy :: proc(snapshot : Editor_Snapshot) {
-    delete(snapshot.brushes)
-    delete(snapshot.selection.set)
 }
 
 editor_get_grid_axis :: proc(ctx : Game_Context) -> bit_set[Debug_Grid_Axis; u8] {
@@ -1335,10 +1315,10 @@ BRUSH_BOX_CALLBACKS : Brush_Callbacks(Brush_Box) : {
         return dist, hit
     },
     draw_inspector = proc(b : Brush_Instance(Brush_Box), scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout, ctx : Game_Context) {
-        editor_ui_brush_origin(b.base, scene, ui, layout)
-        editor_ui_brush_size(b.base, scene, ui, layout)
-        editor_ui_brush_snap_to_grid(b.base, scene, ui, layout, ctx)
-        editor_ui_brush_reset_z(b.base, scene, ui, layout)
+        editor_ui_brush_origin(b.b, scene, ui, layout)
+        editor_ui_brush_size(b.b, scene, ui, layout)
+        editor_ui_brush_snap_to_grid(b.b, scene, ui, layout, ctx)
+        editor_ui_brush_reset_z(b.b, scene, ui, layout)
     },
 }
 
@@ -1361,8 +1341,8 @@ BRUSH_SLOPE_CALLBACKS : Brush_Callbacks(Brush_Slope) : {
         )
     },
     draw_inspector = proc(b : Brush_Instance(Brush_Slope), scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout, ctx : Game_Context) {
-        editor_ui_brush_origin(b.base, scene, ui, layout)
-        editor_ui_brush_size(b.base, scene, ui, layout)
+        editor_ui_brush_origin(b.b, scene, ui, layout)
+        editor_ui_brush_size(b.b, scene, ui, layout)
 
         if new_value, changed := editor_property_slope_corner(
             ui     = ui,
@@ -1375,8 +1355,8 @@ BRUSH_SLOPE_CALLBACKS : Brush_Callbacks(Brush_Slope) : {
             editor_snapshot_push(scene)
         }
 
-        editor_ui_brush_snap_to_grid(b.base, scene, ui, layout, ctx)
-        editor_ui_brush_reset_z(b.base, scene, ui, layout)
+        editor_ui_brush_snap_to_grid(b.b, scene, ui, layout, ctx)
+        editor_ui_brush_reset_z(b.b, scene, ui, layout)
     },
 }
 
@@ -1404,8 +1384,8 @@ BRUSH_SPAWNER_CALLBACKS : Brush_Callbacks(Brush_Spawner) : {
         )
     },
     draw_inspector = proc(b : Brush_Instance(Brush_Spawner), scene : ^Scene_Editor, ui : ^Ui, layout : ^Ui_Layout, ctx : Game_Context) {
-        editor_ui_brush_origin(b.base, scene, ui, layout)
-        editor_ui_brush_snap_to_grid(b.base, scene, ui, layout, ctx)
-        editor_ui_brush_reset_z(b.base, scene, ui, layout)
+        editor_ui_brush_origin(b.b, scene, ui, layout)
+        editor_ui_brush_snap_to_grid(b.b, scene, ui, layout, ctx)
+        editor_ui_brush_reset_z(b.b, scene, ui, layout)
     },
 }
