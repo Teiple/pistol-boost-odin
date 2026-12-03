@@ -1,5 +1,6 @@
 package json
 
+import "core:fmt"
 import "core:mem"
 import "core:math"
 import "core:reflect"
@@ -438,32 +439,64 @@ unmarshal_value :: proc(p: ^Parser, v: any, flags := Unmarshal_Flags{}) -> (err:
 
 	v := v
 	ti := reflect.type_info_base(type_info_of(v.id))
-	if u, ok := ti.variant.(reflect.Type_Info_Union); ok && token.kind != .Null {
-		// NOTE: If it's a union with only one variant, then treat it as that variant
-		if len(u.variants) == 1 {
-			variant := u.variants[0]
-			v.id = variant.id
-			ti = reflect.type_info_base(variant)
-			if !reflect.is_pointer_internally(variant) {
-				tag := any{rawptr(uintptr(v.data) + u.tag_offset), u.tag_type.id}
-				assign_int(tag, 1)
+	// code i copied from LLM
+	if u, ok := ti.variant.(reflect.Type_Info_Union); ok && token.kind != .Null && v.id != Value {
+		unmarshal_expect_token(p, .Open_Brace)
+		tag_str: string
+		tag_allocated: bool
+		defer if tag_allocated {
+			delete(tag_str, p.allocator)
+		}
+		value_p: Parser
+		has_tag := false
+		has_value := false
+		for p.curr_token.kind != .Close_Brace {
+			key_buf: [256]byte = ---
+			key, key_allocated, key_err := parse_object_key_view(p, key_buf[:])
+			if key_err != nil {
+				return syntax_error(p, key_err, flags)
 			}
-		} else if v.id != Value {
-			for variant, i in u.variants {
-				variant_any := any{v.data, variant.id}
-				variant_p := p^
-				if err = unmarshal_value(&variant_p, variant_any, flags); err == nil {
-					p^ = variant_p
-
-					raw_tag := i
-					if !u.no_nil { raw_tag += 1 }
-					tag := any{rawptr(uintptr(v.data) + u.tag_offset), u.tag_type.id}
-					assign_int(tag, raw_tag)
-					return
+			defer if key_allocated {
+				delete(key, p.allocator)
+			}
+			unmarshal_expect(p, .Colon, flags, .Expected_Colon_After_Key) or_return
+			switch key {
+			case "union_tag":
+				unmarshal_value(p, any{&tag_str, typeid_of(string)}, flags) or_return
+				tag_allocated = true
+				has_tag = true
+			case "union_value":
+				value_p = p^
+				if skip_err := skip_value(p, .Skip_Validation in flags); skip_err != nil {
+					return syntax_error(p, skip_err, flags)
+				}
+				has_value = true
+			case:
+				if skip_err := skip_value(p, .Skip_Validation in flags); skip_err != nil {
+					return syntax_error(p, skip_err, flags)
 				}
 			}
+			if p.curr_token.kind == .Comma {
+				advance_token(p)
+			} else if p.curr_token.kind != .Close_Brace {
+				return syntax_error(p, .Expected_Comma_Or_End, flags)
+			}
+		}
+		advance_token(p)
+		if !has_tag || !has_value {
 			return UNSUPPORTED_TYPE
 		}
+		for variant, i in u.variants {
+			if fmt.tprint(variant.id) == tag_str {
+				unmarshal_value(&value_p, any{v.data, variant.id}, flags) or_return
+				raw_tag := i
+				if !u.no_nil { raw_tag += 1 }
+				tag := any{rawptr(uintptr(v.data) + u.tag_offset), u.tag_type.id}
+				assign_int(tag, raw_tag)
+				return
+			}
+		}
+		return UNSUPPORTED_TYPE
 	}
 
 	switch &dst in v {

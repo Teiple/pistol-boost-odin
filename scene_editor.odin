@@ -37,7 +37,7 @@ Editor_Map_Save :: struct {
         set    : []i32,
         leader : Maybe(i32),
     },
-    brushes   : []Brush_Save,
+    brushes   : []Brush,
 }
 
 Editor_View_Mode :: enum {
@@ -228,20 +228,18 @@ editor_snapshot_make_from_current :: proc(scene : ^Scene_Editor, allocator := co
 }
 
 editor_snapshot_make_from_save :: proc(scene : ^Scene_Editor, save : ^Editor_Map_Save, allocator := context.allocator) -> Editor_Snapshot {
-    brushes := make([]Brush, len = len(save.brushes), allocator = allocator)
-    brush_from_save_batch(save.brushes, brushes)
     return {
-        brushes    = brushes,
+        brushes    = slice.clone(save.brushes[:], allocator = allocator),
         selection  = {
-            set    = slice.clone(save.selection.set[:]),
+            set    = slice.clone(save.selection.set[:], allocator = allocator),
             leader = save.selection.leader,
         }
     }
 }
 
-editor_snapshot_destroy :: proc(snapshot : Editor_Snapshot) {
-    delete(snapshot.brushes)
-    delete(snapshot.selection.set)
+editor_snapshot_destroy :: proc(snapshot : Editor_Snapshot, allocator := context.allocator) {
+    delete(snapshot.brushes,       allocator = allocator)
+    delete(snapshot.selection.set, allocator = allocator)
 }
 
 editor_snapshot_push :: proc(scene : ^Scene_Editor, skip_time_check := false) {
@@ -1158,15 +1156,9 @@ editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.allocator) {
         }
     }
 
-    // Convert all brushes to saveable version
-    brush_saves := make([]Brush_Save, len = len(scene.brushes), allocator = allocator)
-    defer delete(brush_saves)
-
-    brush_to_save_batch(scene.brushes[:], brush_saves, json_opt = MAP_SAVE_JSON_OPT, allocator = allocator)
-
     map_save := Editor_Map_Save {
         free_cam  = scene.free_cam,
-        brushes   = brush_saves,
+        brushes   = scene.brushes[:],
         selection = {
             set    = scene.selection.set[:],
             leader = scene.selection.leader,

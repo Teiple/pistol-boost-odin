@@ -1,0 +1,105 @@
+{
+	"free_cam": {
+		"mode_perspective": {
+			"position": [
+				-2.0930293,
+				4.163072,
+				9.616026
+			],
+			"pitch": -0.5167971,
+			"yaw": -3.4501987,
+			"look_speed": 0.005
+		},
+		"mode_orthogonal": {
+			"size": 8.0,
+			"direction": [
+				0.0,
+				0.0,
+				-1.0
+			],
+			"position": [
+				2.125,
+				0.1875,
+				10.0
+			]
+		},
+		"move_direction": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"move_speed": 5.0,
+		"mode": "Perspective"
+	},
+	"selection": {
+		"set": [
+			2
+		],
+		"leader": {
+			"union_tag": "i32",
+			"union_value": 2
+		}
+	},
+	"brushes": [
+		{
+			"base": {
+				"origin": [
+					-3.0,
+					-1.0,
+					-1.0
+				],
+				"size": [
+					8.0,
+					1.0,
+					2.0
+				]
+			},
+			"variant": {
+				"union_tag": "Brush_Box",
+				"union_value": {
+
+				}
+			}
+		},
+		{
+			"base": {
+				"origin": [
+					-3.0,
+					0.0,
+					-1.0
+				],
+				"size": [
+					1.5,
+					2.0,
+					2.0
+				]
+			},
+			"variant": {
+				"union_tag": "Brush_Box",
+				"union_value": {
+
+				}
+			}
+		},
+		{
+			"base": {
+				"origin": [
+					2.0,
+					0.0,
+					-1.0
+				],
+				"size": [
+					3.0,
+					1.0,
+					2.0
+				]
+			},
+			"variant": {
+				"union_tag": "Brush_Slope",
+				"union_value": {
+					"corner": "Bottom_Right"
+				}
+			}
+		}
+	]
+}

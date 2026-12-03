@@ -30,9 +30,7 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.alloca
 	body_def.position = {0, 0, 0}
 	arena.body        = b3.CreateBody(physics.world, body_def)
 
-	for &brush_save in map_save.brushes {
-		brush := brush_from_save(brush_save)
-
+	for &brush in map_save.brushes {
 		half_size := brush.size * 0.5
 		
 		hull : ^b3.HullData

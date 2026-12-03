@@ -538,7 +538,7 @@ _marshal_to_writer :: proc(w: io.Writer, v: any, opt: ^Marshal_Options) -> (err:
 
 				if v.id == typeid_of(Union_Wrapper) && the_value.id == typeid_of(any) {
 					wrapper   := cast(^Union_Wrapper)v.data
-					the_value = wrapper.union_value
+					the_value  = wrapper.union_value
 				}
 
 				_marshal_to_writer(w, the_value, opt) or_return

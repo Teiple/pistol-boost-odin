@@ -89,6 +89,7 @@ Error :: enum {
 	Expected_String_For_Object_Key,
 	Duplicate_Object_Key,
 	Expected_Colon_After_Key,
+	Expected_Comma_Or_End,
 	
 	// Allocating Errors
 	Invalid_Allocator,

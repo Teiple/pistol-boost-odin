@@ -2,6 +2,8 @@ package demo
 
 import "../json"
 import "core:os"
+import "core:fmt"
+import "base:runtime"
 
 Test_Union :: union {
 	Named_1,
@@ -25,5 +27,9 @@ main :: proc() {
 	    use_enum_names = true,
 	    pretty         = true,
 	})
+	test2 : Test_Union
 	sav_err := os.write_entire_file("test.json", bytes)
+	um_error := json.unmarshal(bytes, &test2)
+
+	fmt.println(test2)
 }
