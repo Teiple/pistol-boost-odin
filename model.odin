@@ -6,8 +6,8 @@ import "core:math/linalg"
 import "base:runtime"
 import "core:image/png"
 import "core:slice"
-import gltf "glTF2"
-import sg "sokol-odin/sokol/gfx"
+import gltf "thirdparty/glTF2"
+import sg "thirdparty/sokol-odin/sokol/gfx"
 
 Model_Vertex :: struct {
 	position : [3]f32,

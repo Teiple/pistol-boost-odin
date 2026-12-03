@@ -1,6 +1,6 @@
 package main
 
-import sapp   "sokol-odin/sokol/app"
+import sapp   "thirdparty/sokol-odin/sokol/app"
 import math   "core:math"
 import linalg "core:math/linalg"
 

@@ -1,8 +1,8 @@
 package main
 
 import "core:slice"
-import sg "sokol-odin/sokol/gfx"
-import sglue "sokol-odin/sokol/glue"
+import sg "thirdparty/sokol-odin/sokol/gfx"
+import sglue "thirdparty/sokol-odin/sokol/glue"
 import "shaders"
 import linalg "core:math/linalg"
 

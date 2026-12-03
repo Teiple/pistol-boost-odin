@@ -1,5 +1,5 @@
 package main
-import sapp "sokol-odin/sokol/app"
+import sapp "thirdparty/sokol-odin/sokol/app"
 
 Main_Menu_Item_Id :: enum u8 {
     New_Game,

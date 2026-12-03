@@ -1,6 +1,6 @@
 package main
 
-import sapp "sokol-odin/sokol/app"
+import sapp "thirdparty/sokol-odin/sokol/app"
 import ins "base:intrinsics"
 
 Scene :: union #no_nil {

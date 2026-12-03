@@ -8,8 +8,8 @@ import "core:slice"
 import "core:math/linalg"
 import "core:math"
 import "base:intrinsics"
-import sapp "sokol-odin/sokol/app"
-import "json"
+import sapp "thirdparty/sokol-odin/sokol/app"
+import "thirdparty/json"
 
 INSPECTOR_WIDTH         :: 250
 STATUS_BAR_HEIGHT       :: 50
@@ -1191,7 +1191,7 @@ editor_init_map_default :: proc(scene : ^Scene_Editor, ctx : Game_Context) {
 
 editor_load_map_save :: proc(allocator := context.allocator) -> (map_save : Editor_Map_Save, loaded : bool) {
     if !os.exists(MAP_FILE_PATH) {
-        fmt.eprintfln("Map file doesnt exist")
+        fmt.eprintfln("Map file at path '%v' doesn't exist", MAP_FILE_PATH)
         return
     }
     

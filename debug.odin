@@ -4,7 +4,7 @@ import "core:fmt"
 import "core:math/linalg"
 import "core:slice"
 import "core:math"
-import sg "sokol-odin/sokol/gfx"
+import sg "thirdparty/sokol-odin/sokol/gfx"
 
 debug_draw : ^Debug_Draw
 

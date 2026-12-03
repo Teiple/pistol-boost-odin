@@ -1,7 +1,7 @@
 package main
 
 import "core:slice"
-import sg "sokol-odin/sokol/gfx"
+import sg "thirdparty/sokol-odin/sokol/gfx"
 
 Vertex :: struct {
 	position : [3]f32,

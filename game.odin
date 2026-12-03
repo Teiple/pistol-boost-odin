@@ -1,10 +1,10 @@
 package main
 
 import "core:fmt"
-import sapp "sokol-odin/sokol/app"
-import sg "sokol-odin/sokol/gfx"
-import sglue "sokol-odin/sokol/glue"
-import slog "sokol-odin/sokol/log"
+import sapp "thirdparty/sokol-odin/sokol/app"
+import sg "thirdparty/sokol-odin/sokol/gfx"
+import sglue "thirdparty/sokol-odin/sokol/glue"
+import slog "thirdparty/sokol-odin/sokol/log"
 
 VIEWPORT_BASE_WIDTH  :: 960
 VIEWPORT_BASE_HEIGHT :: 540

@@ -2,7 +2,7 @@ package main
 
 import "base:runtime"
 import "core:fmt"
-import sapp "sokol-odin/sokol/app"
+import sapp "thirdparty/sokol-odin/sokol/app"
 import "core:mem"
 
 WINDOW_INITIAL_WIDTH  :: 1024

@@ -2,7 +2,7 @@ package main
 
 import "core:slice"
 import "core:math/linalg"
-import sg "sokol-odin/sokol/gfx"
+import sg "thirdparty/sokol-odin/sokol/gfx"
 import shaders "shaders"
 
 Pipeline_Type :: enum u8 {

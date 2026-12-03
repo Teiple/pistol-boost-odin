@@ -12,10 +12,10 @@ import "core:slice"
 import "core:text/edit"
 import "core:unicode/utf8"
 
-import sg "sokol-odin/sokol/gfx"
+import sg "thirdparty/sokol-odin/sokol/gfx"
 import tt "vendor:stb/truetype"
 import shaders "shaders"
-import sapp "sokol-odin/sokol/app"
+import sapp "thirdparty/sokol-odin/sokol/app"
 
 UI_MAX_SCISSOR_STACK :: 4
 

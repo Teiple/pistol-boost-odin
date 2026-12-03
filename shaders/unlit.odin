@@ -1,5 +1,5 @@
 package shaders
-import sg "../sokol-odin/sokol/gfx"
+import sg "../thirdparty/sokol-odin/sokol/gfx"
 /*
     #version:1# (machine generated, don't edit!)
 
