@@ -285,7 +285,7 @@ ui_init :: proc(
         }
     })
     
-    for font_cfg, id in lang_font_cfgs {
+    for font_cfg in lang_font_cfgs {
         ui_init_lang_font(&ui.lang_fonts[font_cfg.language][.Normal], font_cfg)
     } 
 
@@ -1618,7 +1618,7 @@ ui_push_text_edit :: proc(
     // When click on the rect when already focused, reposition of caret
     if is_focused && is_clicked {
         // Caret positioning
-        local_mouse_pos, is_inside := ui_get_local_mouse_position(ui, rect)
+        local_mouse_pos, _ := ui_get_local_mouse_position(ui, rect)
         
         // Allow clicking onto padding to snap caret to start or end
         local_text_x := max(local_mouse_pos.x - text_x, 0)

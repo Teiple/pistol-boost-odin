@@ -1,5 +1,5 @@
 @header package shaders
-@header import sg "../sokol-odin/sokol/gfx"
+@header import sg "../thirdparty/sokol-odin/sokol/gfx"
 @ctype float f32
 
 @vs vs

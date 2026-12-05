@@ -165,16 +165,16 @@ audio_destroy_music  :: proc(aud : ^Audio, music_id : Music_Id) {
 	aud.music_map[music_id] = {}
 }
 
-audio_update_listener  :: proc(
-	aud               : ^Audio, 
-	listener_position : [3]f32,
-) {
-	ma.engine_listener_set_position(
-		&aud.engine,
-		0,
-		listener_position.x, listener_position.y, listener_position.z
-	)
-}
+// audio_update_listener  :: proc(
+// 	aud               : ^Audio, 
+// 	listener_position : [3]f32,
+// ) {
+// 	ma.engine_listener_set_position(
+// 		&aud.engine,
+// 		0,
+// 		listener_position.x, listener_position.y, listener_position.z
+// 	)
+// }
 
 audio_destroy  :: proc(aud : ^Audio) {
 	for _, id in aud.sound_map {

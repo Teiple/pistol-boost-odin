@@ -243,7 +243,7 @@ renderer_draw_model_by_matrix :: proc(
 	}
 
 	assert(len(model.model_to_bone_matrix) <= len(params.bones))
-	for bone, i in model.bones {
+	for _, i in model.bones {
 		params.bones[i] = model.bones[i].model_matrix * model.model_to_bone_matrix[i]
 	}
 	

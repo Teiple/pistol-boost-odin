@@ -20,15 +20,15 @@ Physics_Mask :: bit_set[Physics_Layer; u64]
 
 ALL_PHYSICS_LAYERS :: ~Physics_Mask{}
 
-physics_query_filter_create :: proc(
-	collision_layer: Physics_Mask = ALL_PHYSICS_LAYERS,
-	collision_mask: Physics_Mask = ALL_PHYSICS_LAYERS,
-) -> b3.QueryFilter {
-	return {
-		categoryBits = transmute(u64)collision_layer,
-		maskBits     = transmute(u64)collision_mask,
-	}
-}
+// physics_query_filter_create :: proc(
+// 	collision_layer: Physics_Mask = ALL_PHYSICS_LAYERS,
+// 	collision_mask: Physics_Mask = ALL_PHYSICS_LAYERS,
+// ) -> b3.QueryFilter {
+// 	return {
+// 		categoryBits = transmute(u64)collision_layer,
+// 		maskBits     = transmute(u64)collision_mask,
+// 	}
+// }
 
 physics_filter_create :: proc(
 	collision_layer: Physics_Mask = ALL_PHYSICS_LAYERS,
@@ -74,11 +74,11 @@ physics_add_interpolatable_body :: proc(physics : ^Physics, body : b3.BodyId) ->
 }
 
 // For teleportion or transform after created
-physics_force_update_interpolatable_body :: proc(physics : ^Physics, interpolatable_index : int) {
-	interpolatable := &physics.interpolatables[interpolatable_index]
-	interpolatable.previous_position = b3.Body_GetPosition(interpolatable.body_id)
-	interpolatable.previous_rotation = b3.Body_GetRotation(interpolatable.body_id)
-}
+// physics_force_update_interpolatable_body :: proc(physics : ^Physics, interpolatable_index : int) {
+// 	interpolatable := &physics.interpolatables[interpolatable_index]
+// 	interpolatable.previous_position = b3.Body_GetPosition(interpolatable.body_id)
+// 	interpolatable.previous_rotation = b3.Body_GetRotation(interpolatable.body_id)
+// }
 
 physics_destroy :: proc(physics: ^Physics) {
 	b3.DestroyWorld(physics.world)

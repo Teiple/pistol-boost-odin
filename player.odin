@@ -1,6 +1,5 @@
 package main
 
-import "core:fmt"
 import b3 "vendor:box3d"
 import "core:math"
 import linalg "core:math/linalg"

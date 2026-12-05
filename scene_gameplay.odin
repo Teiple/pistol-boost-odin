@@ -15,11 +15,18 @@ Scene_Gameplay :: struct {
     player        : Player,
     arena         : Arena,
     debug_draw    : Debug_Draw,
+    bullets       : [dynamic]Bullet,
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
 	init = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
-        scene.meshes = make([dynamic]Mesh)
+        scene.meshes  = make([dynamic]Mesh,   len = 0, cap = 10)
+        scene.bullets = make([dynamic]Bullet, len = 0, cap = 50)
+
+        append(&scene.bullets, {
+            position  = {0, 2, 0},
+            direction = {1, .5, 0}
+        })
         
         menu_stack_init(&scene.menu_stack)
         
@@ -49,6 +56,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             mesh_destroy(&m)
         }
         delete(scene.meshes)
+        delete(scene.bullets)
     },
     update_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         if menu_stack_active(&scene.menu_stack) do ui_capture_input(ctx.ui)
@@ -56,6 +64,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     },
     update_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, dt : f32) {        
         debug_draw_begin(&scene.debug_draw)
+
         physics_update_3d(&scene.physics, dt)
         player_update_3d(
             &scene.player,
@@ -80,10 +89,14 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             ),
             dt = dt,
         )
+
+        bullet_group_update_3d(scene.bullets[:], dt)
     },
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
         player_draw_3d(&scene.player, &scene.physics, renderer)
+        bullet_group_draw_3d(&scene.debug_draw, scene.bullets[:])
+        
         debug_draw_3d(&scene.debug_draw, renderer)
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {

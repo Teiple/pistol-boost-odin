@@ -1,8 +1,10 @@
 package main
 
+import "core:fmt"
+import "core:strings"
+import "core:io"
 import "core:reflect"
 import "core:math"
-import "core:fmt"
 import "core:math/linalg"
 import "base:intrinsics"
 import "base:runtime"
@@ -27,13 +29,13 @@ Brush_Type :: enum u8 {
     Spawner,
 }
 
-Brush_Variant :: union {
+Brush_Variant :: union #no_nil {
     Brush_Box,
     Brush_Slope,
     Brush_Spawner,
 }
 
-brush_variant_union_info := reflect.type_info_base(type_info_of(Brush_Variant)).variant.(reflect.Type_Info_Union)
+brush_variant_union_info := reflect.type_info_base(type_info_of(Brush_Variant)).variant.(^runtime.Type_Info_Union)
 
 Brush_Box :: struct {}
 
@@ -76,9 +78,9 @@ Brush_Callbacks :: struct($T : typeid)
     draw_inspector : proc(brush: Brush_Instance(T), scene: ^Scene_Editor, ui: ^Ui, layout: ^Ui_Layout, ctx: Game_Context),
 }
 
-brush_instance :: proc(brush: ^Brush, variant : ^$T) -> Brush_Instance(T) {
-    return { base = brush, var = variant }
-}
+// brush_instance :: proc(brush: ^Brush, variant : ^$T) -> Brush_Instance(T) {
+//     return { base = brush, var = variant }
+// }
 
 brush_get_callbacks :: proc(brush : ^Brush, loc := #caller_location) -> (Brush_Callbacks_Any, Brush_Instance_Any) {
     convert_cbs :: proc(brush : ^Brush, variant : ^$T, cbs : Brush_Callbacks(T)) -> (Brush_Callbacks_Any, Brush_Instance_Any) {
@@ -111,11 +113,6 @@ brush_create :: proc(type : Brush_Type, origin : [3]f32) -> (brush: Brush) {
     return brush
 }
 
-brush_variant_get_name :: proc(variant : Brush_Variant) -> string {
-    ti := reflect.union_variant_type_info(variant)
-    return ti.variant.(runtime.Type_Info_Named).name
-}
-
 brush_can_face_extend :: proc(brush : Brush) -> bool {
     switch _ in brush.variant {
     case Brush_Box, Brush_Slope:
@@ -127,7 +124,6 @@ brush_can_face_extend :: proc(brush : Brush) -> bool {
 }
 
 // Platform ultility data lookup 
-
 Box_Face :: enum u8 {
     Negative_X,
     Positive_X,
@@ -137,7 +133,7 @@ Box_Face :: enum u8 {
     Positive_Z,
 }
 
-box_unit_points :: proc(half_size : [3]f32, offset : [3]f32 = 0) -> [8][3]f32 {
+get_box_points :: proc(half_size : [3]f32, offset : [3]f32 = 0) -> [8][3]f32 {
     return {
         {-1.0, -1.0, -1.0} * half_size + offset,
         { 1.0, -1.0, -1.0} * half_size + offset,
@@ -381,7 +377,7 @@ pick_box_face :: proc(
     box_origin    : [3]f32,
     box_size      : [3]f32,
 ) -> Box_Face {
-    if dist, face, hit := ray_box_intersect(
+    if _, face, hit := ray_box_intersect(
         ray_origin    = ray_origin,
         ray_direction = ray_direction,
         box_origin    = box_origin,
@@ -560,7 +556,7 @@ get_centroid_of_brushes :: proc(brushes : []Brush, indices : []i32) -> (centroid
     return
 }
 
-slope_unit_points :: proc(corner : Slope_Corner, size : [3]f32) -> [6][3]f32 {
+get_slope_points :: proc(corner : Slope_Corner, size : [3]f32) -> [6][3]f32 {
     bl :: [2]f32{0, 0}
     br :: [2]f32{1, 0}
     tl :: [2]f32{0, 1}
@@ -586,4 +582,84 @@ slope_unit_points :: proc(corner : Slope_Corner, size : [3]f32) -> [6][3]f32 {
         {p1.x, p1.y, 1} * size,
         {p2.x, p2.y, 1} * size,
     }
+}
+
+
+@(private)
+_brush_marshalers   : map[typeid]json.User_Marshaler
+@(private)
+_brush_unmarshalers : map[typeid]json.User_Unmarshaler
+
+// prepare for json serialization
+brush_marshalers_init :: proc() {
+    _brush_marshalers = make(map[typeid]json.User_Marshaler)
+    json.set_user_marshalers(&_brush_marshalers)
+    marshal_reg_err := json.register_user_marshaler(typeid_of(Brush_Variant), marshal_brush)
+    assert(marshal_reg_err == .None, "Error registering brush marshaler")
+
+    _brush_unmarshalers = make(map[typeid]json.User_Unmarshaler)
+    json.set_user_unmarshalers(&_brush_unmarshalers)
+    unmarshal_reg_err := json.register_user_unmarshaler(typeid_of(Brush_Variant), unmarshal_brush)
+    assert(unmarshal_reg_err == .None, "Error registering brush unmarshaler")
+}
+
+brush_marshalers_destroy :: proc() {
+    delete(_brush_marshalers)
+    delete(_brush_unmarshalers)
+}
+
+marshal_brush :: proc(w: io.Writer, v: any, opt: ^json.Marshal_Options) -> (err : json.Marshal_Error) {
+    brush := cast(^Brush)v.data
+    io.write_string(w, `{"brush_type":`) or_return
+    io.write_string(w, `"`) or_return
+    reflect.write_type(w, reflect.union_variant_type_info(v)) or_return
+    io.write_string(w, `"`) or_return
+    io.write_string(w, `,"variant_data":`) or_return
+    json.marshal_to_writer(w, any{v.data, reflect.union_variant_typeid(v)}, opt^) or_return
+    io.write_string(w, "}") or_return
+
+    return
+}
+
+unmarshal_brush :: proc(p: ^json.Parser, v: any) -> json.Unmarshal_Error {
+    if p.curr_token.text == "," {
+        json.advance_token(p) // skip , if any before it
+    }
+    json.advance_token(p) // skip {
+    json.advance_token(p) // skip "brush_type"
+    json.advance_token(p) // skip :
+    brush_type := p.curr_token.text // get string, e.g "Brush_Slope"
+
+    variant_id_sb := strings.builder_make(allocator = p.allocator)
+    defer strings.builder_destroy(&variant_id_sb)
+
+    variant_id : typeid
+    matched    : bool
+
+    for variant in reflect.type_info_base(type_info_of(typeid_of(Brush_Variant))).variant.(^runtime.Type_Info_Union).variants {
+        strings.builder_reset(&variant_id_sb)
+        reflect.write_type(&variant_id_sb, variant)
+        variant_id_name := strings.to_string(variant_id_sb)
+        
+        if variant_id_name == brush_type[1:len(brush_type)-1] { // Strip two quotes
+            variant_id = variant.id
+            matched    = true
+            break
+        }
+    }
+
+    if !matched do return {}
+
+    json.advance_token(p) // skip }
+    json.advance_token(p) // skip ,
+    json.advance_token(p) // skip "variant_data"
+    json.advance_token(p) // skip :
+
+    err := json.unmarshal_value(p, any{ v.data, variant_id }, p.flags)
+    if err != nil do return err
+
+    reflect.set_union_variant_typeid(v, variant_id)
+    json.advance_token(p) // skip }
+
+    return nil
 }

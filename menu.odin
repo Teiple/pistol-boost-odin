@@ -109,9 +109,9 @@ menu_stack_destroy :: proc(menu_stack : ^Menu_Stack) {
 menu_stack_request_push :: proc(menu_stack : ^Menu_Stack, menu : Menu) {
     menu_stack.pending_push = menu
 }
-menu_stack_request_pop :: proc(menu_stack : ^Menu_Stack) {
-    menu_stack.pending_pop = true
-}
+// menu_stack_request_pop :: proc(menu_stack : ^Menu_Stack) {
+//     menu_stack.pending_pop = true
+// }
 
 @(private = "file")
 menu_stack_push_menu :: proc(menu_stack : ^Menu_Stack, menu : Menu, ctx : Game_Context) {
@@ -205,7 +205,6 @@ menu_helper_item_options :: proc(
         )
 
         opt_string: string
-        is_number_range := false
         switch opts in item.options {
             case [T]Loc_Term:
                 opt_string = tr(opts[current_value])
@@ -465,7 +464,7 @@ menu_helper_item_progress_bar :: proc(
             {
                 defer ui_pop_container(ui)
 
-                left_control_rect, _ := ui_push_rect(
+                ui_push_rect(
                     ui,
                     sizing = {Percent{1}, Percent{1}},
                     anchor = {element = {.5, .5}, parent = {.5, .5}},

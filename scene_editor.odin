@@ -1,15 +1,13 @@
 package main
 
 import "core:os"
-import "core:strings"
 import "core:fmt"
 import "core:time"
 import "core:slice"
 import "core:math/linalg"
-import "core:math"
 import "base:intrinsics"
 import sapp "thirdparty/sokol-odin/sokol/app"
-import "thirdparty/json"
+import "core:encoding/json"
 
 INSPECTOR_WIDTH         :: 250
 STATUS_BAR_HEIGHT       :: 50
@@ -23,7 +21,7 @@ MAP_FILE          :: "map.pb_map"
 MAP_FILE_PATH     := MAP_DIR + "/" + MAP_FILE
 MAP_SAVE_JSON_OPT : json.Marshal_Options : {
     use_enum_names = true,
-    pretty         = true,
+    pretty         = false,
 }
 
 Range :: struct {
@@ -809,7 +807,7 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
                     lead_face_center = (quad[0] + quad[1] + quad[2] + quad[3]) / 4
                 }
             
-                debug_draw_push_quad(
+                debug_draw_push_wire_quad(
                     draw    = &scene.debug_draw,
                     points  = quad,
                     color   = hsv(40),
@@ -848,7 +846,7 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
                 offset     = .01
             )
             
-            debug_draw_push_quad(
+            debug_draw_push_wire_quad(
                 draw    = &scene.debug_draw,
                 points  = quad,
                 color   = hsv(50),

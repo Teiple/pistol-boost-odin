@@ -17,8 +17,20 @@
 	"build_systems":
 	[
 		{
-			"name": "odin",
-			"cmd": ["odin", "run", "$project_path", "-out:main.bin", "-o:none", "-thread-count:2", "-show-timings"],
+			"name": "odin run",
+			"cmd": ["odin", "run", "$project_path", "-out:main.bin", "-o:none", "-thread-count:2", "-linker:lld", "-show-timings"],
+			"working_dir": "$project_path",
+			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
+		},
+		{
+			"name": "odin check",
+			"cmd": ["odin", "check", "$project_path"],
+			"working_dir": "$project_path",
+			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
+		},
+		{
+			"name": "odin check strict",
+			"cmd": ["odin", "check", "$project_path", "-vet-unused", "-vet-packages:main", "-vet-unused-procedures"],
 			"working_dir": "$project_path",
 			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
 		}

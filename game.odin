@@ -90,6 +90,8 @@ game_init :: proc() {
 	game.scene = GAME_STARTUP_SCENE
 	ctx := game_context_make(&game)
 	game.scene_callbacks = scene_boot(&game.scene, ctx)
+
+	brush_marshalers_init()
 }
 
 game_update :: proc(unscaled_dt : f32) {
@@ -168,6 +170,7 @@ game_request_switch_scene :: proc(#by_ptr uninitialized_scene : Scene){
 game_destroy :: proc() {
 	ctx := game_context_make(&game)
 	scene_shutdown(&game.scene, ctx)
+	brush_marshalers_destroy()
 
 	ui_destroy(&game.ui)
 	audio_destroy(&game.audio)

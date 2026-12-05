@@ -210,7 +210,7 @@ free_camera_update_3d :: proc(free_cam: ^Free_Camera, ctx: Game_Context, dt: f32
             math.cos(free_cam.mode_perspective.pitch) * math.cos(free_cam.mode_perspective.yaw),  // z
         }
     } else {
-        camera_right, camera_up, camera_foward := camera_basis(camera, ctx.viewport)
+        camera_right, camera_up, _ := camera_basis(camera, ctx.viewport)
         
         free_cam.mode_orthogonal.position += (
             camera_right * free_cam.move_direction.x + 

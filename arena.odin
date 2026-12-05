@@ -1,7 +1,6 @@
 package main
 
 import b3 "vendor:box3d"
-import linalg "core:math/linalg"
 
 Arena_Geometry :: struct {
     position : [3]f32,
@@ -40,14 +39,14 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.alloca
 		
 		switch &variant in brush.variant {
 		case Brush_Box: 
-			points := box_unit_points(half_size, half_size)
+			points := get_box_points(half_size, half_size)
 			hull    = b3.CreateHull(
 				points         = raw_data(points[:]),
 				pointCount     = 8, 
 				maxVertexCount = 8,
 			)
 		case Brush_Slope:
-			points := slope_unit_points(variant.corner, brush.size)
+			points := get_slope_points(variant.corner, brush.size)
 			hull    = b3.CreateHull(
 				points         = raw_data(points[:]),
 				pointCount     = 6, 

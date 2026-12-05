@@ -1,12 +1,21 @@
 package main
 
-import "core:fmt"
 import "core:math/linalg"
 import "core:slice"
 import "core:math"
+import "core:image/png"
 import sg "thirdparty/sokol-odin/sokol/gfx"
 
 debug_draw : ^Debug_Draw
+
+Texture :: enum u8 {
+    Bullet,
+}
+
+@(rodata)
+texture_files : [Texture][]byte = {
+    .Bullet = #load("assets/textures/bullet.png")
+}
 
 Debug_Draw_Mode :: enum u8{
     // Must order this way, solid then wire on top
@@ -19,16 +28,21 @@ Debug_Draw_Mode :: enum u8{
 Debug_Draw_Mode_Resource :: struct {
     pipeline : Pipeline_Type,
     bindings : sg.Bindings,
-    // Doesn't grow, just for validation, but can be added later
+    
     vbuffer  : sg.Buffer,
     ibuffer  : sg.Buffer,
     vertices : [dynamic]Vertex,
     indices  : [dynamic]u16,
+
+    // Doesn't grow, just for validation, but can be added later
     current_vbuf_cap : uint,
     current_ibuf_cap : uint,
 }
 
 Debug_Draw :: struct {
+    texture_views  : [Texture]sg.View,
+    texture_images : [Texture]sg.Image,
+    
     modes          : [Debug_Draw_Mode]Debug_Draw_Mode_Resource,
     shared_view    : sg.View,
     shared_sampler : sg.Sampler,
@@ -137,6 +151,32 @@ debug_draw_init :: proc(draw : ^Debug_Draw, allocator := context.allocator) {
                 mode.bindings.samplers[0] = draw.shared_sampler
         }
     }
+
+    // Load textures
+    for _, texture in draw.texture_images {
+        img, err := png.load(texture_files[texture], {.alpha_add_if_missing}, allocator = allocator)
+        assert(err == nil)
+        defer png.destroy(img)
+
+        draw.texture_images[texture] = sg.make_image({
+            width  = cast(i32)img.width,
+            height = cast(i32)img.height,
+            data   = {
+                mip_levels = {
+                    0 = {
+                        ptr  = raw_data(img.pixels[:]),
+                        size = cast(uint)slice.size(img.pixels[:]),
+                    }
+                }
+            }
+        })
+        draw.texture_views[texture] = sg.make_view({
+            texture = {
+                image = draw.texture_images[texture]
+            }
+        }) 
+    }
+
     debug_draw = draw
 }
 
@@ -197,6 +237,8 @@ debug_draw_3d :: proc(draw : ^Debug_Draw, renderer : ^Renderer) {
                 data = { ptr = raw_data(mode.vertices), size = cast(uint)slice.size(mode.vertices[:])}
             }
         })
+
+        // mode.bindings.views[0] = draw.texture_views[.Bullet]
 
         renderer_draw_bindings(renderer, mode.bindings, len(mode.indices), mode.pipeline)
     }
@@ -690,7 +732,7 @@ debug_draw_push_grid :: proc(
     }
 }
 
-debug_draw_push_quad :: proc(
+debug_draw_push_wire_quad :: proc(
     draw    : ^Debug_Draw,
     points  : [4][3]f32,
     color   : [4]f32,
@@ -724,6 +766,45 @@ debug_draw_push_quad :: proc(
     )
 
     indices : [8]u16 = { 0, 1, 1, 2, 2, 3, 3, 0 }
+    indices += u16(cur_vbuf_len)
+
+    append(&draw.modes[mode].indices, ..indices[:])
+}
+
+
+debug_draw_push_quad :: proc(
+    draw    : ^Debug_Draw,
+    points  : [4][3]f32,
+    color   : [4]f32,
+) {
+    assert(draw.active)
+
+    mode := Debug_Draw_Mode.Triangles
+
+    cur_vbuf_len := len(draw.modes[mode].vertices)
+    cur_ibuf_len := len(draw.modes[mode].indices)
+
+    vertex_count :: 4
+    index_count  :: 6
+
+    assert(
+        uint(cur_vbuf_len + vertex_count) <= draw.modes[mode].current_vbuf_cap,
+        "Exceed vbuf cap!",
+    )
+
+    assert(
+        uint(cur_ibuf_len + index_count) <= draw.modes[mode].current_ibuf_cap,
+        "Exceed ibuf cap!",
+    )
+
+    append(&draw.modes[mode].vertices,
+        { position = points[0], color = color, uv = {0, 0}},
+        { position = points[1], color = color, uv = {0, 1}},
+        { position = points[2], color = color, uv = {1, 1}},
+        { position = points[3], color = color, uv = {1, 0}},
+    )
+
+    indices : [6]u16 = { 0, 1, 2, 2, 3, 0 }
     indices += u16(cur_vbuf_len)
 
     append(&draw.modes[mode].indices, ..indices[:])
