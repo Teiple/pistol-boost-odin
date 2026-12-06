@@ -16,7 +16,7 @@
 		"sound_volume": 0.10000002
 	},
 	"editor": {
-		"grid_size": 0.25,
+		"grid_size": 0.625,
 		"view_mode": "Perspective",
 		"next_brush": "Slope",
 		"lock_z": false,

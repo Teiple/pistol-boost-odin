@@ -548,51 +548,15 @@ ui_get_quad :: proc(
     return vertices, indices
 }
 
-ui_get_sector :: proc(
-    center       : [2]f32,
-    from         : f32,
-    to           : f32,
-    color        : [4]f32,
-    index_offset : u16,
-    $segments    : int,
-    radius       : f32 = 8,
-) -> (vertices: [segments + 2]Vertex, indices: [segments * 3]u16)
-    where segments > 0
-{
-    get_vertex_pos_at_angle :: #force_inline proc (center : [2]f32, angle : f32, radius : f32) -> [2]f32 {
-        return {
-            center.x + radius * math.cos(angle),
-            center.y + radius * math.sin(angle),
-        }
-    }
-
-    vertices[0] = { position = {center.x, center.y, 0}, color = color}
-
-    for k in 0..<segments + 1 {
-        vertices[k + 1].position.xy =
-            get_vertex_pos_at_angle(center, math.lerp(from, to, f32(k) / f32(segments)), radius)
-        vertices[k + 1].color = color
-    }
-
-    t := 0
-    for k in 1..<segments + 1 {
-        indices[t * 3]     = index_offset
-        indices[t * 3 + 1] = index_offset + u16(k)
-        indices[t * 3 + 2] = index_offset + u16(k + 1) 
-        t += 1
-    }
-
-    return vertices, indices
-}
-
 ui_push_rect :: proc(
-    ui            : ^Ui,
-    sizing        : [2]Sizing = {},
-    anchor        : Anchor    = {},
-    color         : [4]f32    = 0,
-    corner_radius : f32       = 0, // NOTE: corner's uv doesn't work yet, it should be used for solid rect anyways
-    icon          : Maybe(Ui_Icon) = nil,
-    interactive   : Maybe(struct {
+    ui              : ^Ui,
+    sizing          : [2]Sizing = {},
+    anchor          : Anchor    = {},
+    color           : [4]f32    = 0,
+    corner_radius   : [4]f32    = 2, // NOTE: corner's uv doesn't work yet, it should be used for solid rect anyways
+    corner_segments : int       = 2,
+    icon            : Maybe(Ui_Icon) = nil,
+    interactive     : Maybe(struct {
         id              : Ui_Id,
         hovered_color   : Maybe([4]f32),
         held_color      : Maybe([4]f32),
@@ -672,38 +636,42 @@ ui_push_rect :: proc(
         append(&ui.indices,  ..i)
     }
 
-    if icon == nil && corner_radius > 0 {
-        radius := min(corner_radius, ele_rect.z * .5, ele_rect.w * .5)
+    if icon == nil && corner_radius !=  0 {
+        r := corner_radius
 
-        // Corners
-        for center, i in ([4][2]f32{
-            ele_rect.xy + ele_rect.zw - radius,        
-            ele_rect.xy + {radius, ele_rect.w - radius},
-            ele_rect.xy + radius,                      
-            ele_rect.xy + {ele_rect.z - radius, radius},
-        }) {
-            corner_v, corner_i := ui_get_sector(
-                center   = center,
-                from     = math.PI * .5 * f32(i),
-                to       = math.PI * .5 * f32(i + 1),
-                color    = color,
-                radius   = radius,
-                segments = 2,
-                index_offset = base_index,
-            )
-            add(ui, corner_v[:], corner_i[:], &base_index)      
+        scale : f32 = 1
+        if r[0] + r[1] > ele_rect.z do scale = min(scale, ele_rect.z / (r[0] + r[1]))
+        if r[2] + r[3] > ele_rect.z do scale = min(scale, ele_rect.z / (r[2] + r[3]))
+        if r[0] + r[3] > ele_rect.w do scale = min(scale, ele_rect.w / (r[0] + r[3]))
+        if r[1] + r[2] > ele_rect.w do scale = min(scale, ele_rect.w / (r[1] + r[2]))
+        r *= scale
+
+        center := ele_rect.xy + ele_rect.zw * .5
+        append(&ui.vertices, Vertex{ position = {center.x, center.y, 0}, color = color })
+
+        corners := [4]struct {
+            center : [2]f32,
+            from   : f32,
+            to     : f32,
+        }{
+            { ele_rect.xy + {r[0], r[0]},                           math.PI,       math.PI * 1.5 },
+            { ele_rect.xy + {ele_rect.z - r[1], r[1]},              math.PI * 1.5, math.PI * 2.0 },
+            { ele_rect.xy + {ele_rect.z - r[2], ele_rect.w - r[2]}, 0,             math.PI * .5  },
+            { ele_rect.xy + {r[3], ele_rect.w - r[3]},              math.PI * .5,  math.PI       },
         }
 
-        // Full rects
-        for rect in ([5][4]f32 {
-            { radius, 0,                    ele_rect.z - 2*radius, radius }, // top
-            { radius, ele_rect.w - radius,  ele_rect.z - 2*radius, radius }, // bottom
-            { 0, radius,                    radius, ele_rect.w - 2*radius }, // left
-            { ele_rect.z - radius, radius,  radius, ele_rect.w - 2*radius }, // right
-            { radius, radius,               ele_rect.z - 2*radius, ele_rect.w - 2*radius }, // center
-        }) {
-            rect_v, rect_i := ui_get_quad(ele_rect.xy + rect.xy, base_index, rect.zw, color = color)
-            add(ui, rect_v[:], rect_i[:], &base_index)
+        for c, i in corners {
+            for k in 0..=corner_segments {
+                angle := math.lerp(c.from, c.to, f32(k) / f32(corner_segments))
+                pos   := c.center + {r[i] * math.cos(angle), r[i] * math.sin(angle)}
+                append(&ui.vertices, Vertex{ position = {pos.x, pos.y, 0}, color = color })
+            }
+        }
+
+        perimeter_count := len(ui.vertices) - start_vert - 1
+        for k in 0..<perimeter_count {
+            next := (k + 1) % perimeter_count
+            append(&ui.indices, base_index, base_index + 1 + u16(k), base_index + 1 + u16(next))
         }
     } else {
         v,i := ui_get_quad(ele_rect.xy, base_index, ele_rect.zw, color = color)

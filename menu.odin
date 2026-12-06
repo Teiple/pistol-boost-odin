@@ -382,8 +382,6 @@ menu_helper_item_progress_bar :: proc(
     is_active   : bool,
     anchor      : Anchor,
     item_height : f32,
-    // switch_next : bool,
-    // switch_prev : bool,
 
     format      : string,
 
@@ -457,7 +455,7 @@ menu_helper_item_progress_bar :: proc(
                     id            = left_control_id,
                     hovered_color = hsv(140, .5,  1, 0.2),
                     held_color    = hsv(140, .5, .5, 0.2),
-                }
+                },
             )
 
             ui_push_container(ui, left_control_rect)
