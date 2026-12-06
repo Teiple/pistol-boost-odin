@@ -1,10 +1,48 @@
 package main
 
 import "core:math"
+import "base:intrinsics"
 
 Bullet :: struct {
     position  : [3]f32,
-    direction : [3]f32, 
+    direction : [3]f32,
+    config_id : Bullet_Config_Id,
+}
+
+Bullet_Config_Id :: distinct u16
+
+Bullet_Config_Base :: struct {
+    damage       : f32,
+    max_distance : f32,
+    impact_force : f32,
+}
+
+Bullet_Config :: struct {
+    using base_config : Bullet_Config_Base,
+    config_variant    : Bullet_Config_Variant, 
+}
+
+Bullet_Config_Instance :: struct($V: typeid)
+    where intrinsics.type_is_variant_of(Bullet_Config_Variant, V) {
+    using base    : ^Bullet_Config,
+    using variant : ^V,
+}
+
+Bullet_Config_Variant :: union {
+    Projectile_Bullet_Config,
+    Hitscan_Bullet_Config,
+}
+
+Projectile_Bullet_Config :: struct {
+    projectile_speed : f32,
+}
+
+Hitscan_Bullet_Config :: struct {
+
+}
+
+bullet_config_instance :: proc(config: ^Bullet_Config, variant : ^$V) -> Bullet_Config_Instance(V) {
+    return { base = config, variant = variant}
 }
 
 bullet_group_update_3d :: proc(bullets : []Bullet, dt : f32) {

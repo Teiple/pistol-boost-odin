@@ -32,7 +32,6 @@ Game :: struct {
 	settings : Game_Settings,
 }
 
-@(private = "file")
 game : Game 
 
 @(private = "file")

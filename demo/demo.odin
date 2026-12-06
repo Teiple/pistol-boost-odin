@@ -1,10 +1,14 @@
 package demo
 
-import "core:reflect"
 import "core:fmt"
 
+hello_world :: proc($N: int) {
+	arr : [N]int = {
+		1, 2, 3, 4, 5, 6, 7
+	}
+	fmt.println(arr)
+}
+
 main :: proc() {
-	a : union {f32, string} = "hello world"
-	t := reflect.union_variant_typeid(a)
-	fmt.println(t)
+	hello_world(7)
 }

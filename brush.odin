@@ -1,6 +1,5 @@
 package main
 
-import "core:fmt"
 import "core:strings"
 import "core:io"
 import "core:reflect"
@@ -18,6 +17,7 @@ Brush_Base :: struct {
     size    : [3]f32,
 }
 
+
 Brush :: struct {
     using base : Brush_Base,       
     variant    : Brush_Variant,
@@ -34,8 +34,6 @@ Brush_Variant :: union #no_nil {
     Brush_Slope,
     Brush_Spawner,
 }
-
-brush_variant_union_info := reflect.type_info_base(type_info_of(Brush_Variant)).variant.(^runtime.Type_Info_Union)
 
 Brush_Box :: struct {}
 
@@ -371,44 +369,6 @@ Box_Edge :: struct {
     f1: Box_Face,
 }
 
-pick_box_face :: proc(
-    ray_origin    : [3]f32,
-    ray_direction : [3]f32,
-    box_origin    : [3]f32,
-    box_size      : [3]f32,
-) -> Box_Face {
-    if _, face, hit := ray_box_intersect(
-        ray_origin    = ray_origin,
-        ray_direction = ray_direction,
-        box_origin    = box_origin,
-        box_size      = box_size,
-    ); hit {
-        return face
-    } 
-
-    edges     := get_box_edges(box_origin, box_size)
-    best_dist := max(f32)
-    best_face := Box_Face.Negative_X
-
-    for edge in edges {
-        n0 := box_face_normals[edge.f0]
-        n1 := box_face_normals[edge.f1]
-
-        dot0 := linalg.dot(n0, ray_direction)
-        dot1 := linalg.dot(n1, ray_direction)
-        // dot < 0 meaning facing towards the ray
-        if (dot0 < 0) == (dot1 < 0) do continue
-
-        dist := ray_segment_distance_sqr(ray_origin, ray_direction, edge.p0, edge.p1)
-        if dist < best_dist {
-            best_dist = dist
-            best_face = edge.f0 if dot0 > dot1 else edge.f1
-        }
-    }
-
-    return best_face
-}
-
 pick_box_face_multi :: proc(
     ray_origin    : [3]f32,
     ray_direction : [3]f32,
@@ -609,7 +569,6 @@ brush_marshalers_destroy :: proc() {
 }
 
 marshal_brush :: proc(w: io.Writer, v: any, opt: ^json.Marshal_Options) -> (err : json.Marshal_Error) {
-    brush := cast(^Brush)v.data
     io.write_string(w, `{"brush_type":`) or_return
     io.write_string(w, `"`) or_return
     reflect.write_type(w, reflect.union_variant_type_info(v)) or_return

@@ -1,1 +1,98 @@
-{"free_cam":{"mode_perspective":{"position":[2.0135021,0.58364975,5.105824],"pitch":-0.28750005,"yaw":3.3415928,"look_speed":0.005},"mode_orthogonal":{"size":8.0,"direction":[0.0,0.0,-1.0],"position":[0.0,2.0,10.0]},"move_direction":[0.0,0.0,0.0],"move_speed":5.0,"mode":"Perspective"},"selection":{"set":[],"leader":null},"brushes":[{"base":{"origin":[0.0,0.0,-1.0],"size":[2.0,1.0,2.0]},"variant":{"brush_type":"Brush_Box","variant_data":{}}},{"base":{"origin":[-2.0,-0.5,-1.0],"size":[2.0,1.0,2.0]},"variant":{"brush_type":"Brush_Slope","variant_data":{"corner":"Top_Left"}}}]}
+{
+    "free_cam":
+    {
+        "mode_perspective":
+        {
+            "position":
+            [
+                2.0135021,
+                0.58364975,
+                5.105824
+            ],
+            "pitch": -0.28750005,
+            "yaw": 3.3415928,
+            "look_speed": 0.005
+        },
+        "mode_orthogonal":
+        {
+            "size": 8.0,
+            "direction":
+            [
+                0.0,
+                0.0,
+                -1.0
+            ],
+            "position":
+            [
+                0.0,
+                2.0,
+                10.0
+            ]
+        },
+        "move_direction":
+        [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "move_speed": 5.0,
+        "mode": "Perspective"
+    },
+    "selection":
+    {
+        "set":
+        [],
+        "leader": null
+    },
+    "brushes":
+    [
+        {
+            "base":
+            {
+                "origin":
+                [
+                    0.0,
+                    0.0,
+                    -1.0
+                ],
+                "size":
+                [
+                    2.0,
+                    1.0,
+                    2.0
+                ]
+            },
+            "variant":
+            {
+                "brush_type": "Brush_Box",
+                "variant_data":
+                {}
+            }
+        },
+        {
+            "base":
+            {
+                "origin":
+                [
+                    -2.0,
+                    -0.5,
+                    -1.0
+                ],
+                "size":
+                [
+                    2.0,
+                    1.0,
+                    2.0
+                ]
+            },
+            "variant":
+            {
+                "brush_type": "Brush_Slope",
+                "variant_data":
+                {
+                    "corner": "Top_Left"
+                }
+            }
+        }
+    ]
+}

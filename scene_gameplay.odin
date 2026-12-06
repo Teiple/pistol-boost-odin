@@ -80,6 +80,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             },
             dt  = dt,
         )
+
         follow_camera_update_3d(
             follow_cam = &scene.follow_camera,
             camera     = ctx.camera,
@@ -100,8 +101,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         debug_draw_3d(&scene.debug_draw, renderer)
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
-        if !menu_stack_active(&scene.menu_stack) && ev.type == .KEY_DOWN && ev.key_code == .ESCAPE
-        {
+        // Open pause menu
+        if !menu_stack_active(&scene.menu_stack) && ev.type == .KEY_DOWN && ev.key_code == .ESCAPE {
             menu_stack_request_push(&scene.menu_stack, Pause_Menu{})
         }
     }
