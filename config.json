@@ -2,7 +2,7 @@
 	"graphics": {
 		"resolution": "Resolution_1366x768",
 		"fullscreen": true,
-		"gamma": 1.0
+		"gamma": 1.0000001
 	},
 	"controls": {
 		"horizontal_sensitivity": 3,
@@ -16,10 +16,10 @@
 		"sound_volume": 1.0
 	},
 	"editor": {
-		"grid_size": 0.25,
+		"grid_size": 0.125,
 		"view_mode": "Perspective",
-		"next_brush": "Slope",
-		"lock_z": true,
+		"next_brush": "Spawner",
+		"lock_z": false,
 		"snap_to_grid": true
 	}
 }

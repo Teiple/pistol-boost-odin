@@ -9,6 +9,7 @@ Pipeline_Type :: enum u8 {
 	Unlit_Triangles,
 	Unlit_Lines,
 	Unlit_Triangles_Overlay,
+	Unlit_Grid_Triangles,
 	Unlit_Lines_Overlay,
 	Skinned_Unlit_Triangles,
 }
@@ -49,6 +50,7 @@ renderer_init :: proc(renderer : ^Renderer) {
 	})
 
 	unlit_shader         := sg.make_shader(shaders.unlit_shader_desc(sg.query_backend()))
+	unlit_grid_shader    := sg.make_shader(shaders.unlit_grid_shader_desc(sg.query_backend()))
 	unlit_skinned_shader := sg.make_shader(shaders.skinned_shader_desc(sg.query_backend()))
 	
 	for pipeline_type in Pipeline_Type {
@@ -56,6 +58,31 @@ renderer_init :: proc(renderer : ^Renderer) {
 		switch pipeline_type {
 			case .Unlit_Triangles:
 				pip_res.shader   = unlit_shader
+				pip_res.pipeline = sg.make_pipeline({
+					index_type  = .UINT16,
+					shader      = pip_res.shader,
+					layout      = {
+						attrs   = {
+							shaders.ATTR_unlit_pos       = { format = .FLOAT3 },
+							shaders.ATTR_unlit_color0    = { format = .FLOAT4 },
+							shaders.ATTR_unlit_texcoord0 = { format = .FLOAT2 },
+						}
+					},
+					cull_mode   = .BACK,
+					depth       = {
+						pixel_format  = .DEPTH,
+						write_enabled = true,
+						compare       = .LESS_EQUAL
+					},
+					colors      = {
+						0 = {
+							pixel_format = .RGBA8,
+						}
+					},
+					primitive_type = .TRIANGLES,
+				})
+			case .Unlit_Grid_Triangles:
+				pip_res.shader   = unlit_grid_shader
 				pip_res.pipeline = sg.make_pipeline({
 					index_type  = .UINT16,
 					shader      = pip_res.shader,
@@ -270,16 +297,23 @@ renderer_draw_bindings :: proc(
 	bindings    : sg.Bindings,
 	index_count : int, 
 	pipeline    : Pipeline_Type,
+	grid_size   : f32,
 ) {
 	sg.apply_pipeline(renderer.pip_resources[pipeline].pipeline)
 	
-	params : shaders.Unlit_Vs_Params = {
-		mvp = camera_view_projection_matrix(renderer.camera, renderer.viewport),
+	if pipeline == .Unlit_Grid_Triangles {
+		params := shaders.Unlit_Grid_Vs_Params {
+			mvp       = camera_view_projection_matrix(renderer.camera, renderer.viewport),
+			grid_size = grid_size,
+		}
+		sg.apply_uniforms(0, {ptr = &params, size = size_of(params)})
+	} else {
+		params := shaders.Unlit_Vs_Params {
+			mvp = camera_view_projection_matrix(renderer.camera, renderer.viewport),
+		}
+		sg.apply_uniforms(0, {ptr = &params, size = size_of(params)})
 	}
 	
-	// Warning: This assumes alot, that all pipelines must use mvp and the ub index is 0
-	sg.apply_uniforms(0, {ptr = &params, size = size_of(params)})
 	sg.apply_bindings(bindings)
-
 	sg.draw(0, index_count, 1)
 }

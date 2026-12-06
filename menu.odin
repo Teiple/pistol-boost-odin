@@ -186,7 +186,7 @@ Raw_Term_Enum_Array :: struct($T : typeid) {
 
 @(private)
 menu_get_hovered_text_color :: proc(is_hovered : bool, is_active : bool, primary_hue : f32 = 140) -> [4]f32 {
-    return is_hovered ? hsv(primary_hue, .1, .1) : (is_active ? hsv(primary_hue, .5, 1) : hsv(primary_hue, .8, .8))
+    return is_hovered ? (is_active ? hsv(primary_hue, .5, .3) : hsv(primary_hue, .1, .1)) : (is_active ? hsv(primary_hue, .5, 1) : hsv(primary_hue, .8, .8))
 }
 
 menu_helper_item_options :: proc(
@@ -629,7 +629,7 @@ menu_helper_label_menu :: proc(
                     anchor      = item_anchor,
                     interactive = {
                         id            = item.id,
-                        hovered_color = hsv(140, .4, .9),
+                        hovered_color = hsv(140, .5, 1),
                         is_hovered    = &is_hovered,
                     }
                 )
@@ -664,8 +664,7 @@ menu_helper_label_menu :: proc(
                             element   = {.5, .5},
                             parent    = {.5, .5} 
                         },
-                        color       =
-                            is_hovered ? hsv(140, 1, .1) : (item_enum == current_item^ ? hsv(140, .5, 1) : hsv(140, .8, .8)),
+                        color       = menu_get_hovered_text_color(is_hovered, item_enum == current_item^)
                     )
 
                     if is_raw {

@@ -33,6 +33,12 @@
 			"cmd": ["odin", "check", "$project_path", "-vet-unused", "-vet-packages:main", "-vet-unused-procedures"],
 			"working_dir": "$project_path",
 			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
+		},
+		{
+			"name": "build shaders",
+			"cmd": ["./build_shaders.sh"],
+			"working_dir": "$project_path/shaders",
+			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
 		}
 	],
 	"settings":

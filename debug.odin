@@ -22,6 +22,7 @@ Debug_Draw_Mode :: enum u8{
     Triangles,
     Lines,
     Triangles_Overlay,
+    Grid_Triangles,
     Lines_Overlay,
 }
 
@@ -149,6 +150,29 @@ debug_draw_init :: proc(draw : ^Debug_Draw, allocator := context.allocator) {
 
                 mode.bindings.views[0]    = draw.shared_view
                 mode.bindings.samplers[0] = draw.shared_sampler
+            case .Grid_Triangles:
+                mode.pipeline = .Unlit_Grid_Triangles
+
+                mode.current_ibuf_cap = 1024
+                mode.current_vbuf_cap = 1024
+                
+                mode.vertices  = make([dynamic]Vertex, len = 0, cap = mode.current_vbuf_cap, allocator = allocator)
+                mode.indices   = make([dynamic]u16,    len = 0, cap = mode.current_ibuf_cap, allocator = allocator)
+
+                mode.bindings.index_buffer = sg.make_buffer({
+                    // write_transient allows us to update the buffer later 
+                    usage = { index_buffer = true, write_transient = true },
+                    size  =  size_of(u16) * mode.current_ibuf_cap,
+                })
+
+                mode.bindings.vertex_buffers[0] = sg.make_buffer({
+                    // vertex buffer is the default btw, just to make it clearer
+                    usage = { vertex_buffer = true, write_transient = true },
+                    size  =  size_of(Vertex) * mode.current_vbuf_cap,
+                })
+                
+                mode.bindings.views[0]    = draw.shared_view
+                mode.bindings.samplers[0] = draw.shared_sampler
         }
     }
 
@@ -204,7 +228,7 @@ debug_draw_begin :: proc(draw : ^Debug_Draw) {
     }
 }
 
-debug_draw_3d :: proc(draw : ^Debug_Draw, renderer : ^Renderer) {
+debug_draw_3d :: proc(draw : ^Debug_Draw, renderer : ^Renderer, grid_size : f32 = .5) {
     assert(draw.active)
     defer draw.active = false
     
@@ -238,9 +262,7 @@ debug_draw_3d :: proc(draw : ^Debug_Draw, renderer : ^Renderer) {
             }
         })
 
-        // mode.bindings.views[0] = draw.texture_views[.Bullet]
-
-        renderer_draw_bindings(renderer, mode.bindings, len(mode.indices), mode.pipeline)
+        renderer_draw_bindings(renderer, mode.bindings, len(mode.indices), mode.pipeline, grid_size)
     }
 }
 
@@ -303,27 +325,27 @@ debug_draw_push_box :: proc(
         ) * half_size + position
     }
 
-    cur_vbuf_len := len(draw.modes[.Triangles].vertices)
+    cur_vbuf_len := len(draw.modes[.Grid_Triangles].vertices)
     vertex_count := len(vertices)
 
-    cur_ibuf_len := len(draw.modes[.Triangles].indices)
+    cur_ibuf_len := len(draw.modes[.Grid_Triangles].indices)
     index_count  := len(indices)
 
     // offset other vertices that has been added
     indices += u16(cur_vbuf_len)
     
     assert(
-        uint(cur_vbuf_len + vertex_count) <= draw.modes[.Triangles].current_vbuf_cap,
+        uint(cur_vbuf_len + vertex_count) <= draw.modes[.Grid_Triangles].current_vbuf_cap,
         "Exceed vbuf cap!",
     )
 
     assert(
-        uint(cur_ibuf_len + index_count) <= draw.modes[.Triangles].current_ibuf_cap,
+        uint(cur_ibuf_len + index_count) <= draw.modes[.Grid_Triangles].current_ibuf_cap,
         "Exceed ibuf cap!",
     )
 
-    append(&draw.modes[.Triangles].vertices, ..vertices[:])
-    append(&draw.modes[.Triangles].indices,  ..indices[:])
+    append(&draw.modes[.Grid_Triangles].vertices, ..vertices[:])
+    append(&draw.modes[.Grid_Triangles].indices,  ..indices[:])
 }
 
 debug_draw_push_wire_box :: proc(
