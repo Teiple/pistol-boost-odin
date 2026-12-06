@@ -15,6 +15,18 @@ Menu :: union {
     Audio_Menu,
 }
 
+Ui_Rect_Mouse_State :: enum u8 {
+    None,
+    Pressed,
+    Hovered,
+    Clicked,
+}
+
+Ui_Rect_Result :: struct {
+    rect        : [4]f32,
+    mouse_state : Ui_Rect_Mouse_State
+}
+
 Menu_Callbacks_Any :: Menu_Callbacks(^Menu)
 
 Menu_Callbacks :: struct($T : typeid) where
@@ -172,6 +184,11 @@ Raw_Term_Enum_Array :: struct($T : typeid) {
     language : Language
 }
 
+@(private)
+menu_get_hovered_text_color :: proc(is_hovered : bool, is_active : bool, primary_hue : f32 = 140) -> [4]f32 {
+    return is_hovered ? hsv(primary_hue, .1, .1) : (is_active ? hsv(primary_hue, .5, 1) : hsv(primary_hue, .8, .8))
+}
+
 menu_helper_item_options :: proc(
     ui            : ^Ui,
     item          : Menu_Item_Options($T),
@@ -182,14 +199,15 @@ menu_helper_item_options :: proc(
     
     item_height   : f32,
 ) -> (new_value : T, changed : bool) where ins.type_is_enum(T) || ins.type_is_integer(T) {
+    is_hovered := false
     rect, clicked := ui_push_rect(
         ui,
         sizing      = { Percent{1}, item_height },
         anchor      = anchor,
         interactive = {
             id            = item.item_id,
-            hovered_color = hsv(140, 0.5, 1, 0.2),
-            held_color    = hsv(140, 0.5, 0.5, 0.2),
+            hovered_color = hsv(140, .5, 1),
+            is_hovered    = &is_hovered,
         },
     )
 
@@ -201,7 +219,7 @@ menu_helper_item_options :: proc(
             ui,
             text   = tr(item.item_term),
             anchor = { element = {0, .5}, parent = {0, .5}, offset = {8, 0} },
-            color  = is_active ? hsv(140, 0.5, 1) : hsv(140, 1, 0.8),
+            color  = menu_get_hovered_text_color(is_hovered, is_active),
         )
 
         opt_string: string
@@ -216,7 +234,7 @@ menu_helper_item_options :: proc(
             ui,
             text   = opt_string,
             anchor = { element = {1, .5}, parent = {1, .5}, offset = {-8, 0} },
-            color  = is_active ? hsv(42, 0.7, 1) : hsv(42, 1, 0.8),
+            color  = menu_get_hovered_text_color(is_hovered, is_active, 50),            
         )
 
         if clicked || is_active {
@@ -246,14 +264,15 @@ menu_helper_item_toggle :: proc(
 
     item_height   : f32,
 ) -> (new_value : bool, changed : bool) {
+    is_hovered := false
     rect, clicked := ui_push_rect(
         ui,
         sizing      = { Percent{1}, item_height },
         anchor      = anchor,
         interactive = {
             id            = item_id,
-            hovered_color = hsv(140, 0.5, 1, 0.2),
-            held_color    = hsv(140, 0.5, 0.5, 0.2),
+            hovered_color = hsv(140, 0.5, 1),
+            is_hovered    = &is_hovered,
         },
     )
 
@@ -265,7 +284,7 @@ menu_helper_item_toggle :: proc(
             ui,
             text   = tr(item_term),
             anchor = { element = {0, .5}, parent = {0, .5}, offset = {8, 0} },
-            color  = is_active ? hsv(140, 0.5, 1) : hsv(140, 1, 0.8),
+            color  = menu_get_hovered_text_color(is_hovered, is_active),
         )
 
         opt_string := tr(current_value ? on_term : off_term)
@@ -274,7 +293,7 @@ menu_helper_item_toggle :: proc(
             ui,
             text   = opt_string,
             anchor = { element = {1, .5}, parent = {1, .5}, offset = {-8, 0} },
-            color  = is_active ? hsv(42, 0.7, 1) : hsv(42, 1, 0.8),
+            color  = menu_get_hovered_text_color(is_hovered, is_active, 50),
         )
 
         if clicked || is_active {
@@ -308,16 +327,17 @@ menu_helper_item_spinner :: proc(
 
     allocator   := context.temp_allocator
 ) -> (new_value : T, changed : bool) where ins.type_is_numeric(T) {
-    current_value := math.clamp(current_value, min, max) 
+    current_value := math.clamp(current_value, min, max)
 
+    is_hovered := false
     rect, clicked := ui_push_rect(
         ui,
         sizing      = { Percent{1}, item_height },
         anchor      = anchor,
         interactive = {
             id            = item_id,
-            hovered_color = hsv(140, 0.5, 1, 0.2),
-            held_color    = hsv(140, 0.5, 0.5, 0.2),
+            hovered_color = hsv(140, 0.5, 1),
+            is_hovered    = &is_hovered,
         },
     )
 
@@ -329,7 +349,7 @@ menu_helper_item_spinner :: proc(
             ui,
             text   = tr(item_term),
             anchor = { element = {0, .5}, parent = {0, .5}, offset = {8, 0} },
-            color  = is_active ? hsv(140, 0.5, 1) : hsv(140, 1, 0.8),
+            color  = menu_get_hovered_text_color(is_hovered, is_active),
         )
 
         val_string := fmt.aprintf(format, current_value, allocator = allocator)
@@ -338,7 +358,7 @@ menu_helper_item_spinner :: proc(
             ui,
             text   = val_string,
             anchor = { element = {1, .5}, parent = {1, .5}, offset = {-8, 0} },
-            color  = is_active ? hsv(42, 0.7, 1) : hsv(42, 1, 0.8),
+            color  = menu_get_hovered_text_color(is_hovered, is_active, 50),
         )
 
         if clicked || is_active {
@@ -389,14 +409,15 @@ menu_helper_item_progress_bar :: proc(
 ) -> (new_value : T, changed : bool) where ins.type_is_numeric(T) {
     current_value := math.clamp(current_value, min, max) 
 
+    is_hovered := false
     rect, _ := ui_push_rect(
         ui,
         sizing      = { Percent{1}, item_height },
         anchor      = anchor,
         interactive = {
             id            = item_id,
-            hovered_color = hsv(140, 0.5, 1, 0.2),
-            held_color    = hsv(140, 0.5, 0.5, 0.2),
+            hovered_color = hsv(140, 0.5, 1),
+            is_hovered    = &is_hovered,
         },
     )
 
@@ -409,7 +430,7 @@ menu_helper_item_progress_bar :: proc(
             ui,
             text   = tr(item_term),
             anchor = { element = {0, .5}, parent = {0, .5}, offset = {8, 0} },
-            color  = is_active ? hsv(140, 0.5, 1) : hsv(140, 1, 0.8),
+            color  = menu_get_hovered_text_color(is_hovered, is_active),
         )
 
         // Progress bar
@@ -434,7 +455,7 @@ menu_helper_item_progress_bar :: proc(
                 ui,
                 sizing = {full_bar_width, Percent{1}},
                 anchor = {element = {0, .5}, parent = {0, .5}, offset = {control_width, 0}},
-                color  = hsv(140, .1, .1),
+                color  = hsv(140, .5, .3),
                 interactive = {id = bar_id}
             )
             // (Progress bar)
@@ -446,6 +467,7 @@ menu_helper_item_progress_bar :: proc(
             )
 
             // Left control 
+            left_control_hovered := false
             left_control_rect, left_control_clicked := ui_push_rect(
                 ui,
                 sizing = control_sizing,
@@ -453,8 +475,8 @@ menu_helper_item_progress_bar :: proc(
                 // color  = hsv(140, .5, 1),
                 interactive = {
                     id            = left_control_id,
-                    hovered_color = hsv(140, .5,  1, 0.2),
-                    held_color    = hsv(140, .5, .5, 0.2),
+                    hovered_color = hsv(140, 1, .4),
+                    is_hovered    = &left_control_hovered
                 },
             )
 
@@ -466,22 +488,22 @@ menu_helper_item_progress_bar :: proc(
                     ui,
                     sizing = {Percent{1}, Percent{1}},
                     anchor = {element = {.5, .5}, parent = {.5, .5}},
-                    color  = hsv(140, .5, 1),
                     icon   = .Minus,
+                    color  = left_control_hovered || !is_hovered ? hsv(140, .5, 1) : hsv(140, .1, .1)
                 )
             }
 
             // Right control 
+            right_control_hovered := false
             right_control_rect, right_control_clicked := ui_push_rect(
                 ui,
                 sizing = control_sizing,
                 anchor = {element = {1, .5}, parent = {1, .5}},
-                // color  = hsv(140, .5, 1),
                 interactive = {
                     id            = right_control_id,
-                    hovered_color = hsv(140, .5,  1, .2),
-                    held_color    = hsv(140, .5, .5, .2),
-                }
+                    hovered_color = hsv(140, 1, .4),
+                    is_hovered    = &right_control_hovered,
+                },
             )
 
             ui_push_container(ui, right_control_rect)
@@ -492,8 +514,8 @@ menu_helper_item_progress_bar :: proc(
                     ui,
                     sizing = control_sizing,
                     anchor = {element = {.5, .5}, parent = {.5, .5}},
-                    color  = hsv(140, .5, 1),
                     icon   = .Plus,
+                    color  = right_control_hovered || !is_hovered ? hsv(140, .5, 1) : hsv(140, .1, .1)
                 )
             }
             
@@ -564,7 +586,9 @@ menu_helper_label_menu :: proc(
         parent  = {.5, .5},
         element = {.5, .5},
     },
-    item_size        : [2]f32 = { 200, 32 },
+    item_size        : [2]f32 = { 300, 32 },
+    vertical_pad     : f32    = 32,
+    background_color : bool   = false,
 ) -> (selected_option : T, selected : bool) where ins.type_is_enum(T)
 {
     ui        := ctx.ui
@@ -572,77 +596,85 @@ menu_helper_label_menu :: proc(
     opt_count := cast(f32)len(T)
 
     // option container
-    rect, _ := ui_push_rect(
-        ui, 
+    pad_rect, _ := ui_push_rect(
+        ui     = ui,
+        color  = background_color ? hsv(140, .5, .1) : 0,
         sizing = {
             item_size.x,
-            item_size.y * opt_count + (opt_count - 1) * spacing,
+            item_size.y * opt_count + (opt_count - 1) * spacing + vertical_pad * 2,
         },
-        anchor = anchor
+        anchor = anchor,  
     )
 
-    ui_push_container(ui, rect)
+    ui_push_container(ui, pad_rect)
     {
         defer ui_pop_container(ui)
 
-        item_anchor : Anchor
+        inner_rect, _ := ui_push_rect(
+            ui     = ui,
+            sizing = { Percent{1}, Percent_Offset{1, -vertical_pad} },
+            anchor = { offset = {0, vertical_pad}}
+        )
+        ui_push_container(ui, inner_rect)
+        {
+            defer ui_pop_container(ui)
 
-        for item, item_enum in items {
-            rect, is_clicked := ui_push_rect(                
-                ui,
-                color       = hsv(0, 0, 0, 0),
-                sizing      = { item_size.x, item_size.y },
-                anchor      = item_anchor,
-                interactive = {
-                    id            = item.id,
-                    hovered_color = hsv(140, 0.5, 1, 0.2),
-                    held_color    = hsv(140, 0.5, 0.5, 0.2),
-                }
-            )
+            item_anchor : Anchor
 
-            is_clicked ||= ui_accept_pressed(ui) && item_enum == current_item^
-
-            if is_clicked {
-                selected_option = item_enum
-                selected        = true
-                
-                audio_play_sound(ctx.audio, .Ui_Click)
-            }
-
-            ui_push_container(ui, rect)
-            {
-                defer ui_pop_container(ui)
-
-                raw_term, is_raw := item.term.(Raw_Term)
-            
-                prev_lang := ui.language
-
-                if is_raw {
-                    ui_set_lang(ui, raw_term.language)
-                }
-
-                text := is_raw ? raw_term.raw : tr(item.term.(Loc_Term))
-
-                ui_push_text(
-                    ui,
-                    text        = text,
-                    anchor      = {
-                        element   = {.5, .5},
-                        parent    = {.5, .5} 
-                    },
-                    color       = (
-                        item_enum == current_item^ ?
-                        hsv(140, 0.5, 1) :
-                        hsv(140, 1, 0.8)
-                    ),
+            for item, item_enum in items {
+                is_hovered := false
+                rect, is_clicked := ui_push_rect(
+                    ui          = ui,
+                    sizing      = { item_size.x, item_size.y },
+                    anchor      = item_anchor,
+                    interactive = {
+                        id            = item.id,
+                        hovered_color = hsv(140, .4, .9),
+                        is_hovered    = &is_hovered,
+                    }
                 )
 
-                if is_raw {
-                    ui_set_lang(ui, prev_lang)
-                }
-            }
+                is_clicked ||= ui_accept_pressed(ui) && item_enum == current_item^
 
-            item_anchor.offset.y += rect.w + spacing
+                if is_clicked {
+                    selected_option = item_enum
+                    selected        = true
+                    
+                    audio_play_sound(ctx.audio, .Ui_Click)
+                }
+
+                ui_push_container(ui, rect)
+                {
+                    defer ui_pop_container(ui)
+
+                    raw_term, is_raw := item.term.(Raw_Term)
+                
+                    prev_lang := ui.language
+
+                    if is_raw {
+                        ui_set_lang(ui, raw_term.language)
+                    }
+
+                    text := is_raw ? raw_term.raw : tr(item.term.(Loc_Term))
+
+                    ui_push_text(
+                        ui,
+                        text        = text,
+                        anchor      = {
+                            element   = {.5, .5},
+                            parent    = {.5, .5} 
+                        },
+                        color       =
+                            is_hovered ? hsv(140, 1, .1) : (item_enum == current_item^ ? hsv(140, .5, 1) : hsv(140, .8, .8)),
+                    )
+
+                    if is_raw {
+                        ui_set_lang(ui, prev_lang)
+                    }
+                }
+
+                item_anchor.offset.y += rect.w + spacing
+            }
         }
     }
 
@@ -664,15 +696,15 @@ menu_helper_back_button :: proc(
     label          : Loc_Term,
     text_alignment : f32 = 0.5,
 ) -> (is_clicked : bool) {
+    is_hovered := false
     rect, clicked := ui_push_rect(                
         ui,
-        color       = hsv(0, 0, 0, 0),
         sizing      = { Percent{1}, 42},
         anchor      = { element = {0, 1}, parent = {0, 1}},
         interactive = {
             id            = id,
-            hovered_color = hsv(140, 0.5, 1, 0.2),
-            held_color    = hsv(140, 0.5, 0.5, 0.2),
+            hovered_color = hsv(140, .5, 1),
+            is_hovered    = &is_hovered,
         }
     )
 
@@ -689,7 +721,7 @@ menu_helper_back_button :: proc(
             ui,
             text        = tr(label),
             anchor      = anchor,
-            color       = hsv(140, 1, 0.8),
+            color       = is_hovered ? hsv(140, .1, .1) : hsv(140, .8, .8),
         )
 
         ui_push_container(ui, text_rect)
@@ -701,7 +733,7 @@ menu_helper_back_button :: proc(
                 icon   = .Left_Arrow,
                 sizing = { 32, 32 },
                 anchor = { element = {1, .5}, parent = {0, .5}, offset = {-8, 0}},
-                color  = hsv(140, 1, 0.8)
+                color  = is_hovered ? hsv(140, .1, .1) : hsv(140, .8, .8),
             )
         }
     }
@@ -758,7 +790,7 @@ menu_helper_confirmation :: proc(
 
     rect, _ := ui_push_rect(                
         ui,
-        color  = hsv(0, 0, 0, .8),
+        color  = hsv(140, .5, .1),
         sizing = { size.x, size.y},
         anchor = { element = {.5, .5}, parent = {.5, .5}, offset = {0, -20}},
     )
@@ -796,14 +828,15 @@ menu_helper_confirmation :: proc(
             }
 
             // Yes/No rects
+            yes_hovered := false
             yes_rect, yes_clicked := ui_push_rect(                
                 ui,
                 sizing      = { Percent{.5}, opt_height},
                 anchor      = { element = {0, 1}, parent = {0, 1}},
                 interactive = {
                     id            = yes_id,
-                    hovered_color = hsv(140, 0.5, 1, 0.2),
-                    held_color    = hsv(140, 0.5, 0.5, 0.2),
+                    hovered_color = hsv(140, .5, 1),
+                    is_hovered    = &yes_hovered,
                 }
             )
 
@@ -817,18 +850,19 @@ menu_helper_confirmation :: proc(
                     ui,
                     text    = tr(yes_label),
                     anchor  = { element = {.5, .5}, parent = {.5, .5} },
-                    color   = current_item^ ? hsv(140, 0.5, 1) : hsv(140, 1, 0.8),
+                    color   = menu_get_hovered_text_color(yes_hovered, current_item^),
                 )
             }
 
+            no_hovered := false
             no_rect, no_clicked := ui_push_rect(                
                 ui,
                 sizing      = { Percent{.5}, opt_height},
                 anchor      = { element = {0, 1}, parent = {.5, 1}},
                 interactive = {
                     id            = no_id,
-                    hovered_color = hsv(140, 0.5, 1, 0.2),
-                    held_color    = hsv(140, 0.5, 0.5, 0.2),
+                    hovered_color = hsv(140, .5, 1),
+                    is_hovered    = &no_hovered,
                 }
             )
 
@@ -842,7 +876,7 @@ menu_helper_confirmation :: proc(
                     ui,
                     text    = tr(no_label),
                     anchor  = { element = {.5, .5}, parent = {.5, .5} },
-                    color   = !current_item^ ? hsv(140, 0.5, 1) : hsv(140, 1, 0.8)
+                    color   = menu_get_hovered_text_color(no_hovered, !current_item^)
                 )
             }
 
@@ -899,16 +933,19 @@ menu_helper_settings_footer :: proc(
 
     for item, index in items {
         sizing, anchor, text_anchor := menu_helper_calculate_footer_layout(index, len(items))
-        is_selected := ui_accept_pressed(ui) && is_focused && current_item == item
+        is_active   := is_focused && current_item == item
+        is_selected := ui_accept_pressed(ui)  && is_active
 
         switch item {
             case .Back:
+                is_hovered := false
                 rect, is_clicked := ui_push_rect(
                     ui, sizing, anchor,
                     interactive = {
                         id            = back_id,
-                        hovered_color = hsv(140, 0.5, 1, 0.2),
-                        held_color    = hsv(140, 0.5, 0.5, 0.2),
+                        hovered_color = hsv(140, 0.5, 1),
+                        held_color    = hsv(140, 0.5, 0.5),
+                        is_hovered    = &is_hovered,
                     }
                 )
 
@@ -924,11 +961,7 @@ menu_helper_settings_footer :: proc(
                         ui,
                         text   = tr(.Back),
                         anchor = text_anchor,
-                        color  = (
-                            is_focused && current_item == item ?
-                            hsv(140, 0.5, 1) :
-                            hsv(140, 1, 0.8)
-                        ),
+                        color  = menu_get_hovered_text_color(is_hovered, is_active),
                         padding = 32,
                     )
 
@@ -941,19 +974,20 @@ menu_helper_settings_footer :: proc(
                             icon   = .Left_Arrow,
                             sizing = { 32, 32 },
                             anchor = { element = {1, .5}, parent = {0, .5}, offset = {-8 + 32, 0}},
-                            color  = hsv(140, 1, .8),
+                            color  = menu_get_hovered_text_color(is_hovered, is_active),
                         )
                     }
                 }
             case .Defaults:
+                is_hovered := false
                 rect, is_clicked := ui_push_rect(
                     ui,
                     sizing = sizing,
                     anchor = anchor,
                     interactive = {
                         id            = defaults_id,
-                        hovered_color = hsv(140, 0.5, 1, 0.2),
-                        held_color    = hsv(140, 0.5, 0.5, 0.2),
+                        hovered_color = hsv(140, 0.5, 1),
+                        is_hovered    = &is_hovered,
                     }
                 )
 
@@ -969,11 +1003,7 @@ menu_helper_settings_footer :: proc(
                         ui,
                         text   = tr(.Defaults),
                         anchor = text_anchor,
-                        color  = (
-                            is_focused && current_item == item ?
-                            hsv(140, 0.5, 1) :
-                            hsv(140, 1, 0.8)
-                        ),
+                        color  = menu_get_hovered_text_color(is_hovered, is_active),
                         padding = 32,
                     )
                 }

@@ -122,7 +122,8 @@ GRAPHICS_MENU_CALLBACKS : Menu_Callbacks(^Graphics_Menu) : {
                                                 .Resolution_640x360  = "640x360",
                                                 .Resolution_960x540  = "960x540",
                                                 .Resolution_1280x720 = "1280x720",
-                                            } 
+                                                .Resolution_1366x768 = "1366x768",
+                                            }
                                         },
                                         current_value = settings.resolution,
                                         is_active     = is_active,

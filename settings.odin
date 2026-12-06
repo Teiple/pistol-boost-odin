@@ -37,10 +37,11 @@ Resolution :: enum u8 {
     Resolution_640x360,
     Resolution_960x540,
     Resolution_1280x720,
+    Resolution_1366x768,
 }
 
 GRAPHICS_SETTINGS_DEFAULT : Graphics_Settings : {
-    resolution = .Resolution_960x540,
+    resolution = .Resolution_1366x768,
     fullscreen = true,
     gamma      = 1,
 }
@@ -51,6 +52,7 @@ resolution_map : [Resolution][2]f32 = {
     .Resolution_640x360  = {640, 360},
     .Resolution_960x540  = {960, 540},
     .Resolution_1280x720 = {1280, 720},
+    .Resolution_1366x768 = {1366, 768},
 }
 
 Audio_Settings :: struct {

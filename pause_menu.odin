@@ -33,7 +33,8 @@ PAUSE_MENU_CALLBACKS : Menu_Callbacks(^Pause_Menu) : {
             anchor           = {
                 parent  = {1, .5},
                 element = {1, .5},
-            }
+            },
+            background_color = true,
         )
 
         if selected do switch selected_opt {

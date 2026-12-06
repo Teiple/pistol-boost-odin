@@ -548,19 +548,23 @@ ui_get_quad :: proc(
     return vertices, indices
 }
 
+ui_corner_left  : [4]f32 = {1, 0, 0, 1}
+ui_corner_right : [4]f32 = {0, 1, 1, 0}
+
 ui_push_rect :: proc(
     ui              : ^Ui,
     sizing          : [2]Sizing = {},
     anchor          : Anchor    = {},
     color           : [4]f32    = 0,
-    corner_radius   : [4]f32    = 2, // NOTE: corner's uv doesn't work yet, it should be used for solid rect anyways
-    corner_segments : int       = 2,
+    corner_radius   : [4]f32    = 0, // NOTE: corner's uv doesn't work yet, it should be used for solid rect anyways
+    corner_segments : int       = 3,
     icon            : Maybe(Ui_Icon) = nil,
     interactive     : Maybe(struct {
         id              : Ui_Id,
         hovered_color   : Maybe([4]f32),
         held_color      : Maybe([4]f32),
-        skip_drag_click : bool, // ignore a click if there was a mouse movement
+        skip_drag_click : bool,  // NOTE: Ignore a click if there was a mouse movement, used for dragging
+        is_hovered      : ^bool, // NOTE: Seems out of place, but most don't use this, but needed for syncing visual (e.g button and its text) 
     }) = nil,
 ) -> (ele_rect : [4]f32, is_clicked : bool) {
     container := ui_top_container(ui)
@@ -612,9 +616,12 @@ ui_push_rect :: proc(
                 ui_set_held_id(ui, i.id)
             }
             
-            if i.hovered_color != nil
-            {
+            if i.hovered_color != nil {
                 color = i.hovered_color.?
+            }
+
+            if i.is_hovered != nil {
+                i.is_hovered^ = true
             }
 
             if ui.builder.hold.held_id == i.id {
@@ -636,7 +643,7 @@ ui_push_rect :: proc(
         append(&ui.indices,  ..i)
     }
 
-    if icon == nil && corner_radius !=  0 {
+    if icon == nil && corner_radius !=  0 && color.a != 0 {
         r := corner_radius
 
         scale : f32 = 1
