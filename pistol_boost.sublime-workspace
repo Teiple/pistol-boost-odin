@@ -4,6 +4,146 @@
 		"selected_items":
 		[
 			[
+				"pa",
+				"params"
+			],
+			[
+				"s",
+				"shaders"
+			],
+			[
+				"pass",
+				"passed_grid_size"
+			],
+			[
+				"pas",
+				"passed_grid_size"
+			],
+			[
+				"gr",
+				"grid_size"
+			],
+			[
+				"gri",
+				"grid_size"
+			],
+			[
+				"ve",
+				"vec4"
+			],
+			[
+				"Unlit",
+				"Unlit_Grid_Triangles"
+			],
+			[
+				"pie",
+				"pipeline"
+			],
+			[
+				"vert",
+				"vertical_pad"
+			],
+			[
+				"Per",
+				"Percent_Offset"
+			],
+			[
+				"no",
+				"no_hovered"
+			],
+			[
+				"ye",
+				"yes_hovered"
+			],
+			[
+				"rihg",
+				"right_control_hovered"
+			],
+			[
+				"prim",
+				"primary_hue"
+			],
+			[
+				"pri",
+				"private"
+			],
+			[
+				"is_",
+				"is_hovered"
+			],
+			[
+				"le",
+				"length2"
+			],
+			[
+				"lin",
+				"linalg"
+			],
+			[
+				"rai",
+				"radius"
+			],
+			[
+				"rad",
+				"radius_ratio"
+			],
+			[
+				"cor",
+				"corner_v"
+			],
+			[
+				"ind",
+				"index_offset"
+			],
+			[
+				"ui_get_",
+				"ui_get_sector"
+			],
+			[
+				"tl",
+				"tl_v"
+			],
+			[
+				"base",
+				"base_index"
+			],
+			[
+				"ang",
+				"angle_to"
+			],
+			[
+				"angle",
+				"angle_from"
+			],
+			[
+				"se",
+				"segments"
+			],
+			[
+				"Ver",
+				"Vertex"
+			],
+			[
+				"for",
+				"force_inline"
+			],
+			[
+				"Bull",
+				"Bullet_Config_Variant"
+			],
+			[
+				"in",
+				"intrinsics"
+			],
+			[
+				"vai",
+				"variant"
+			],
+			[
+				"con",
+				"config"
+			],
+			[
 				"va",
 				"variant_id"
 			],
@@ -126,10 +266,6 @@
 			[
 				"fixed",
 				"fixed_billboard_smp"
-			],
-			[
-				"lin",
-				"linguist-vendored"
 			],
 			[
 				"MAP",
@@ -284,10 +420,6 @@
 				"Brush_Save"
 			],
 			[
-				"s",
-				"selection"
-			],
-			[
 				"MAP_",
 				"MAP_FILE_PATH"
 			],
@@ -326,14 +458,6 @@
 			[
 				"curr",
 				"current_vbuf_cap"
-			],
-			[
-				"ind",
-				"index_count"
-			],
-			[
-				"ve",
-				"vertex_count"
 			],
 			[
 				"ray",
@@ -390,195 +514,117 @@
 			[
 				"hal",
 				"half_size"
-			],
-			[
-				"o",
-				"offset"
-			],
-			[
-				"mesh_c",
-				"mesh_create_from_data"
-			],
-			[
-				"editor_un",
-				"editor_unload_map_save"
-			],
-			[
-				"editor_load",
-				"editor_load_map_save"
-			],
-			[
-				"Edior",
-				"Editor_Map_Save"
-			],
-			[
-				"Se",
-				"Select_All"
-			],
-			[
-				"pr",
-				"prev_leader"
-			],
-			[
-				"Sele",
-				"Select_All"
-			],
-			[
-				"pre",
-				"prev_leader"
-			],
-			[
-				"editor_sele",
-				"editor_selection_toggle"
-			],
-			[
-				"last",
-				"last_dup_time"
-			],
-			[
-				"las",
-				"last_dup_count"
-			],
-			[
-				"se",
-				"set"
-			],
-			[
-				"new",
-				"new_value"
-			],
-			[
-				"switch",
-				"editor_switch_view_mode"
-			],
-			[
-				"view",
-				"view_mode"
-			],
-			[
-				"editor_view",
-				"editor_switch_view_mode"
-			],
-			[
-				"O",
-				"Ortho_Front"
-			],
-			[
-				"Sce",
-				"Scene_Editor"
-			],
-			[
-				"Per",
-				"Percent_Offset"
-			],
-			[
-				"Re",
-				"Released"
-			],
-			[
-				"low",
-				"lowest_index"
-			],
-			[
-				"fr",
-				"frame_time"
-			],
-			[
-				"mouse",
-				"mouse_delta"
-			],
-			[
-				"editor_selection_",
-				"editor_selection_changed"
-			],
-			[
-				"editor_sle",
-				"editor_selection_clear"
-			],
-			[
-				"edit",
-				"editor"
-			],
-			[
-				"cl",
-				"clicked_on_sel_set"
-			],
-			[
-				"edior_sele",
-				"editor_selection_contains"
-			],
-			[
-				"click",
-				"clicked_platform"
-			],
-			[
-				"lead",
-				"lead_face"
 			]
 		]
 	},
 	"buffers":
 	[
 		{
-			"file": "frame_time.odin",
-			"file_size": 885,
-			"file_write_time": 134409947064057123,
+			"file": "thirdparty/sokol-odin/sokol/c/sokol_gfx.c",
+			"file_size": 98,
+			"file_write_time": 134360081523339854,
 			"settings":
 			{
-				"buffer_size": 885,
+				"buffer_size": 98,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "thirdparty/sokol-odin/sokol/c/sokol_gfx.h",
+			"file_size": 1361675,
+			"file_write_time": 134360081523379855,
+			"settings":
+			{
+				"buffer_size": 1354219,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			},
 			"undo_stack":
 			[
-				[
-					5,
-					1,
-					"insert",
-					{
-						"characters": "\n"
-					},
-					"AgAAAL8AAAAAAAAAwAAAAAAAAAAAAAAAwAAAAAAAAADBAAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAvwAAAAAAAAC/AAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					6,
-					2,
-					"left_delete",
-					null,
-					"AgAAAMAAAAAAAAAAwAAAAAAAAAABAAAACb8AAAAAAAAAvwAAAAAAAAABAAAACg",
-					"AQAAAAAAAAABAAAAwQAAAAAAAADBAAAAAAAAAAAAAAAAAPC/"
-				]
 			]
 		},
 		{
-			"file": "brush.odin",
-			"file_size": 17483,
-			"file_write_time": 134409947093861809,
+			"file": "shaders/unlit.glsl",
+			"file_size": 608,
+			"file_write_time": 134409129098532422,
 			"settings":
 			{
-				"buffer_size": 17483,
-				"encoding": "UTF-8",
+				"buffer_size": 608,
 				"line_ending": "Unix"
 			},
 			"undo_stack":
 			[
-				[
-					3,
-					1,
-					"insert",
-					{
-						"characters": "\n"
-					},
-					"AQAAAEoBAAAAAAAASwEAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAASgEAAAAAAABKAQAAAAAAAAAAAAAAAPC/"
-				]
+			]
+		},
+		{
+			"file": "thirdparty/sokol-odin/sokol/app/app.odin",
+			"file_size": 91060,
+			"file_write_time": 134360081523298902,
+			"settings":
+			{
+				"buffer_size": 91060,
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
 			]
 		}
 	],
-	"build_system": "odin check strict",
+	"build_system": "odin run",
 	"build_system_choices":
 	[
+		[
+			[
+				[
+					"build shaders",
+					""
+				],
+				[
+					"odin check",
+					""
+				],
+				[
+					"odin check strict",
+					""
+				],
+				[
+					"odin run",
+					""
+				]
+			],
+			[
+				"odin run",
+				""
+			]
+		],
+		[
+			[
+				[
+					"build shaders",
+					""
+				],
+				[
+					"odin check",
+					""
+				],
+				[
+					"odin check strict",
+					""
+				],
+				[
+					"odin run",
+					""
+				],
+				[
+					"Packages/ShellScript/ShellScript.sublime-build",
+					""
+				]
+			],
+			[
+				"odin run",
+				""
+			]
+		],
 		[
 			[
 				[
@@ -595,7 +641,7 @@
 				]
 			],
 			[
-				"odin check strict",
+				"odin run",
 				""
 			]
 		],
@@ -624,6 +670,26 @@
 		"selected_items":
 		[
 			[
+				"ter",
+				"Terminus: Open Default Shell in Tab (View)"
+			],
+			[
+				"term",
+				"Terminus: Open Default Shell in Tab (View)"
+			],
+			[
+				"term open",
+				"Terminus: Open Default Shell in Panel"
+			],
+			[
+				"lower",
+				"Convert Case: Lower Case"
+			],
+			[
+				"ter open",
+				"Terminus: Open Default Shell in Panel"
+			],
+			[
 				"terminus open",
 				"Terminus: Open Default Shell in Panel"
 			],
@@ -636,20 +702,12 @@
 				"Package Control: Install Package"
 			],
 			[
-				"ter",
-				"Terminus: Open Default Shell in Tab (View)"
-			],
-			[
 				"json",
 				"Pretty JSON: Format JSON"
 			],
 			[
 				"Package Control: ",
 				"Package Control: Install Package"
-			],
-			[
-				"term",
-				"Terminus: Open Default Shell in Tab (View)"
 			],
 			[
 				"sav",
@@ -885,25 +943,47 @@
 	},
 	"expanded_folders":
 	[
-		"/mnt/fedora-extra/Personal/pistol_boost"
+		"/mnt/fedora-extra/Personal/pistol_boost",
+		"/home/hongphuc/odin-lang/odin/core",
+		"/home/hongphuc/odin-lang/odin/core/math",
+		"/home/hongphuc/odin-lang/odin/core/math/linalg"
 	],
 	"file_history":
 	[
-		"/home/hongphuc/.config/sublime-text/Packages/User/LimitTabs.sublime-settings",
-		"/mnt/fedora-extra/Personal/pistol_boost/bullet.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/config.json",
+		"/mnt/fedora-extra/Personal/pistol_boost/debug.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/renderer.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene_editor.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/shaders/unlit_grid.glsl",
+		"/mnt/fedora-extra/Personal/pistol_boost/shaders/build_shaders.sh",
+		"/mnt/fedora-extra/Personal/pistol_boost/pistol_boost.sublime-project",
+		"/mnt/fedora-extra/Personal/pistol_boost/shaders/unlit_grid.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/game.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/menu.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene_main_menu.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/pause_menu.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/shaders/unlit.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/ui.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/settings.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/color.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/mouse.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/settings_menu.odin",
+		"/home/hongphuc/odin-lang/odin/core/math/linalg/general.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/bullet.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/demo/demo.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/gfx/gfx.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/brush.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/frame_time.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene_gameplay.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/player.odin",
+		"/home/hongphuc/.config/sublime-text/Packages/User/LimitTabs.sublime-settings",
+		"/mnt/fedora-extra/Personal/pistol_boost/config.json",
 		"/home/hongphuc/.config/sublime-text/Packages/LimitTabs/LimitTabs.sublime-settings",
 		"/mnt/fedora-extra/Personal/pistol_boost/language.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/brush.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/debug.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/camera.odin",
 		"/home/hongphuc/.config/sublime-text/Packages/LimitTabs/Default (Linux).sublime-keymap",
 		"/mnt/fedora-extra/Personal/pistol_boost/audio.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/viewport.odin",
 		"/home/hongphuc/odin-lang/odin/core/encoding/json/tokenizer.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/mouse.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/ui.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/map.pb_map",
 		"/home/hongphuc/odin-lang/odin/core/encoding/json/unmarshal.odin",
 		"/home/hongphuc/odin-lang/odin/core/reflect/reflect.odin",
@@ -916,23 +996,15 @@
 		"/home/hongphuc/odin-lang/odin/core/reflect/types.odin",
 		"/home/hongphuc/odin-lang/odin/core/io/conv.odin",
 		"/home/hongphuc/odin-lang/odin/core/encoding/json/parser.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene_editor.odin",
 		"/home/hongphuc/odin-lang/odin/core/encoding/asn1/writer.odin",
 		"/home/hongphuc/odin-lang/odin/core/encoding/json/types.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/demo/demo.odin",
 		"/home/hongphuc/odin-lang/odin/core/encoding/json/marshal.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/pistol_boost.sublime-project",
 		"/mnt/fedora-extra/Personal/pistol_boost/mesh.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene_gameplay.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/menu.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/renderer.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/miniaudio/common.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/json/types.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/physics.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/main.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene_main_menu.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/language_menu.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/player.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/arena.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/json/marshal.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/json/match.odin",
@@ -947,7 +1019,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/skinned.glsl",
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/unlit.glsl",
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/viewport.glsl",
-		"/mnt/fedora-extra/Personal/pistol_boost/shaders/unlit.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/skinned.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/model.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/.gitattributes",
@@ -967,7 +1038,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/json/tokenizer.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/json/unparse.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/json/validator.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/settings.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/utils.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/map.pbmp",
 		"/home/hongphuc/odin-lang/odin/core/os/file_util.odin",
@@ -978,14 +1048,11 @@
 		"/home/hongphuc/project filters>",
 		"/mnt/fedora-extra/Personal/pistol_boost/platform.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/src/src/body.c",
-		"/home/hongphuc/odin-lang/odin/core/math/linalg/general.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/box3d.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/box3d_collision.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/box3d_types.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/src/src/hull.c",
 		"/mnt/fedora-extra/Personal/pistol_boost/AGENTS.md",
-		"/mnt/fedora-extra/Personal/pistol_boost/settings_menu.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/frame_time.odin",
 		"/home/hongphuc/odin-lang/odin/core/nbio/nbio.odin",
 		"/home/hongphuc/odin-lang/odin/core/compress/common.odin",
 		"/home/hongphuc/odin-lang/odin/base/builtin/builtin.odin",
@@ -1000,7 +1067,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/sokol/app/app.odin",
 		"/home/hongphuc/odin-lang/odin/core/math/linalg/extended.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/android/java/android_graphics.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/pause_menu.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/\t/mnt/fedora-extra/Personal/pistol_boost/settings_menu.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/ /home/hongphuc/odin-lang/odin/base/runtime/core_builtin.odin",
 		"/home/hongphuc/Personal/java_stuff/Biet Doi Sieu Robot Zero Xoay Map Key Sykeo99/0005.mid",
@@ -1011,16 +1077,11 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/sokol/gfx/gfx.odin",
 		"/home/hongphuc/odin-lang/odin/core/rexcode/isa/rsp/tools/verify_against_armips.sh",
 		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/examples/offscreen/main.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/examples/cube/main.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/sokol/cmdbuf/cmdbuf.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/glTF2/gltf.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/glTF2/types.odin",
-		"/home/hongphuc/odin-lang/odin/core/crypto/x509/name_constraints.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/examples/blend/shader.odin"
+		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/examples/cube/main.odin"
 	],
 	"find":
 	{
-		"height": 26.0
+		"height": 38.0
 	},
 	"find_in_files":
 	{
@@ -1047,6 +1108,52 @@
 		"case_sensitive": false,
 		"find_history":
 		[
+			"SG_IMAGETYPE_ARRAY",
+			"Image_Desc",
+			".ARRAY",
+			"renderer_draw_bindings",
+			"Grid_Triangles",
+			"debug_draw_3d",
+			"renderer_draw_bindings",
+			"Unlit_Grid_Triangles",
+			"Unlit_Grid_Vs_Params",
+			"Grid_Triangles",
+			"Unlit_Lines",
+			"\nUnlit_Lines",
+			"Unlit_Lines",
+			"Unlit_Grid_Triangles\n",
+			"unlit_grid_shader",
+			"Unlit_Grid_Triangles",
+			"menu_helper_label_menu",
+			"confirm",
+			"menu_get_hovered_text_color",
+			"is_hovered",
+			"menu_helper_back_button",
+			"ui_push_rect",
+			"is_hovered",
+			"bit_set",
+			"push_rect",
+			"menu_helper_label_menu",
+			"GRAPHICS_SETTINGS_DEFAULT",
+			"corner_radius",
+			"ui_get_sector",
+			"rTR",
+			"rTL",
+			"rBL",
+			"rBR",
+			"zero",
+			"cur_ibuf_cap",
+			"icon",
+			"ui_get_sector",
+			"corner_radius",
+			"ui_get_sector",
+			"corner_radius",
+			"ui_get_sector",
+			"pipeline",
+			".BACK",
+			"ui_get_sector",
+			"ui_get_quad",
+			"{\n",
 			"brush_variant_union_info",
 			"writer",
 			"union_variant_type_info",
@@ -1128,53 +1235,7 @@
 			"brush_to_save_batch",
 			"brush_to_save",
 			"brush_from_save",
-			"brush_to_save",
-			"_save :: ",
-			"brush_variant_of_types",
-			"brush_variant_of_types\n",
-			"unmarshal",
-			"b",
-			"Brush_Instance",
-			"brush_to_save",
-			"-> (value: Value",
-			"_value",
-			"-> Value",
-			"-> json.Value",
-			"Brush_Save",
-			"unmarshal_value",
-			".Value",
-			"from_",
-			"editor_load_map_save",
-			"Brush_Save",
-			"make_slice\n",
-			"Type_Info",
-			"Brush_Save",
-			"brush_create",
-			"brush_Spawner",
-			"hull_data",
-			"camera",
-			"ray",
-			"BRUSH_SPAWNER_CALLBACKS",
-			"Brush_Callbacks",
-			"Editor_Map_Save_Header",
-			"box",
-			"player_update_3d",
-			"Player_Context",
-			"primary",
-			"invalid",
-			"//",
-			"camera_init_default",
-			"matrix_mul_vector",
-			"mul",
-			"lock",
-			"arena",
-			"offset",
-			"slope",
-			"CreateHull",
-			"MakeOffsetBoxHull",
-			"Hull",
-			"MAKE",
-			"mesh_create_line_indices"
+			"brush_to_save"
 		],
 		"highlight": true,
 		"in_selection": false,
@@ -1182,6 +1243,10 @@
 		"regex": false,
 		"replace_history":
 		[
+			"r_tr",
+			"r_tl",
+			"r_bl",
+			"r_br",
 			"import \"core:encoding/json\"",
 			"package json",
 			"texture_",
@@ -1253,30 +1318,60 @@
 			[
 				{
 					"buffer": 0,
-					"file": "frame_time.odin",
+					"file": "thirdparty/sokol-odin/sokol/c/sokol_gfx.c",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 885,
+						"buffer_size": 98,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								191,
-								191
+								0,
+								0
 							]
 						],
 						"settings":
 						{
-							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/frame_time.odin",
-							"syntax": "Packages/Odin/Odin.sublime-syntax",
-							"tab_size": 4,
-							"translate_tabs_to_spaces": false
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/c/sokol_gfx.c",
+							"syntax": "Packages/C++/C.sublime-syntax"
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "thirdparty/sokol-odin/sokol/c/sokol_gfx.h",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1354219,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								117492,
+								117492
+							]
+						],
+						"settings":
+						{
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/c/sokol_gfx.h",
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 42846.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 1,
@@ -1284,35 +1379,67 @@
 					"type": "text"
 				},
 				{
-					"buffer": 1,
-					"file": "brush.odin",
+					"buffer": 2,
+					"file": "shaders/unlit.glsl",
 					"selected": true,
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 17483,
+						"buffer_size": 608,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								4439,
-								4439
+								523,
+								523
 							]
 						],
 						"settings":
 						{
-							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/brush.odin",
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/shaders/unlit.glsl",
+							"syntax": "Packages/OpenGL Shading Language (GLSL)/GLSL.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "thirdparty/sokol-odin/sokol/app/app.odin",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 91060,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								77644,
+								77644
+							]
+						],
+						"settings":
+						{
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/app/app.odin",
 							"syntax": "Packages/Odin/Odin.sublime-syntax",
 							"tab_size": 4,
 							"translate_tabs_to_spaces": true
 						},
 						"translation.x": 0.0,
-						"translation.y": 2805.0,
+						"translation.y": 28799.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 0,
+					"stack_index": 2,
 					"stack_multiselect": false,
 					"type": "text"
 				}
@@ -1321,7 +1448,7 @@
 	],
 	"incremental_find":
 	{
-		"height": 26.0
+		"height": 25.0
 	},
 	"input":
 	{
@@ -1359,14 +1486,14 @@
 	},
 	"output.Terminus":
 	{
-		"height": 214.0,
+		"height": 51.0,
 		"history":
 		[
 		]
 	},
 	"output.Terminus 2":
 	{
-		"height": 142.0,
+		"height": 351.0,
 		"history":
 		[
 		]
@@ -1374,6 +1501,34 @@
 	"output.Terminus 3":
 	{
 		"height": 187.0,
+		"history":
+		[
+		]
+	},
+	"output.Terminus 4":
+	{
+		"height": 118.0,
+		"history":
+		[
+		]
+	},
+	"output.Terminus 5":
+	{
+		"height": 309.0,
+		"history":
+		[
+		]
+	},
+	"output.Terminus 6":
+	{
+		"height": 118.0,
+		"history":
+		[
+		]
+	},
+	"output.Terminus 7":
+	{
+		"height": 118.0,
 		"history":
 		[
 		]
@@ -1394,7 +1549,7 @@
 	},
 	"output.exec":
 	{
-		"height": 272.0,
+		"height": 157.0,
 		"history":
 		[
 		]
@@ -1417,7 +1572,7 @@
 	"project": "pistol_boost.sublime-project",
 	"replace":
 	{
-		"height": 48.0
+		"height": 46.0
 	},
 	"save_all_on_build": true,
 	"select_file":
@@ -1427,12 +1582,120 @@
 		"selected_items":
 		[
 			[
-				"",
-				"pistol_boost/brush.odin"
+				"unlit ",
+				"pistol_boost/shaders/unlit.glsl"
+			],
+			[
+				"sokol gfx",
+				"pistol_boost/thirdparty/sokol-odin/sokol/c/sokol_gfx.h"
+			],
+			[
+				"sokol g",
+				"pistol_boost/thirdparty/sokol-odin/sokol/c/sokol_gfx.c"
+			],
+			[
+				"scen",
+				"pistol_boost/scene_editor.odin"
+			],
+			[
+				"r",
+				"pistol_boost/renderer.odin"
+			],
+			[
+				"debug",
+				"pistol_boost/debug.odin"
+			],
+			[
+				"rend",
+				"pistol_boost/renderer.odin"
+			],
+			[
+				"grid",
+				"pistol_boost/shaders/unlit_grid.glsl"
+			],
+			[
+				"render",
+				"pistol_boost/renderer.odin"
+			],
+			[
+				"build shader",
+				"pistol_boost/shaders/build_shaders.sh"
+			],
+			[
+				"proje",
+				"pistol_boost/pistol_boost.sublime-project"
+			],
+			[
+				"ren",
+				"pistol_boost/renderer.odin"
+			],
+			[
+				"game",
+				"pistol_boost/game.odin"
+			],
+			[
+				"grid ",
+				"pistol_boost/shaders/unlit_grid.glsl"
+			],
+			[
+				"unlit_grid",
+				"pistol_boost/shaders/unlit_grid.glsl"
+			],
+			[
+				"unli",
+				"pistol_boost/shaders/unlit.odin"
+			],
+			[
+				"pause",
+				"pistol_boost/pause_menu.odin"
+			],
+			[
+				"mouse",
+				"pistol_boost/mouse.odin"
+			],
+			[
+				"color",
+				"pistol_boost/color.odin"
+			],
+			[
+				"set",
+				"pistol_boost/settings.odin"
+			],
+			[
+				"sett",
+				"pistol_boost/settings_menu.odin"
 			],
 			[
 				"m",
-				"pistol_boost/mouse.odin"
+				"pistol_boost/menu.odin"
+			],
+			[
+				"menu",
+				"pistol_boost/menu.odin"
+			],
+			[
+				"linalg.",
+				"core/math/linalg/general.odin"
+			],
+			[
+				"dem",
+				"pistol_boost/demo/demo.odin"
+			],
+			[
+				"ui",
+				"pistol_boost/ui.odin"
+			],
+			[
+				"sce game",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"pla",
+				"pistol_boost/player.odin"
+			],
+			[
+				"",
+				"pistol_boost/brush.odin"
 			],
 			[
 				"pb_ma",
@@ -1441,10 +1704,6 @@
 			[
 				"brus",
 				"pistol_boost/brush.odin"
-			],
-			[
-				"mouse",
-				"pistol_boost/mouse.odin"
 			],
 			[
 				"brush",
@@ -1467,16 +1726,8 @@
 				"pistol_boost/scene_editor.odin"
 			],
 			[
-				"game",
-				"pistol_boost/game.odin"
-			],
-			[
 				"debu",
 				"pistol_boost/debug.odin"
-			],
-			[
-				"dem",
-				"pistol_boost/demo/demo.odin"
 			],
 			[
 				"json mar",
@@ -1503,16 +1754,8 @@
 				"pistol_boost/scene_gameplay.odin"
 			],
 			[
-				"proje",
-				"pistol_boost/pistol_boost.sublime-project"
-			],
-			[
 				"types json",
 				"pistol_boost/thirdparty/json/types.odin"
-			],
-			[
-				"debug",
-				"pistol_boost/debug.odin"
 			],
 			[
 				"bull",
@@ -1571,10 +1814,6 @@
 				"core/encoding/json/unmarshal.odin"
 			],
 			[
-				"sett",
-				"pistol_boost/settings.odin"
-			],
-			[
 				"bru",
 				"pistol_boost/brush.odin"
 			],
@@ -1601,10 +1840,6 @@
 			[
 				"cam",
 				"pistol_boost/camera.odin"
-			],
-			[
-				"pla",
-				"pistol_boost/player.odin"
 			],
 			[
 				"view",
@@ -1639,10 +1874,6 @@
 				"pistol_boost/debug.odin"
 			],
 			[
-				"ren",
-				"pistol_boost/renderer.odin"
-			],
-			[
 				"pl",
 				"pistol_boost/platform.odin"
 			],
@@ -1669,10 +1900,6 @@
 			[
 				"main_men",
 				"pistol_boost/scene_main_menu.odin"
-			],
-			[
-				"ui",
-				"pistol_boost/ui.odin"
 			],
 			[
 				"ca",
@@ -1715,10 +1942,6 @@
 				"pistol_boost/scene_gameplay.odin"
 			],
 			[
-				"scen",
-				"pistol_boost/scene.odin"
-			],
-			[
 				"camera.",
 				"pistol_boost/camera.odin"
 			],
@@ -1737,10 +1960,6 @@
 			[
 				"mouse ",
 				"pistol_boost/mouse.odin"
-			],
-			[
-				"render",
-				"pistol_boost/renderer.odin"
 			],
 			[
 				"scene edtir",
@@ -1873,50 +2092,6 @@
 			[
 				"triangle",
 				"pistol_boost/sokol-odin/examples/triangle/main.odin"
-			],
-			[
-				"offscre",
-				"pistol_boost/sokol-odin/examples/offscreen/main.odin"
-			],
-			[
-				"v",
-				"pistol_boost/viewport.odin"
-			],
-			[
-				"clear",
-				"pistol_boost/sokol-odin/examples/clear/main.odin"
-			],
-			[
-				"buildsha",
-				"pistol_boost/sokol-odin/build_shaders.sh"
-			],
-			[
-				"un",
-				"pistol_boost/shaders/unlit.glsl"
-			],
-			[
-				"ui_sok",
-				"cds/src/ui_sokol/renderer.odin"
-			],
-			[
-				"legacy min",
-				"cds/src_legacy/main.odin"
-			],
-			[
-				"projec",
-				"cds/cds.sublime-project"
-			],
-			[
-				"image.odin",
-				"external/core/image/general.odin"
-			],
-			[
-				"image png",
-				"external/core/image/png/png.odin"
-			],
-			[
-				"pro",
-				"cds.sublime-project"
 			]
 		],
 		"width": 0.0
@@ -1932,10 +2107,22 @@
 	},
 	"select_symbol":
 	{
-		"height": 64.0,
-		"last_filter": "set_union_variant_typeid",
+		"height": 249.0,
+		"last_filter": "sg_image",
 		"selected_items":
 		[
+			[
+				"sg_image",
+				"sg_image_desc"
+			],
+			[
+				"Image_Desc",
+				"sg_image_desc"
+			],
+			[
+				"image_desc",
+				"Image_Desc"
+			],
 			[
 				"set_union_variant_typeid",
 				"set_union_variant_typeid"

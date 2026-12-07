@@ -4,6 +4,7 @@ import "core:math"
 import "base:intrinsics"
 
 Bullet :: struct {
+    life_time : f32,
     position  : [3]f32,
     direction : [3]f32,
     config_id : Bullet_Config_Id,
@@ -45,9 +46,22 @@ bullet_config_instance :: proc(config: ^Bullet_Config, variant : ^$V) -> Bullet_
     return { base = config, variant = variant}
 }
 
-bullet_group_update_3d :: proc(bullets : []Bullet, dt : f32) {
-    for &bullet in bullets {
-        bullet.position += bullet.direction * dt 
+bullet_group_spawn :: proc(bullets : ^[dynamic]Bullet, position : [3]f32, direction : [3]f32) {
+    append(bullets, {
+        life_time = 1,
+        position  = position,
+        direction = direction,
+    })
+}
+
+bullet_group_update_3d :: proc(bullets : ^[dynamic]Bullet, dt : f32) {
+    for i := len(bullets)-1; i >= 0; i -= 1  {
+        bullet := &bullets[i]
+        bullet.position  += 100 * bullet.direction * dt 
+        bullet.life_time -= dt
+        if bullet.life_time < 0 {
+            unordered_remove(bullets, i)
+        }
     }
 }
 

@@ -39,15 +39,15 @@ in float passed_grid_size;
 out vec4 frag_color;
 
 // I still don't understand this
-float grid(vec3 p, float size) {
-    vec3 q = abs(fract(p / size + 0.5) - 0.5) / fwidth(p / size);
-    float factor = min(min(q.x, q.y), q.z);
-    return 1.0 - smoothstep(0.0, 1.0, factor);
+float grid(vec3 p, float size, float width) {
+    vec3 q = abs(fract(p / size + 0.5) - 0.5);
+    bool hit = (q.x > 0.0 && q.x < width) || (q.y > 0.0 && q.y < width) || (q.z > 0.0 && q.z < width);
+    return hit ? 1.0 : 0.0;
 }
 
 void main() {
     frag_color = texture(sampler2D(unlit_grid_tex, unlit_grid_smp), uv) * color;
-    frag_color.rgb = mix(frag_color.rgb, vec3(.2), .5 * grid(passed_pos.xyz, passed_grid_size));
+    frag_color.rgb = mix(frag_color.rgb, vec3(.2), .5 * grid(passed_pos.xyz, passed_grid_size, .02));
 }
 @end
 

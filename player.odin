@@ -4,6 +4,11 @@ import b3 "vendor:box3d"
 import "core:math"
 import linalg "core:math/linalg"
 
+Player_Fire_Mode :: enum {
+	Primary,
+	Secondary,
+}
+
 Player :: struct {
     model : Model,
     visual_offset : struct {
@@ -135,7 +140,7 @@ player_update_3d :: proc(
 	player   : ^Player,
 	ctx      : Player_Context,
 	dt       : f32,
-) {
+) -> (fired : bool, fire_mode : Player_Fire_Mode)  {
 	model_update_animation_play(&player.model, &player.animation_play, dt)
 
 	target_pos := viewport_get_mouse_world_position_on_zplane(
@@ -153,6 +158,8 @@ player_update_3d :: proc(
 
 		audio_play_sound(ctx.audio, .Fire_Primary)
 		model_play_animation(&player.model, &player.animation_play, "fire", .Once) 
+
+		return true, .Primary
 	} else if ctx.mouse.secondary == .Pressed {
 		recoil_point := b3.Body_GetWorldPoint(player.body, player.recoil_pivot)
 		recoil_dir   := b3.Body_GetWorldVector(player.body, {-1, 0, 0})
@@ -160,7 +167,11 @@ player_update_3d :: proc(
 
 		audio_play_sound(ctx.audio, .Fire_Secondary)
 		model_play_animation(&player.model, &player.animation_play, "fire", .Once) 
+
+		return true, .Secondary
 	}
+
+	return
 }
 
 player_update_aim :: proc(

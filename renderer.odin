@@ -292,28 +292,34 @@ renderer_draw_model_by_transform :: proc(
 	renderer_draw_model_by_matrix(renderer, model, model_matrix)
 }
 
+renderer_calculate_mvp :: proc(renderer : ^Renderer) -> matrix[4,4]f32 {
+	return camera_view_projection_matrix(renderer.camera, renderer.viewport)
+}
+
 renderer_draw_bindings :: proc(
 	renderer    : ^Renderer,
 	bindings    : sg.Bindings,
 	index_count : int, 
 	pipeline    : Pipeline_Type,
-	grid_size   : f32,
+	grid_size   : f32 = .5
 ) {
 	sg.apply_pipeline(renderer.pip_resources[pipeline].pipeline)
-	
-	if pipeline == .Unlit_Grid_Triangles {
-		params := shaders.Unlit_Grid_Vs_Params {
-			mvp       = camera_view_projection_matrix(renderer.camera, renderer.viewport),
-			grid_size = grid_size,
+
+	mvp : matrix[4,4]f32 = renderer_calculate_mvp(renderer)
+	#partial switch pipeline {
+	case .Unlit_Grid_Triangles:
+		params : shaders.Unlit_Grid_Vs_Params = {
+			mvp       = mvp,
+			grid_size = grid_size
 		}
 		sg.apply_uniforms(0, {ptr = &params, size = size_of(params)})
-	} else {
-		params := shaders.Unlit_Vs_Params {
-			mvp = camera_view_projection_matrix(renderer.camera, renderer.viewport),
+	case:
+		params : shaders.Unlit_Vs_Params = {
+			mvp = mvp
 		}
 		sg.apply_uniforms(0, {ptr = &params, size = size_of(params)})
-	}
-	
+	} 
+
 	sg.apply_bindings(bindings)
 	sg.draw(0, index_count, 1)
 }

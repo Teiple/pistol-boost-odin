@@ -228,7 +228,11 @@ debug_draw_begin :: proc(draw : ^Debug_Draw) {
     }
 }
 
-debug_draw_3d :: proc(draw : ^Debug_Draw, renderer : ^Renderer, grid_size : f32 = .5) {
+debug_draw_set_grid_size :: proc() {
+    
+}
+
+debug_draw_3d :: proc(draw : ^Debug_Draw, renderer : ^Renderer, debug_grid_size : f32 = .5) {
     assert(draw.active)
     defer draw.active = false
     
@@ -262,7 +266,7 @@ debug_draw_3d :: proc(draw : ^Debug_Draw, renderer : ^Renderer, grid_size : f32 
             }
         })
 
-        renderer_draw_bindings(renderer, mode.bindings, len(mode.indices), mode.pipeline, grid_size)
+        renderer_draw_bindings(renderer, mode.bindings, len(mode.indices), mode.pipeline, grid_size = debug_grid_size)
     }
 }
 

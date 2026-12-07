@@ -22,11 +22,6 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
 	init = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         scene.meshes  = make([dynamic]Mesh,   len = 0, cap = 10)
         scene.bullets = make([dynamic]Bullet, len = 0, cap = 50)
-
-        append(&scene.bullets, {
-            position  = {0, 2, 0},
-            direction = {1, .5, 0}
-        })
         
         menu_stack_init(&scene.menu_stack)
         
@@ -66,7 +61,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         debug_draw_begin(&scene.debug_draw)
 
         physics_update_3d(&scene.physics, dt)
-        player_update_3d(
+        
+        if fired, fire_mode := player_update_3d(
             &scene.player,
             ctx = {
                 camera   = ctx.camera,
@@ -79,7 +75,15 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                 } : {},
             },
             dt  = dt,
-        )
+        ); fired {
+            bullet_group_spawn(&scene.bullets,
+                position = player_get_interpolated_position(
+                    &scene.player,
+                    &scene.physics,
+                ),
+                direction = {1, .5, 0},
+            )
+        }
 
         follow_camera_update_3d(
             follow_cam = &scene.follow_camera,
@@ -91,7 +95,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             dt = dt,
         )
 
-        bullet_group_update_3d(scene.bullets[:], dt)
+        bullet_group_update_3d(&scene.bullets, dt)
     },
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
