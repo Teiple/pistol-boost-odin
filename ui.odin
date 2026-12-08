@@ -56,7 +56,7 @@ ui_layout_begin :: proc(ui: ^Ui, axis: Ui_Layout_Axis, pad: [2]f32 = {8, 8}, gap
     }
 }
 
-ui_slot :: proc(layout: ^Ui_Layout, main_size: f32) -> Ui_Slot {
+ui_reserve_slot :: proc(layout: ^Ui_Layout, main_size: f32) -> Ui_Slot {
     anchor := Anchor{ offset = layout.cursor }
     size : [2]f32
     if layout.axis == .Vertical {
@@ -76,19 +76,25 @@ ui_push_layout_text :: proc(
     font_id   : Font_Id = .Normal,
     font_size : f32     = 32,
     color     : [4]f32  = 1,
+    alignment : f32     = .5,
 ) -> [4]f32 {
-    rect := ui_push_text(
-        ui        = ui,
-        text      = text,
-        font_id   = font_id,
-        font_size = font_size,
-        color     = color,
-        anchor    = { offset = layout.cursor },
+    slot    := ui_reserve_slot(layout, font_size)
+    rect, _ := ui_push_rect(
+        ui     = ui,
+        sizing = {slot.size.x, slot.size.y},
+        anchor = slot.anchor, 
     )
-    if layout.axis == .Vertical {
-        layout.cursor.y += rect.w + layout.gap
-    } else {
-        layout.cursor.x += rect.z + layout.gap
+    ui_push_container(ui, rect)
+    {
+        defer ui_pop_container(ui)
+        ui_push_text(
+            ui        = ui,
+            text      = text,
+            font_id   = font_id,
+            font_size = font_size,
+            color     = color,
+            anchor    = {element = {.5,.5}, parent = {.5,.5}}
+        )
     }
     return rect
 }
@@ -166,6 +172,7 @@ Ui_Builder :: struct {
     mouse           : ^Mouse_Input,
     keyboard_input  : bit_set[Ui_Keys],
     input_captured  : bool,
+    prev_lang       : Language,
 }
 
 @(rodata)

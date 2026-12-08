@@ -13,6 +13,7 @@ Menu :: union {
     Graphics_Menu,
     Controls_Menu,
     Audio_Menu,
+    Debug_Menu,
 }
 
 Ui_Rect_Mouse_State :: enum u8 {
@@ -47,22 +48,24 @@ menu_get_callbacks :: proc(menu : ^Menu) -> Menu_Callbacks_Any {
     }
 
     switch  &m in menu {
-        case Main_Menu:
-            return convert_cbs(&m, MAIN_MENU_CALLBACKS)
-        case Pause_Menu:
-            return convert_cbs(&m, PAUSE_MENU_CALLBACKS)
-        case Settings_Menu:
-            return convert_cbs(&m, SETTINGS_MENU_CALLBACKS)
-        case Quit_Confirm_Popup_Menu:
-            return convert_cbs(&m, QUIT_CONFIRM_POPUP_MENU_CALLBACKS)
-        case Language_Menu:
-            return convert_cbs(&m, LANGUAGE_MENU_CALLBACKS)
-        case Graphics_Menu:
-            return convert_cbs(&m, GRAPHICS_MENU_CALLBACKS)
-        case Controls_Menu:
-            return convert_cbs(&m, CONTROLS_MENU_CALLBACKS)
-        case Audio_Menu:
-            return convert_cbs(&m, AUDIO_MENU_CALLBACKS)
+    case Main_Menu:
+        return convert_cbs(&m, MAIN_MENU_CALLBACKS)
+    case Pause_Menu:
+        return convert_cbs(&m, PAUSE_MENU_CALLBACKS)
+    case Settings_Menu:
+        return convert_cbs(&m, SETTINGS_MENU_CALLBACKS)
+    case Quit_Confirm_Popup_Menu:
+        return convert_cbs(&m, QUIT_CONFIRM_POPUP_MENU_CALLBACKS)
+    case Language_Menu:
+        return convert_cbs(&m, LANGUAGE_MENU_CALLBACKS)
+    case Graphics_Menu:
+        return convert_cbs(&m, GRAPHICS_MENU_CALLBACKS)
+    case Controls_Menu:
+        return convert_cbs(&m, CONTROLS_MENU_CALLBACKS)
+    case Audio_Menu:
+        return convert_cbs(&m, AUDIO_MENU_CALLBACKS)
+    case Debug_Menu:
+        return convert_cbs(&m, DEBUG_MENU_CALLBACKS)
     }
     
     panic("Unreachable")
@@ -121,6 +124,7 @@ menu_stack_destroy :: proc(menu_stack : ^Menu_Stack) {
 menu_stack_request_push :: proc(menu_stack : ^Menu_Stack, menu : Menu) {
     menu_stack.pending_push = menu
 }
+
 // menu_stack_request_pop :: proc(menu_stack : ^Menu_Stack) {
 //     menu_stack.pending_pop = true
 // }
@@ -163,6 +167,7 @@ Raw_Term :: struct {
 Menu_Term :: union {
     Loc_Term,
     Raw_Term,
+    string,
 }
 
 Menu_Item :: struct {
@@ -253,21 +258,21 @@ menu_helper_item_options :: proc(
 menu_helper_item_toggle :: proc(
     ui            : ^Ui,
     item_id       : string,
-    item_term     : Loc_Term,
+    item_term     : Menu_Term,
     
     current_value : bool,
     is_active     : bool,
+
+    sizing        : [2]Sizing,
     anchor        : Anchor,
     
-    on_term       : Loc_Term,
-    off_term      : Loc_Term,
-
-    item_height   : f32,
+    on_term       : Menu_Term,
+    off_term      : Menu_Term,
 ) -> (new_value : bool, changed : bool) {
     is_hovered := false
     rect, clicked := ui_push_rect(
         ui,
-        sizing      = { Percent{1}, item_height },
+        sizing      = sizing,
         anchor      = anchor,
         interactive = {
             id            = item_id,
@@ -280,21 +285,23 @@ menu_helper_item_toggle :: proc(
     {
         defer ui_pop_container(ui)
     
+        item_text := menu_term_helper_begin(ui, item_term)
         ui_push_text(
             ui,
-            text   = tr(item_term),
+            text   = item_text,
             anchor = { element = {0, .5}, parent = {0, .5}, offset = {8, 0} },
             color  = menu_get_hovered_text_color(is_hovered, is_active),
         )
+        menu_term_helper_end(ui)
 
-        opt_string := tr(current_value ? on_term : off_term)
-
+        opt_text := current_value ? menu_term_helper_begin(ui, on_term) : menu_term_helper_begin(ui, off_term)
         ui_push_text(
             ui,
-            text   = opt_string,
+            text   = opt_text,
             anchor = { element = {1, .5}, parent = {1, .5}, offset = {-8, 0} },
             color  = menu_get_hovered_text_color(is_hovered, is_active, 50),
         )
+        menu_term_helper_end(ui)
 
         if clicked || is_active {
             if ui_key_pressed(ui, .Right) || ui_accept_pressed(ui) || clicked {
@@ -647,29 +654,18 @@ menu_helper_label_menu :: proc(
                 {
                     defer ui_pop_container(ui)
 
-                    raw_term, is_raw := item.term.(Raw_Term)
-                
-                    prev_lang := ui.language
-
-                    if is_raw {
-                        ui_set_lang(ui, raw_term.language)
-                    }
-
-                    text := is_raw ? raw_term.raw : tr(item.term.(Loc_Term))
+                    text := menu_term_helper_begin(ui, item.term)
+                    defer menu_term_helper_end(ui)
 
                     ui_push_text(
-                        ui,
-                        text        = text,
-                        anchor      = {
-                            element   = {.5, .5},
-                            parent    = {.5, .5} 
+                        ui     = ui,
+                        text   = text,
+                        anchor = {
+                            element = {.5, .5},
+                            parent  = {.5, .5} 
                         },
-                        color       = menu_get_hovered_text_color(is_hovered, item_enum == current_item^)
+                        color  = menu_get_hovered_text_color(is_hovered, item_enum == current_item^)
                     )
-
-                    if is_raw {
-                        ui_set_lang(ui, prev_lang)
-                    }
                 }
 
                 item_anchor.offset.y += rect.w + spacing
@@ -689,10 +685,39 @@ menu_helper_label_menu :: proc(
     return
 }
 
+menu_term_helper_begin :: proc(ui : ^Ui, term : Menu_Term) -> (text: string) {
+    ui.builder.prev_lang = ui.language
+    lang : Language
+
+    switch variant in term {
+    case string:
+        text = variant
+        lang = .English
+    case Raw_Term:
+        text = variant.raw
+        lang = variant.language
+    case Loc_Term:
+        text = tr(variant)
+        lang = ui.language
+    }
+
+    if lang != ui.language {
+        ui_set_lang(ui, lang)
+    }
+
+    return
+}
+
+menu_term_helper_end :: proc(ui : ^Ui) {
+    if ui.builder.prev_lang != ui.language {
+        ui_set_lang(ui, ui.builder.prev_lang)
+    }
+}
+
 menu_helper_back_button :: proc(
     ui             : ^Ui,
     id             : Ui_Id,
-    label          : Loc_Term,
+    label          : Menu_Term,
     text_alignment : f32 = 0.5,
 ) -> (is_clicked : bool) {
     is_hovered := false
@@ -716,12 +741,14 @@ menu_helper_back_button :: proc(
             parent  = text_alignment,
         }
 
+        text := menu_term_helper_begin(ui, label) 
         text_rect := ui_push_text(
             ui,
-            text        = tr(label),
+            text        = text,
             anchor      = anchor,
             color       = is_hovered ? hsv(140, .1, .1) : hsv(140, .8, .8),
         )
+        menu_term_helper_end(ui)
 
         ui_push_container(ui, text_rect)
         {

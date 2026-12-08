@@ -374,7 +374,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
             if new_value, changed := ui_push_combo_box(
                 ui      = ui,
                 id      = "view_mode",
-                slot    = ui_slot(&layout, 220),
+                slot    = ui_reserve_slot(&layout, 220),
                 options = [Editor_View_Mode]string {
                     .Perspective = "Perspective",
                     .Ortho_Front = "Ortho Front",
@@ -390,7 +390,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 id    = "lock_z",
                 text  = "Lock Z",
                 value = &ctx.settings.editor.lock_z,
-                slot  = ui_slot(&layout, 140),
+                slot  = ui_reserve_slot(&layout, 140),
             )
 
             ui_push_checkbox(
@@ -398,7 +398,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 id    = "grid_snap",
                 text  = "Snap",
                 value = &ctx.settings.editor.snap_to_grid,
-                slot  = ui_slot(&layout, 140)
+                slot  = ui_reserve_slot(&layout, 140)
             )
 
             if new_value, changed := ui_push_spinner(
@@ -412,7 +412,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 step            = .125,
                 label_width     = 140,
                 value           = ctx.settings.editor.grid_size,
-                slot            = ui_slot(&layout, 250),
+                slot            = ui_reserve_slot(&layout, 250),
             ); changed {
                 ctx.settings.editor.grid_size = new_value
             }
@@ -422,7 +422,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 id       = "undo",
                 text     = "Undo",
                 icon     = .Undo,
-                slot     = ui_slot(&layout, 100),
+                slot     = ui_reserve_slot(&layout, 100),
                 disabled = !editor_has_undo(scene),
             ); clicked {
                 scene.frame_actions += {.Undo}
@@ -433,7 +433,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 id       = "redo",
                 text     = "Redo",
                 icon     = .Redo,            
-                slot     = ui_slot(&layout, 100),
+                slot     = ui_reserve_slot(&layout, 100),
                 disabled = !editor_has_redo(scene),
             ); clicked {
                 scene.frame_actions += {.Redo}
@@ -442,7 +442,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
             if new_value, changed := ui_push_combo_box(
                 ui      = ui,
                 id      = "add_brush",
-                slot    = ui_slot(&layout, 150),
+                slot    = ui_reserve_slot(&layout, 150),
                 options = [Brush_Type]string {
                     .Box     = "Box",
                     .Slope   = "Slope",
@@ -458,7 +458,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 id       = "add",
                 text     = "Add",
                 icon     = .Plus,
-                slot     = ui_slot(&layout, 100),
+                slot     = ui_reserve_slot(&layout, 100),
             ); clicked {
                 scene.frame_actions += { .Add }
             }
@@ -1079,7 +1079,7 @@ editor_property_slope_corner :: proc(
         ui      = ui,
         id      = id,
         value   = value,
-        slot    = ui_slot(layout, 42),
+        slot    = ui_reserve_slot(layout, 42),
         options = [Slope_Corner]string {
             .Bottom_Left  = "Bottom Left",
             .Bottom_Right = "Bottom Right",
@@ -1119,7 +1119,7 @@ editor_property_vector3 :: proc(
             label           = axis_labels[i],
             value           = value[i],
             step            = .01,
-            slot            = ui_slot(layout, 42),
+            slot            = ui_reserve_slot(layout, 42),
             min_val         = min_value != nil ? min_value.?[0] : nil,
             label_color     = hsv(axis_colors[i]),
         ); field_value_changed {
@@ -1257,7 +1257,7 @@ editor_ui_brush_snap_to_grid :: proc(brush : ^Brush, scene : ^Scene_Editor, ui :
         id   = "snap_to_grid",
         text = "Snap to Grid",
         icon = .Snap,
-        slot = ui_slot(layout, 50),
+        slot = ui_reserve_slot(layout, 50),
     ); clicked {
         snap_brush_to_grid(brush, ctx.settings.editor.grid_size)
         editor_snapshot_push(scene)
@@ -1270,7 +1270,7 @@ editor_ui_brush_reset_z :: proc(brush : ^Brush, scene : ^Scene_Editor, ui : ^Ui,
         id   = "reset_z",
         text = "Reset Z",
         icon = .Reset,
-        slot = ui_slot(layout, 50),
+        slot = ui_reserve_slot(layout, 50),
     ); clicked {
         brush.origin.z = 0
         editor_snapshot_push(scene)

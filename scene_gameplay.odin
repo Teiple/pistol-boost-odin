@@ -96,8 +96,15 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
         // Open pause menu
-        if !menu_stack_active(&scene.menu_stack) && ev.type == .KEY_DOWN && ev.key_code == .ESCAPE {
-            menu_stack_request_push(&scene.menu_stack, Pause_Menu{})
+        if ev.type == .KEY_DOWN {
+            #partial switch ev.key_code {
+            case .ESCAPE: if !menu_stack_active(&scene.menu_stack)
+            {
+                menu_stack_request_push(&scene.menu_stack, Pause_Menu{})
+            }
+            case .GRAVE_ACCENT:
+                menu_stack_request_push(&scene.menu_stack, Debug_Menu{})
+            }
         }
     }
 }

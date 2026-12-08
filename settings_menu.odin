@@ -144,7 +144,7 @@ GRAPHICS_MENU_CALLBACKS : Menu_Callbacks(^Graphics_Menu) : {
                                         current_value = settings.fullscreen,
                                         is_active     = is_active,
                                         anchor        = item_anchor,
-                                        item_height   = item_height,
+                                        sizing        = {Percent{1}, item_height},
                                     )
                                     if changed {
                                         settings.fullscreen = new_value
@@ -259,7 +259,7 @@ CONTROLS_MENU_CALLBACKS : Menu_Callbacks(^Controls_Menu) : {
                                         current_value = settings.invert_y,
                                         is_active     = is_active,
                                         anchor        = item_anchor,
-                                        item_height   = item_height,
+                                        sizing        = {Percent{1}, item_height}
                                     )
                                     if changed {
                                         settings.invert_y = new_value
