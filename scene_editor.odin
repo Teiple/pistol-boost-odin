@@ -99,7 +99,6 @@ Face_Extend_Target :: struct {
 }
 
 Scene_Editor :: struct {
-    debug_draw        : Debug_Draw, 
     free_cam          : Free_Camera,
     brushes           : [dynamic]Brush,
 
@@ -291,8 +290,6 @@ editor_has_redo :: proc(scene : ^Scene_Editor) -> bool {
 
 SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
     init = proc(scene : ^Scene_Editor, ctx : Game_Context) {        
-        debug_draw_init(&scene.debug_draw)
-
         scene.brushes           = make([dynamic]Brush, len = 0, cap = 50)
         scene.selection.set     = make([dynamic]i32,   len = 0, cap = 10)
         scene.drag_state.
@@ -306,7 +303,6 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         editor_undo_init(scene)        
     },
     destroy = proc(scene : ^Scene_Editor, ctx : Game_Context) {
-        debug_draw_destroy(&scene.debug_draw)        
         delete(scene.brushes)
         for &snapshot in scene.undo.stack {
             editor_snapshot_destroy(snapshot)
@@ -519,8 +515,6 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
             return closest_index    
         }
 
-        debug_draw_begin(&scene.debug_draw)
-
         clicked_brush : Maybe(i32) = nil 
         clicked_on_3d : bool       = false
 
@@ -531,7 +525,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         }
 
         debug_draw_push_grid(
-            draw       = &scene.debug_draw,
+            draw       = debug_draw_current(),
             unit       = 1,
             size       = 50,
             axis_color = hsv(145, .8, .5), 
@@ -542,7 +536,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         for &brush, i in scene.brushes {
             selected  := editor_selection_contains(scene, i32(i))
             cbs, inst := brush_get_callbacks(&brush)
-            cbs.draw_3d(inst, &scene.debug_draw, selected)
+            cbs.draw_3d(inst, debug_draw_current(), selected)
         }
 
         editor_drag_state_update(scene, ctx, clicked_brush, clicked_on_3d)
@@ -563,9 +557,6 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
         }
 
         free_camera_update_3d(&scene.free_cam, ctx, dt)
-    },
-    draw_3d = proc(scene : ^Scene_Editor, ctx : Game_Context, renderer : ^Renderer) {
-        debug_draw_3d(&scene.debug_draw, renderer, ctx.settings.editor.grid_size)
     },
     end_frame = proc(scene : ^Scene_Editor, ctx : Game_Context) {
         // Whether we should add an undo snapshot in end of frame or not
@@ -808,7 +799,7 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
                 }
             
                 debug_draw_push_wire_quad(
-                    draw    = &scene.debug_draw,
+                    draw    = debug_draw_current(),
                     points  = quad,
                     color   = hsv(40),
                     overlay = true,
@@ -847,7 +838,7 @@ editor_drag_state_update :: proc(scene : ^Scene_Editor, ctx : Game_Context, clic
             )
             
             debug_draw_push_wire_quad(
-                draw    = &scene.debug_draw,
+                draw    = debug_draw_current(),
                 points  = quad,
                 color   = hsv(50),
                 overlay = true,

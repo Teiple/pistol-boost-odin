@@ -231,3 +231,10 @@ player_get_interpolated_position :: proc(player: ^Player, physics : ^Physics) ->
 	position, _ = physics_get_interpolated_transform(physics, player.visual_interpolation_index)
 	return
 }
+
+player_get_get_fire_point :: proc(player: ^Player) -> (position : [3]f32, direction : [3]f32) {
+	pos, quat  := expand_values(b3.Body_GetTransform(player.body))	
+	right := linalg.mul(quat, [3]f32{1, .1, 0}) // <- muzzle offset + rotation
+	pos   += right * .15
+	return pos, right
+}

@@ -14,7 +14,6 @@ Scene_Gameplay :: struct {
     menu_stack    : Menu_Stack,
     player        : Player,
     arena         : Arena,
-    debug_draw    : Debug_Draw,
     bullets       : [dynamic]Bullet,
 }
 
@@ -35,11 +34,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
 
         viewport_set_clear_color(ctx.viewport, hsv(140, 0.4, 0.2))
         camera_init_default(ctx.camera)
-
-        debug_draw_init(&scene.debug_draw)
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
-        debug_draw_destroy(&scene.debug_draw)
         arena_destroy(&scene.arena)
         
         player_destroy(&scene.player)
@@ -58,8 +54,6 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         menu_stack_update_ui(&scene.menu_stack, ctx)
     },
     update_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, dt : f32) {        
-        debug_draw_begin(&scene.debug_draw)
-
         physics_update_3d(&scene.physics, dt)
         
         if fired, fire_mode := player_update_3d(
@@ -76,12 +70,10 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             },
             dt  = dt,
         ); fired {
+            fire_pos, fire_dir := player_get_get_fire_point(&scene.player)
             bullet_group_spawn(&scene.bullets,
-                position = player_get_interpolated_position(
-                    &scene.player,
-                    &scene.physics,
-                ),
-                direction = {1, .5, 0},
+                position  = fire_pos,
+                direction = fire_dir,
             )
         }
 
@@ -100,9 +92,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
         player_draw_3d(&scene.player, &scene.physics, renderer)
-        bullet_group_draw_3d(&scene.debug_draw, scene.bullets[:])
-        
-        debug_draw_3d(&scene.debug_draw, renderer)
+        bullet_group_draw_3d(scene.bullets[:])
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
         // Open pause menu

@@ -10,8 +10,9 @@ VIEWPORT_BASE_WIDTH  :: 960
 VIEWPORT_BASE_HEIGHT :: 540
 GAME_VERSION         :: "0.0.0"
 GAME_STARTUP_SCENE   :: 
-	Scene_Editor{}
+	// Scene_Editor{}
 	// Scene_Main_Menu{}
+	Scene_Gameplay{}
 
 Game :: struct {
 	viewport   : Viewport,
@@ -21,6 +22,8 @@ Game :: struct {
 	renderer   : Renderer,
 	ui         : Ui,
 	audio      : Audio,
+
+	debug_draw : Debug_Draw,
 
 	mouse : Mouse_Input,
 	
@@ -90,6 +93,8 @@ game_init :: proc() {
 	ctx := game_context_make(&game)
 	game.scene_callbacks = scene_boot(&game.scene, ctx)
 
+	debug_draw_init(&game.debug_draw)
+
 	brush_marshalers_init()
 }
 
@@ -100,13 +105,13 @@ game_update :: proc(unscaled_dt : f32) {
 	ctx := game_context_make(&game)
 	cbs := game.scene_callbacks
 	
+	debug_draw_begin(&game.debug_draw)
+
 	// Logic update
 	ui_begin(&game.ui, &game.viewport, ctx.mouse, game.settings.language)
 	
 	if cbs.update_ui != nil do cbs.update_ui(&game.scene, ctx)
 	ui_push_cursor(&game.ui, position = game.mouse.position)
-	// FPS counter for everyone
-	// ui_push_text(&game.ui,   text     = fmt.tprintf("FPS: % 4.f", game.frame_time.average_fps))
 	
 	if cbs.update_3d != nil do cbs.update_3d(&game.scene, ctx, dt)
 	
@@ -114,14 +119,15 @@ game_update :: proc(unscaled_dt : f32) {
 	viewport_begin(&game.viewport, { sapp.widthf(), sapp.heightf() })
 
 	renderer_begin(&game.renderer, &game.camera, &game.viewport)
-	if cbs.draw_3d != nil do cbs.draw_3d(&game.scene, ctx, &game.renderer)
-	ui_draw(&game.ui, &game.viewport)
-	
+	if cbs.draw_3d   != nil do cbs.draw_3d(&game.scene, ctx, &game.renderer)
 	if cbs.end_frame != nil do cbs.end_frame(&game.scene, ctx)
-
+	
+	// Grid size only used by editor for now
+	debug_draw_end(&game.debug_draw, &game.renderer, game.settings.editor.grid_size)
+	ui_end(&game.ui, &game.viewport)
+	
 	renderer_end(&game.renderer)
 	viewport_end(&game.viewport)
-	ui_end(&game.ui, &game.viewport)
 	
 	mouse_input_end(&game.mouse)
 	
@@ -173,6 +179,7 @@ game_destroy :: proc() {
 
 	ui_destroy(&game.ui)
 	audio_destroy(&game.audio)
+	debug_draw_destroy(&game.debug_draw)
 	renderer_destroy(&game.renderer)
 	camera_destroy(&game.camera)
 	viewport_destroy(&game.viewport)
@@ -235,6 +242,10 @@ game_set_mouse_sensitivity :: proc(sensitivity: [2]f32) {
 
 game_set_mouse_invert_y :: proc(invert_y : bool) {
 	mouse_set_invert_y(&game.mouse, invert_y)
+}
+
+game_get_debug_draw :: proc() -> ^Debug_Draw {
+	return &game.debug_draw
 }
 
 Pending_Action :: union($T: typeid) #no_nil {

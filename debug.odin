@@ -228,11 +228,7 @@ debug_draw_begin :: proc(draw : ^Debug_Draw) {
     }
 }
 
-debug_draw_set_grid_size :: proc() {
-    
-}
-
-debug_draw_3d :: proc(draw : ^Debug_Draw, renderer : ^Renderer, debug_grid_size : f32 = .5) {
+debug_draw_end :: proc(draw : ^Debug_Draw, renderer : ^Renderer, debug_grid_size : f32 = .5) {
     assert(draw.active)
     defer draw.active = false
     
@@ -453,8 +449,8 @@ debug_draw_push_marker :: proc(
 
 debug_draw_push_sphere :: proc(
     draw     : ^Debug_Draw,
-    radius   : f32,
     position : [3]f32,
+    radius   : f32,
     color    : [4]f32,
     stacks   : int = 4,
     sectors  : int = 8,
@@ -834,4 +830,8 @@ debug_draw_push_quad :: proc(
     indices += u16(cur_vbuf_len)
 
     append(&draw.modes[mode].indices, ..indices[:])
+}
+
+debug_draw_current :: proc() -> ^Debug_Draw {
+    return game_get_debug_draw()
 }

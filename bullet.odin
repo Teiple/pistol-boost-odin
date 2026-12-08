@@ -57,7 +57,7 @@ bullet_group_spawn :: proc(bullets : ^[dynamic]Bullet, position : [3]f32, direct
 bullet_group_update_3d :: proc(bullets : ^[dynamic]Bullet, dt : f32) {
     for i := len(bullets)-1; i >= 0; i -= 1  {
         bullet := &bullets[i]
-        bullet.position  += 100 * bullet.direction * dt 
+        bullet.position  += 1 * bullet.direction * dt 
         bullet.life_time -= dt
         if bullet.life_time < 0 {
             unordered_remove(bullets, i)
@@ -65,7 +65,7 @@ bullet_group_update_3d :: proc(bullets : ^[dynamic]Bullet, dt : f32) {
     }
 }
 
-bullet_group_draw_3d :: proc(draw : ^Debug_Draw, bullets : []Bullet) {
+bullet_group_draw_3d :: proc(bullets : []Bullet) {
     quad_points : [4][3]f32 : {
         {-1, -1, 0}, {-1, 1, 0}, {1, 1, 0}, {1, -1, 0}
     }
@@ -82,9 +82,16 @@ bullet_group_draw_3d :: proc(draw : ^Debug_Draw, bullets : []Bullet) {
                 } * p.xy
             p   += bullet.position
         }
+
+        debug_draw_push_sphere(
+            draw     = debug_draw_current(),
+            radius   = .1,
+            position = bullet.position,
+            color    = hsv(300),
+        )
         
         debug_draw_push_quad(
-            draw   = draw,
+            draw   = debug_draw_current(),
             points = points,
             color  = hsv(300)
         )

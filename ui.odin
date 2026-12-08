@@ -1059,6 +1059,7 @@ ui_push_cursor :: proc(
     })
 }
 
+@(private = "file")
 ui_draw :: proc(ui : ^Ui, viewport : ^Viewport) {
     assert(len(ui.indices)  <= int(ui.cur_ibuf_cap), "Exceeded ibuf cap!")
     assert(len(ui.vertices) <= int(ui.cur_vbuf_cap), "Exceeded vbuf cap!")
@@ -1142,6 +1143,8 @@ ui_top_container :: proc(ui : ^Ui) -> [4]f32 {
 }
 
 ui_end :: proc(ui : ^Ui, viewport : ^Viewport) {
+    ui_draw(ui, viewport)
+
     if ui.builder.mouse.state[.Left] == .Released {
         ui_clear_held_id(ui)
     }
