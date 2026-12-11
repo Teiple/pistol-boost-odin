@@ -19,6 +19,10 @@ Game_Context :: struct {
 	time       : ^Game_Time,
 	settings   : ^Game_Settings,
 	frame_time : ^Frame_Time, 
+
+	scene_vars : struct {
+		debug_control : ^Debug_Control,
+	} 
 }
 
 // actually this could just be Scene_Callbacks(rawptr)

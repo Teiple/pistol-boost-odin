@@ -556,7 +556,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
             }
         }
 
-        free_camera_update_3d(&scene.free_cam, ctx, dt)
+        free_camera_update(&scene.free_cam, ctx, dt)
     },
     end_frame = proc(scene : ^Scene_Editor, ctx : Game_Context) {
         // Whether we should add an undo snapshot in end of frame or not

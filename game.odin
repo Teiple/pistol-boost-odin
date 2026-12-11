@@ -23,7 +23,7 @@ Game :: struct {
 	ui         : Ui,
 	audio      : Audio,
 
-	debug_draw : Debug_Draw,
+	debug_draw    : Debug_Draw,
 
 	mouse : Mouse_Input,
 	

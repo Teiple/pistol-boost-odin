@@ -15,6 +15,8 @@ Scene_Gameplay :: struct {
     player        : Player,
     arena         : Arena,
     bullets       : [dynamic]Bullet,
+    debug_control : Debug_Control,
+
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
@@ -34,6 +36,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
 
         viewport_set_clear_color(ctx.viewport, hsv(140, 0.4, 0.2))
         camera_init_default(ctx.camera)
+
+        debug_control_init(&scene.debug_control, ctx)
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         arena_destroy(&scene.arena)
@@ -51,22 +55,26 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     },
     update_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         if menu_stack_active(&scene.menu_stack) do ui_capture_input(ctx.ui)
+        
+        ctx := ctx
+        ctx.scene_vars.debug_control = &scene.debug_control
         menu_stack_update_ui(&scene.menu_stack, ctx)
     },
     update_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, dt : f32) {        
         physics_update_3d(&scene.physics, dt)
-        
+
         if fired, fire_mode := player_update_3d(
             &scene.player,
             ctx = {
                 camera   = ctx.camera,
                 viewport = ctx.viewport,
                 audio    = ctx.audio,
-                mouse    = !ui_input_captured(ctx.ui) ? {
+                mouse    = {
                     position  = ctx.mouse.position,
                     primary   = ctx.mouse.state[.Left],
                     secondary = ctx.mouse.state[.Right],
-                } : {},
+                },
+                locked = scene.debug_control.enabled || ui_input_captured(ctx.ui) ,
             },
             dt  = dt,
         ); fired {
@@ -88,6 +96,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         )
 
         bullet_group_update_3d(&scene.bullets, dt)
+        debug_control_update(&scene.debug_control, ctx, dt)
     },
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
@@ -96,15 +105,16 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
         // Open pause menu
-        if ev.type == .KEY_DOWN {
+        if ev.type == .KEY_DOWN && !menu_stack_active(&scene.menu_stack) {
             #partial switch ev.key_code {
-            case .ESCAPE: if !menu_stack_active(&scene.menu_stack)
-            {
+            case .ESCAPE: 
                 menu_stack_request_push(&scene.menu_stack, Pause_Menu{})
-            }
             case .GRAVE_ACCENT:
-                menu_stack_request_push(&scene.menu_stack, Debug_Menu{})
+                menu_stack_request_push(&scene.menu_stack, Debug_Control_Menu{})
             }
         }
-    }
+    },
+    input_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
+        debug_control_input(&scene.debug_control, ev)
+    },
 }

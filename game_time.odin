@@ -3,6 +3,7 @@ package main
 Time_Scale_Slot_Id :: enum u8 {
     Base,
     Pause_Menu,
+    Debug_Control_Menu,
 }
 
 Game_Time :: struct {

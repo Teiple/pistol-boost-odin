@@ -4,6 +4,8 @@ import "core:math"
 import "core:fmt"
 import ins "base:intrinsics"
 
+
+
 Menu :: union {
     Main_Menu,
     Pause_Menu,
@@ -13,7 +15,7 @@ Menu :: union {
     Graphics_Menu,
     Controls_Menu,
     Audio_Menu,
-    Debug_Menu,
+    Debug_Control_Menu,
 }
 
 Ui_Rect_Mouse_State :: enum u8 {
@@ -64,8 +66,8 @@ menu_get_callbacks :: proc(menu : ^Menu) -> Menu_Callbacks_Any {
         return convert_cbs(&m, CONTROLS_MENU_CALLBACKS)
     case Audio_Menu:
         return convert_cbs(&m, AUDIO_MENU_CALLBACKS)
-    case Debug_Menu:
-        return convert_cbs(&m, DEBUG_MENU_CALLBACKS)
+    case Debug_Control_Menu:
+        return convert_cbs(&m, DEBUG_CONTROL_MENU_CALLBACKS)
     }
     
     panic("Unreachable")

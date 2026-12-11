@@ -19,7 +19,9 @@ Player :: struct {
     body           : b3.BodyId,
 	animation_play : Model_Animation_Play,
 	
-	visual_interpolation_index : int 
+	visual_interpolation_index : int, 
+
+	last_aim_vector : [3]f32,
 }
 
 player_init :: proc(
@@ -133,7 +135,8 @@ Player_Context :: struct {
 		position  : [2]f32,
 		primary   : Mouse_Button_State,
 		secondary : Mouse_Button_State,
-	}
+	},
+	locked : bool,
 }
 
 player_update_3d :: proc(
@@ -143,13 +146,19 @@ player_update_3d :: proc(
 ) -> (fired : bool, fire_mode : Player_Fire_Mode)  {
 	model_update_animation_play(&player.model, &player.animation_play, dt)
 
-	target_pos := viewport_get_mouse_world_position_on_zplane(
-		viewport       = ctx.viewport,
-		camera         = ctx.camera,
-		mouse_position = ctx.mouse.position
-	)
-	
-	player_update_aim(player, target_pos)
+	if ctx.locked {
+		target_pos := b3.Body_GetPosition(player.body) + player.last_aim_vector
+		player_update_aim(player, target_pos)
+		return
+	} else {
+		target_pos := viewport_get_mouse_world_position_on_zplane(
+			viewport       = ctx.viewport,
+			camera         = ctx.camera,
+			mouse_position = ctx.mouse.position
+		)
+		player_update_aim(player, target_pos)
+		player.last_aim_vector = target_pos - b3.Body_GetPosition(player.body)
+	}
 
 	if ctx.mouse.primary == .Pressed {
 		recoil_point := b3.Body_GetWorldPoint(player.body, player.recoil_pivot)

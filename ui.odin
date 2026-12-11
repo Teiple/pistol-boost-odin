@@ -44,7 +44,7 @@ Ui_Layout :: struct {
     pad        : [2]f32,
 }
 
-ui_layout_begin :: proc(ui: ^Ui, axis: Ui_Layout_Axis, pad: [2]f32 = {8, 8}, gap: f32 = 8) -> Ui_Layout {
+ui_layout_begin :: proc(ui: ^Ui, axis: Ui_Layout_Axis, pad: [2]f32 = {8, 8}, gap: f32 = 0) -> Ui_Layout {
     parent := ui_top_container(ui)
     cross: f32 = axis == .Vertical ? (parent.z - pad.x * 2) : (parent.w - pad.y * 2)
     return {
@@ -170,7 +170,7 @@ Ui_Builder :: struct {
         submit_requested : bool,
     },
     mouse           : ^Mouse_Input,
-    keyboard_input  : bit_set[Ui_Keys],
+    keyboard_input  : bit_set[Ui_Keys; u16],
     input_captured  : bool,
     prev_lang       : Language,
 }
@@ -193,7 +193,8 @@ ui_icon_files : [Ui_Icon][]byte = {
 
 Ui_Keys :: enum u8 {
     Left, Right, Up, Down,
-    Space, Enter, Escape, Tab
+    Space, Enter, Escape, Tab,
+    Grave_Accent,
 }
 
 Ui :: struct {
@@ -1192,6 +1193,8 @@ ui_input :: proc(ui : ^Ui , ev : sapp.Event) {
                 ui.builder.keyboard_input += {.Enter}
             case .TAB:
                 ui.builder.keyboard_input += {.Tab}
+            case .GRAVE_ACCENT:
+                ui.builder.keyboard_input += {.Grave_Accent}
         }
     }
 }
@@ -1335,13 +1338,14 @@ ui_push_checkbox :: proc(
     text  : string,
     value : ^bool,
     slot  : Ui_Slot,
+    background_color : bool = true,
 ) -> (rect : [4]f32, changed : bool) {
     is_clicked : bool
     rect, is_clicked = ui_push_rect(
         ui     = ui,
         sizing = { slot.size.x, slot.size.y },
         anchor = slot.anchor,
-        color  = hsv(0, 0, .15),
+        color  = background_color ? hsv(0, 0, .15) : 0,
         interactive = { id = id, hovered_color = hsv(0, 0, .17)},    
     )
     ui_push_container(ui, rect)
@@ -1350,25 +1354,32 @@ ui_push_checkbox :: proc(
         
         box_size :: 42
 
-        box_rect, box_clicked := ui_push_rect(
+        box_rect, _ := ui_push_rect(
             ui          = ui,
             sizing      = { box_size, Percent{1} },
             anchor      = { element = {0, .5}, parent = {0, .5} },
-            interactive = { id = fmt.tprintf("%v%v", id, ":checkbox"), hovered_color = hsv(0, 0, .35)},
-            color       = hsv(0, 0, .3),
+            // interactive = { id = fmt.tprintf("%v%v", id, ":checkbox") },
         )
 
-        is_clicked |= box_clicked
+        // is_clicked |= box_clicked
 
         ui_push_container(ui, box_rect)
         {
             defer ui_pop_container(ui)
+            
+            ui_push_rect(
+                ui      = ui,
+                sizing  = { Percent{.75}, Percent{.75} },
+                anchor  = { element = {.5, .5}, parent = {.5, .5} },
+                color   = value^ ? hsv(0, 0, .25) : hsv(0, 0, .3),
+            )
+
             if value^ {
                 ui_push_rect(
                     ui      = ui,
                     sizing  = { 32, 32 },
                     anchor  = { element = {.5, .5}, parent = {.5, .5} },
-                    color   = hsv(0, 0,  1),
+                    color   = hsv(140, .8,  .8),
                     icon    = .Tick,
                 )
             }
