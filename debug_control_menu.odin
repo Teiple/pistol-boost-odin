@@ -41,6 +41,8 @@ DEBUG_CONTROL_MENU_CALLBACKS : Menu_Callbacks(^Debug_Control_Menu) : {
 
             item_height :: 42
 
+            temp_slot : Ui_Slot
+
             ui_push_checkbox(
                 ui    = ui,
                 id    = "debug_menu:enabled",
@@ -60,6 +62,23 @@ DEBUG_CONTROL_MENU_CALLBACKS : Menu_Callbacks(^Debug_Control_Menu) : {
                 slot  = ui_reserve_slot(&layout, item_height),
                 background_color = false,
             )
+
+            if new_value, changed := ui_push_spinner(
+                ui              = ui,
+                id              = "debug_menu:time_scale",
+                up_control_id   = "debug_menu:time_scale:up",
+                down_control_id = "debug_menu:time_scale:down",
+                label           = "Time Scale",
+                min_val         = 0,
+                max_val         = 5,
+                step            = .1,
+                label_width     = 160,
+                value           = debug_control.time_scale,
+                slot            = ui_reserve_slot(&layout, item_height),
+                background_color = false,
+            ); changed {
+                debug_control.time_scale = new_value
+            }
         }
 
         return

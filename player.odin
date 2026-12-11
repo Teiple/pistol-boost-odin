@@ -2,11 +2,18 @@ package main
 
 import b3 "vendor:box3d"
 import "core:math"
-import linalg "core:math/linalg"
+import "core:math/linalg"
+import "core:slice"
 
 Player_Fire_Mode :: enum {
 	Primary,
 	Secondary,
+}
+
+Hit_Box :: struct {
+	position : [3]f32,
+	size     : [3]f32,
+	rotation : quaternion128,
 }
 
 Player :: struct {
@@ -22,6 +29,7 @@ Player :: struct {
 	visual_interpolation_index : int, 
 
 	last_aim_vector : [3]f32,
+	hit_boxes : []Hit_Box,
 }
 
 player_init :: proc(
@@ -84,11 +92,7 @@ player_init :: proc(
 		)
 	}
 
-	hitboxes := [?]struct {
-		size:     [3]f32,
-		position: [3]f32,
-		rotation: quaternion128,
-	} {
+	hit_boxes := [?]Hit_Box {
 		{
 			size = {0.191, 0.060, 0.034} * 0.98,
 			position = {0.033, 0.001, 0} * 0.98,
@@ -101,9 +105,9 @@ player_init :: proc(
 		},
 	}
 
-	for box in hitboxes {
+	for box in hit_boxes {
 		half_size := box.size * 0.5
-		box_hull := b3.MakeBoxHull(half_size.x, half_size.y, half_size.z)
+		box_hull  := b3.MakeBoxHull(half_size.x, half_size.y, half_size.z)
 		shape_def := b3.DefaultShapeDef()
 		shape_def.isSensor = true
 		shape_def.density = 0
@@ -118,12 +122,14 @@ player_init :: proc(
 		)
 	}
 
+	player.hit_boxes = slice.clone(hit_boxes[:], context.allocator)
 	player.visual_interpolation_index = physics_add_interpolatable_body(
 		physics, player.body
 	)
 }
 
 player_destroy :: proc(player: ^Player) {
+	delete(player.hit_boxes[:], context.allocator)
 	model_destroy(&player.model)
 }
 
@@ -131,6 +137,7 @@ Player_Context :: struct {
 	camera   : ^Camera,
 	viewport : ^Viewport,
 	audio    : ^Audio,
+	physics  : ^Physics,
 	mouse    : struct {
 		position  : [2]f32,
 		primary   : Mouse_Button_State,
@@ -175,12 +182,28 @@ player_update_3d :: proc(
 		b3.Body_ApplyLinearImpulse(player.body, recoil_dir * 2.3, recoil_point, true)
 
 		audio_play_sound(ctx.audio, .Fire_Secondary)
-		model_play_animation(&player.model, &player.animation_play, "fire", .Once) 
+		model_play_animation(&player.model, &player.animation_play, "fire", .Once)
 
 		return true, .Secondary
 	}
 
 	return
+}
+
+player_check_collision_at_muzzle :: proc(player : ^Player, physics : ^Physics) -> b3.RayResult {
+	position, right  := player_get_fire_point(player)
+	safe_inner_point := position - right * .05
+	debug_draw_push_marker(
+		draw     = debug_draw_current(),
+		position = safe_inner_point,
+		color    = hsv(200),
+	)
+	return b3.World_CastRayClosest(
+		worldId     = physics.world,
+		origin      = safe_inner_point,
+		translation = position - safe_inner_point,
+		filter      = bullet_get_hit_query_filter(),
+	)
 }
 
 player_update_aim :: proc(
@@ -234,6 +257,19 @@ player_draw_3d :: proc(player: ^Player, physics : ^Physics, renderer : ^Renderer
 	final_mat  := body_mat * visual_mat
 
     renderer_draw_model(renderer, player.model, final_mat)
+
+    pos, right := player_get_fire_point(player)
+    debug_draw_push_marker(draw = debug_draw_current(), position = pos, color = hsv(120))
+
+    body_pos, body_rot := expand_values(b3.Body_GetTransform(player.body))
+    for hb in player.hit_boxes {
+	    debug_draw_push_wire_box(
+	    	draw      = debug_draw_current(),
+	    	half_size = hb.size * .5,
+	    	position  = body_pos + linalg.mul(body_rot, hb.position),
+	    	rotation  = body_rot * hb.rotation,
+	    )
+    }
 }
 
 player_get_interpolated_position :: proc(player: ^Player, physics : ^Physics) -> (position : [3]f32) {
@@ -241,7 +277,7 @@ player_get_interpolated_position :: proc(player: ^Player, physics : ^Physics) ->
 	return
 }
 
-player_get_get_fire_point :: proc(player: ^Player) -> (position : [3]f32, direction : [3]f32) {
+player_get_fire_point :: proc(player: ^Player) -> (position : [3]f32, direction : [3]f32) {
 	pos, quat  := expand_values(b3.Body_GetTransform(player.body))	
 	right := linalg.mul(quat, [3]f32{1, .1, 0}) // <- muzzle offset + rotation
 	pos   += right * .15

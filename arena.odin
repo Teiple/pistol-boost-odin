@@ -64,7 +64,7 @@ arena_init :: proc(arena: ^Arena, physics: ^Physics, allocator := context.alloca
 		shape_def.baseMaterial.restitution = 0.2
 		shape_def.filter = physics_filter_create(
             {.Static_World},
-            {.Player_Physics, .Enemy_Physics},
+            {.Player_Physics, .Enemy_Physics, .Bullet},
         )
 
 		_ = b3.CreateTransformedHullShape(

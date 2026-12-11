@@ -671,10 +671,8 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
     input_ui  =  proc(scene : ^Scene_Editor, ctx : Game_Context, ev : sapp.Event) {
         if ev.type == .KEY_DOWN && ev.key_code == .ESCAPE {
             game_request_switch_scene(Scene_Main_Menu{})
-            return
         }
-        ui_text_edit_input(ctx.ui, ev)
-    }, 
+    },
     input_3d = proc(scene : ^Scene_Editor, ctx : Game_Context, ev : sapp.Event) {
         if ev.type == .KEY_DOWN || ev.type == .KEY_UP {
             state : Editor_Modifer_Key_State = ev.type == .KEY_DOWN ? .Pressed : .Released

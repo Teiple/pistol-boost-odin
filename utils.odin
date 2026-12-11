@@ -25,3 +25,10 @@ euler_degrees_to_quat :: proc(angles: [3]f32) -> quaternion128 {
 	)
 	return linalg.quaternion_from_matrix4(r)
 }
+
+rotate_vector_2d :: proc(v: [2]f32, angle : f32) -> [2]f32 {
+	return {
+		v.x * math.cos(angle) - v.y * math.sin(angle),
+		v.x * math.sin(angle) + v.y * math.cos(angle),
+	}
+}

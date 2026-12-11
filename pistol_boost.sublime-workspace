@@ -4,6 +4,66 @@
 		"selected_items":
 		[
 			[
+				"an",
+				"angle"
+			],
+			[
+				"en",
+				"entry"
+			],
+			[
+				"fre",
+				"free_cam"
+			],
+			[
+				"ba",
+				"background_color"
+			],
+			[
+				"de",
+				"debug_control"
+			],
+			[
+				"deb",
+				"debug_control"
+			],
+			[
+				"ui_push_",
+				"ui_push_checkbox"
+			],
+			[
+				"tar",
+				"target_pos"
+			],
+			[
+				"sce",
+				"scene"
+			],
+			[
+				"debug",
+				"debug_control"
+			],
+			[
+				"Fr",
+				"Free_Camera"
+			],
+			[
+				"free_camera_i",
+				"free_camera_input"
+			],
+			[
+				"free",
+				"free_cam"
+			],
+			[
+				"free_cam",
+				"free_camera_init_default"
+			],
+			[
+				"Free",
+				"Free_Camera"
+			],
+			[
 				"men",
 				"menu"
 			],
@@ -108,20 +168,8 @@
 				"bullet"
 			],
 			[
-				"deb",
-				"debug_draw"
-			],
-			[
-				"debug",
-				"debug_draw"
-			],
-			[
 				"debug_draw_d",
 				"debug_draw_3d"
-			],
-			[
-				"de",
-				"debug_draw"
 			],
 			[
 				"Secon",
@@ -466,54 +514,6 @@
 			[
 				"bru",
 				"brush_saves"
-			],
-			[
-				"c",
-				"continue"
-			],
-			[
-				"sa",
-				"save"
-			],
-			[
-				"Tye",
-				"Type_Info_Union"
-			],
-			[
-				"type_inf",
-				"union_variant_type_info"
-			],
-			[
-				"marhs",
-				"marshal_err"
-			],
-			[
-				"a",
-				"allocator"
-			],
-			[
-				"mar",
-				"marshal_err"
-			],
-			[
-				"Va",
-				"Value"
-			],
-			[
-				"editor_snap",
-				"editor_snapshot_destroy"
-			],
-			[
-				"editor_sa",
-				"editor_snapshot_make"
-			],
-			[
-				"brush_s",
-				"brush_from_save_batch"
-			],
-			[
-				"Editor",
-				"Editor_Map_Save"
 			]
 		]
 	},
@@ -904,26 +904,39 @@
 	],
 	"file_history":
 	[
-		"/mnt/fedora-extra/Personal/pistol_boost/camera.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/time.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/scene_gameplay.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/ui.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/debug_menu.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/menu.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/settings_menu.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene_editor.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/bullet.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/firing.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/utils.odin",
+		"/home/hongphuc/odin-lang/odin/core/math/rand/rand.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/player.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/camera.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/debug_control_menu.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/game_time.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/debug_draw.odin",
+		"/home/hongphuc/odin-lang/odin/vendor/ENet/time.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/game.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/debug_control.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/pause_menu.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/frame_time.odin",
+		"/home/hongphuc/odin-lang/odin/core/time/time.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/ui.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/menu.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene_editor.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/main.bin.rdi",
+		"/mnt/fedora-extra/Personal/pistol_boost/debug_menu.odin",
+		"/home/hongphuc/odin-lang/odin/vendor/vulkan/_gen/vulkan_video_codec_av1std_encode.h",
+		"/mnt/fedora-extra/Personal/pistol_boost/settings_menu.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/language.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/scene_main_menu.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/player.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/game.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/app/app.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/debug.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box2d/math_functions.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box2d/box2d.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/box3d_math.odin",
 		"/home/hongphuc/odin-lang/odin/core/math/linalg/general.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/bullet.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/main.bin.rdi",
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/unlit_grid.glsl",
 		"/mnt/fedora-extra/Personal/pistol_boost/renderer.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/c/sokol_gfx.h",
@@ -932,7 +945,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/build_shaders.sh",
 		"/mnt/fedora-extra/Personal/pistol_boost/pistol_boost.sublime-project",
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/unlit_grid.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/pause_menu.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/unlit.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/settings.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/color.odin",
@@ -940,7 +952,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/demo/demo.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/gfx/gfx.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/brush.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/frame_time.odin",
 		"/home/hongphuc/.config/sublime-text/Packages/User/LimitTabs.sublime-settings",
 		"/mnt/fedora-extra/Personal/pistol_boost/config.json",
 		"/home/hongphuc/.config/sublime-text/Packages/LimitTabs/LimitTabs.sublime-settings",
@@ -985,7 +996,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/model.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/.gitattributes",
 		"/home/hongphuc/odin-lang/odin/vendor/sdl3/sdl3_iostream.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/vendor/json/map.pb_map",
 		"/mnt/fedora-extra/Personal/pistol_boost/json/unmarshal.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/json/marshal.odin",
@@ -1000,7 +1010,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/json/tokenizer.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/json/unparse.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/json/validator.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/utils.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/map.pbmp",
 		"/home/hongphuc/odin-lang/odin/core/os/file_util.odin",
 		"/home/hongphuc/odin-lang/odin/core/encoding/cbor/marshal.odin",
@@ -1022,16 +1031,7 @@
 		"/home/hongphuc/odin-lang/odin/core/image/common.odin",
 		"/home/hongphuc/odin-lang/odin/core/image/general_os.odin",
 		"/home/hongphuc/odin-lang/odin/core/encoding/json/config.json",
-		"/mnt/fedora-extra/Personal/pistol_boost/map.json",
-		"/mnt/fedora-extra/Personal/pistol_boost/maps/map1.json",
-		"/home/hongphuc/odin-lang/odin/core/text/edit/text_edit.odin",
-		"/home/hongphuc/odin-lang/odin/core/math/linalg/specific_euler_angles.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/sokol-odin/sokol/app/app.odin",
-		"/home/hongphuc/odin-lang/odin/core/math/linalg/extended.odin",
-		"/home/hongphuc/odin-lang/odin/vendor/android/java/android_graphics.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/\t/mnt/fedora-extra/Personal/pistol_boost/settings_menu.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/ /home/hongphuc/odin-lang/odin/base/runtime/core_builtin.odin",
-		"/home/hongphuc/Personal/java_stuff/Biet Doi Sieu Robot Zero Xoay Map Key Sykeo99/0005.mid"
+		"/mnt/fedora-extra/Personal/pistol_boost/map.json"
 	],
 	"find":
 	{
@@ -1059,9 +1059,24 @@
 	},
 	"find_state":
 	{
-		"case_sensitive": false,
+		"case_sensitive": true,
 		"find_history":
 		[
+			" :",
+			"math.sin",
+			"bullet_group_spawn",
+			"points",
+			"last_aim_vector",
+			"update",
+			"Player_Context",
+			"player_update_3d",
+			"free_camera",
+			"menu_stack",
+			"menu_stack_update_ui",
+			"menu_stack_push_menu",
+			"Debug_Menu",
+			"free_camera_update_3d",
+			"free_camera_input",
 			"editor_init_map_default",
 			"free_camera_init",
 			"keyboard_input",
@@ -1174,22 +1189,7 @@
 			"quaternion128_mul_vector3",
 			"bullet_group_draw_3d",
 			"slope_unit_points",
-			"box_unit_points",
-			"icon_views",
-			"\"sokol-odin/sokol",
-			"doesnt",
-			"skip_value",
-			"union",
-			"fmt.tprint",
-			"editor_snapshot_destroy",
-			"editor_snapshot_destroy\n",
-			"Expected_Co",
-			"Expected_Comma_Or_End",
-			"Expected_Com",
-			"tag_allocated",
-			"union",
-			"reflect.Type_Info_Union",
-			"_marshal_to_writer"
+			"box_unit_points"
 		],
 		"highlight": true,
 		"in_selection": false,
@@ -1197,6 +1197,8 @@
 		"regex": false,
 		"replace_history":
 		[
+			"Debug_Control_Menu",
+			"free_camera_update",
 			"ui_reserve_slot(",
 			"r_tr",
 			"r_tl",
@@ -1410,6 +1412,90 @@
 		"selected_items":
 		[
 			[
+				"bu",
+				"pistol_boost/bullet.odin"
+			],
+			[
+				"uti",
+				"pistol_boost/utils.odin"
+			],
+			[
+				"bull",
+				"pistol_boost/bullet.odin"
+			],
+			[
+				"gamepla",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"game",
+				"pistol_boost/game.odin"
+			],
+			[
+				"pause",
+				"pistol_boost/pause_menu.odin"
+			],
+			[
+				"debug men",
+				"pistol_boost/debug_control_menu.odin"
+			],
+			[
+				"time pis",
+				"pistol_boost/frame_time.odin"
+			],
+			[
+				"time",
+				"vendor/ENet/time.odin"
+			],
+			[
+				"deb",
+				"pistol_boost/debug_control.odin"
+			],
+			[
+				"ui",
+				"pistol_boost/ui.odin"
+			],
+			[
+				"came",
+				"pistol_boost/camera.odin"
+			],
+			[
+				"debug",
+				"pistol_boost/debug_control_menu.odin"
+			],
+			[
+				"men",
+				"pistol_boost/menu.odin"
+			],
+			[
+				"",
+				"pistol_boost/game.odin"
+			],
+			[
+				"debug ",
+				"pistol_boost/debug_control_menu.odin"
+			],
+			[
+				"gama pla",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"editor",
+				"pistol_boost/scene_editor.odin"
+			],
+			[
+				"scene ",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"game pla",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"gae",
+				"vendor/vulkan/_gen/vulkan_video_codec_av1std_encode.h"
+			],
+			[
 				"editor ",
 				"pistol_boost/scene_editor.odin"
 			],
@@ -1422,16 +1508,8 @@
 				"pistol_boost/settings_menu.odin"
 			],
 			[
-				"debug",
-				"pistol_boost/debug_menu.odin"
-			],
-			[
 				"u",
 				"pistol_boost/ui.odin"
-			],
-			[
-				"scene ",
-				"pistol_boost/scene_gameplay.odin"
 			],
 			[
 				"menu sett",
@@ -1460,14 +1538,6 @@
 			[
 				"bullet",
 				"pistol_boost/bullet.odin"
-			],
-			[
-				"bull",
-				"pistol_boost/bullet.odin"
-			],
-			[
-				"game",
-				"pistol_boost/game.odin"
 			],
 			[
 				"grid",
@@ -1526,10 +1596,6 @@
 				"pistol_boost/shaders/unlit.odin"
 			],
 			[
-				"pause",
-				"pistol_boost/pause_menu.odin"
-			],
-			[
 				"mouse",
 				"pistol_boost/mouse.odin"
 			],
@@ -1558,20 +1624,12 @@
 				"pistol_boost/demo/demo.odin"
 			],
 			[
-				"ui",
-				"pistol_boost/ui.odin"
-			],
-			[
 				"sce game",
 				"pistol_boost/scene_gameplay.odin"
 			],
 			[
 				"pla",
 				"pistol_boost/player.odin"
-			],
-			[
-				"",
-				"pistol_boost/brush.odin"
 			],
 			[
 				"pb_ma",
@@ -1606,10 +1664,6 @@
 				"core/encoding/json/marshal.odin"
 			],
 			[
-				"editor",
-				"pistol_boost/scene_editor.odin"
-			],
-			[
 				"sublime",
 				"pistol_boost/pistol_boost.sublime-project"
 			],
@@ -1620,10 +1674,6 @@
 			[
 				"sub",
 				"pistol_boost/pistol_boost.sublime-project"
-			],
-			[
-				"game pla",
-				"pistol_boost/scene_gameplay.odin"
 			],
 			[
 				"types json",
@@ -1724,10 +1774,6 @@
 			[
 				"mesh",
 				"pistol_boost/mesh.odin"
-			],
-			[
-				"deb",
-				"pistol_boost/debug.odin"
 			],
 			[
 				"pl",
@@ -1842,16 +1888,8 @@
 				"scene_editor.odin"
 			],
 			[
-				"came",
-				"camera.odin"
-			],
-			[
 				"gam",
 				"game.odin"
-			],
-			[
-				"gamepla",
-				"scene_gameplay.odin"
 			],
 			[
 				"game ",
@@ -1884,42 +1922,6 @@
 			[
 				"texcube",
 				"pistol_boost/sokol-odin/examples/texcube/main.odin"
-			],
-			[
-				"gamr",
-				"core/rexcode/isa/rsp/tools/verify_against_armips.sh"
-			],
-			[
-				"viewp",
-				"pistol_boost/viewport.odin"
-			],
-			[
-				"offscree",
-				"pistol_boost/sokol-odin/examples/offscreen/main.odin"
-			],
-			[
-				"mian",
-				"pistol_boost/main.odin"
-			],
-			[
-				"gfx",
-				"pistol_boost/sokol-odin/sokol/gfx/gfx.odin"
-			],
-			[
-				"cube tex",
-				"pistol_boost/sokol-odin/examples/texcube/main.odin"
-			],
-			[
-				"cube",
-				"pistol_boost/sokol-odin/examples/cube/main.odin"
-			],
-			[
-				"mod",
-				"pistol_boost/model.odin"
-			],
-			[
-				"camera",
-				"core/crypto/x509/name_constraints.odin"
 			]
 		],
 		"width": 0.0
@@ -1936,9 +1938,17 @@
 	"select_symbol":
 	{
 		"height": 181.0,
-		"last_filter": "menu helper back",
+		"last_filter": "range f32",
 		"selected_items":
 		[
+			[
+				"range f32",
+				"float32_range"
+			],
+			[
+				"free cam",
+				"Free_Camera_Mode"
+			],
 			[
 				"menu helper back",
 				"menu_helper_back_button"
@@ -1994,7 +2004,7 @@
 	"show_minimap": true,
 	"show_open_files": false,
 	"show_tabs": true,
-	"side_bar_visible": false,
+	"side_bar_visible": true,
 	"side_bar_width": 370.0,
 	"status_bar_visible": true,
 	"template_settings":

@@ -1,6 +1,8 @@
 package main
 
 import sapp "thirdparty/sokol-odin/sokol/app"
+import "core:math/rand"
+import "core:math"
 
 Scene_Init :: struct {
     selected_level : int,
@@ -16,7 +18,6 @@ Scene_Gameplay :: struct {
     arena         : Arena,
     bullets       : [dynamic]Bullet,
     debug_control : Debug_Control,
-
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
@@ -69,20 +70,31 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                 camera   = ctx.camera,
                 viewport = ctx.viewport,
                 audio    = ctx.audio,
+                physics  = &scene.physics,
                 mouse    = {
                     position  = ctx.mouse.position,
                     primary   = ctx.mouse.state[.Left],
                     secondary = ctx.mouse.state[.Right],
                 },
-                locked = scene.debug_control.enabled || ui_input_captured(ctx.ui) ,
+                locked = scene.debug_control.free_cam_enabled || ui_input_captured(ctx.ui) ,
             },
             dt  = dt,
         ); fired {
-            fire_pos, fire_dir := player_get_get_fire_point(&scene.player)
-            bullet_group_spawn(&scene.bullets,
-                position  = fire_pos,
-                direction = fire_dir,
-            )
+            fire_pos, fire_dir := player_get_fire_point(&scene.player)
+            muzzle_hit_res     := player_check_collision_at_muzzle(&scene.player, &scene.physics)
+
+            bullet_count := fire_mode == .Secondary ? 4 : 1
+            spread_angle := fire_mode == .Secondary ? math.to_radians_f32(10) : 0 
+            speed        := fire_mode == .Secondary ?  f32(5) : f32(8) 
+            for _ in 0..<bullet_count {
+                fire_dir.xy = rotate_vector_2d(fire_dir.xy, rand.float32_range(-spread_angle, spread_angle))
+                bullet_group_spawn_or_hit(&scene.bullets,
+                    position  = fire_pos,
+                    direction = fire_dir,
+                    speed     = speed,
+                    hit_res   = muzzle_hit_res,
+                )
+            } 
         }
 
         follow_camera_update_3d(
@@ -95,7 +107,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             dt = dt,
         )
 
-        bullet_group_update_3d(&scene.bullets, dt)
+        bullet_group_update_3d(&scene.bullets, &scene.physics, dt)
         debug_control_update(&scene.debug_control, ctx, dt)
     },
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {

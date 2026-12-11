@@ -14,21 +14,22 @@ Physics_Layer :: enum u64 {
 	Enemy_Physics,
 	Player_Hitbox,
 	Enemy_Hitbox,
+	Bullet,
 }
 
 Physics_Mask :: bit_set[Physics_Layer; u64]
 
 ALL_PHYSICS_LAYERS :: ~Physics_Mask{}
 
-// physics_query_filter_create :: proc(
-// 	collision_layer: Physics_Mask = ALL_PHYSICS_LAYERS,
-// 	collision_mask: Physics_Mask = ALL_PHYSICS_LAYERS,
-// ) -> b3.QueryFilter {
-// 	return {
-// 		categoryBits = transmute(u64)collision_layer,
-// 		maskBits     = transmute(u64)collision_mask,
-// 	}
-// }
+physics_query_filter_create :: proc(
+	collision_layer: Physics_Mask = ALL_PHYSICS_LAYERS,
+	collision_mask: Physics_Mask = ALL_PHYSICS_LAYERS,
+) -> b3.QueryFilter {
+	return {
+		categoryBits = transmute(u64)collision_layer,
+		maskBits     = transmute(u64)collision_mask,
+	}
+}
 
 physics_filter_create :: proc(
 	collision_layer: Physics_Mask = ALL_PHYSICS_LAYERS,

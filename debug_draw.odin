@@ -320,9 +320,9 @@ debug_draw_push_box :: proc(
 
     for &v in vertices {
     	v.color    = color
-    	v.position = linalg.quaternion128_mul_vector3(
-            rotation, v.position
-        ) * half_size + position
+    	v.position = linalg.mul(
+            rotation, v.position * half_size
+        ) + position
     }
 
     cur_vbuf_len := len(draw.modes[.Grid_Triangles].vertices)
@@ -375,9 +375,9 @@ debug_draw_push_wire_box :: proc(
 
     for &v in vertices {
     	v.color    = color
-        v.position = linalg.quaternion128_mul_vector3(
-            rotation, v.position
-        ) * half_size + position
+        v.position = linalg.mul(
+            rotation, v.position * half_size
+        ) + position
     }
 
     cur_vbuf_len := len(draw.modes[.Lines].vertices)

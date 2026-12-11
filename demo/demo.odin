@@ -2,13 +2,13 @@ package demo
 
 import "core:fmt"
 
-hello_world :: proc($N: int) {
-	arr : [N]int = {
-		1, 2, 3, 4, 5, 6, 7
+draw :: proc() -> []f32{
+	values := [?]f32 {
+		1, 2, 3, 5, 6
 	}
-	fmt.println(arr)
+	return values[:]
 }
 
 main :: proc() {
-	hello_world(7)
+	fmt.println(draw)
 }

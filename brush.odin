@@ -17,7 +17,6 @@ Brush_Base :: struct {
     size    : [3]f32,
 }
 
-
 Brush :: struct {
     using base : Brush_Base,       
     variant    : Brush_Variant,

@@ -84,7 +84,7 @@ game_init :: proc() {
 	defer unload_lang_font_configs(font_configs, allocator = context.allocator)
 	
 	ui_init(&game.ui, font_configs, proc() -> f32 {
-		return game.time.scaled_time
+		return game.time.unscaled_time
 	})
 
 	mouse_init(&game.mouse)

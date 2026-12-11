@@ -1197,6 +1197,8 @@ ui_input :: proc(ui : ^Ui , ev : sapp.Event) {
                 ui.builder.keyboard_input += {.Grave_Accent}
         }
     }
+
+    ui_text_edit_input(ui, ev)
 }
 
 ui_capture_input :: proc(ui: ^Ui) {
@@ -1482,12 +1484,13 @@ ui_push_spinner :: proc(
     btn_width              : f32        = 20,
     label_color            : [4]f32     = 1, 
     mouse_drag_sensitivity : f32        = .1,
+    background_color       : bool       = true,
 ) -> (new_value : f32, changed: bool) {
     rect, _ := ui_push_rect(
         ui,
         anchor = slot.anchor,
         sizing = { slot.size.x, slot.size.y }, 
-        color  = hsv(0, 0, .15),
+        color  = background_color ? hsv(0, 0, .15) : 0,
     )
 
     ui_push_container(ui, rect)

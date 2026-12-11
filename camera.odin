@@ -177,8 +177,6 @@ free_camera_input :: proc(free_cam: ^Free_Camera, ev : sapp.Event) {
 }
 
 free_camera_update :: proc(free_cam: ^Free_Camera, ctx: Game_Context, dt: f32) {
-    if dt == 0 do return
-
     camera := ctx.camera
     if free_cam.mode == .Perspective {
         if (ctx.mouse.state[.Right] == .Pressed || ctx.mouse.state[.Right] == .Down) {
