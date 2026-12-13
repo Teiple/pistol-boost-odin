@@ -12,7 +12,8 @@ GAME_VERSION         :: "0.0.0"
 GAME_STARTUP_SCENE   :: 
 	// Scene_Editor{}
 	// Scene_Main_Menu{}
-	Scene_Gameplay{}
+	// Scene_Gameplay{}
+	Scene_Preview_Particle{}
 
 Game :: struct {
 	viewport   : Viewport,

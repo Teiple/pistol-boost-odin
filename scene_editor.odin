@@ -24,11 +24,6 @@ MAP_SAVE_JSON_OPT : json.Marshal_Options : {
     pretty         = false,
 }
 
-Range :: struct {
-    offset : u32,
-    length : u32,
-}
-
 Editor_Map_Save :: struct {
     free_cam  : Free_Camera,
     selection : struct {

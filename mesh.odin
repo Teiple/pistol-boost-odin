@@ -3,6 +3,7 @@ package main
 import "core:slice"
 import sg "thirdparty/sokol-odin/sokol/gfx"
 
+// NOTE: this must match attribute declartion on renderer's pipeline
 Vertex :: struct {
 	position : [3]f32,
 	color    : [4]f32,
@@ -22,7 +23,7 @@ Mesh :: struct {
 mesh_create_from_data :: proc(data : Mesh_Data) -> (mesh : Mesh)  {
     vertices := data.vertices
     indices  := data.indices
-    
+
     mesh.bindings.vertex_buffers[0] = sg.make_buffer({
 		data = { ptr = raw_data(vertices), size = cast(uint)slice.size(vertices)}
 	})

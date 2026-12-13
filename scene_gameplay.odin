@@ -9,15 +9,16 @@ Scene_Init :: struct {
 }
 
 Scene_Gameplay :: struct {
-    meshes        : [dynamic]Mesh,
-    physics       : Physics,
-    follow_camera : Follow_Camera,
-    init          : Scene_Init,
-    menu_stack    : Menu_Stack,
-    player        : Player,
-    arena         : Arena,
-    bullets       : [dynamic]Bullet,
-    debug_control : Debug_Control,
+    meshes          : [dynamic]Mesh,
+    physics         : Physics,
+    follow_camera   : Follow_Camera,
+    init            : Scene_Init,
+    menu_stack      : Menu_Stack,
+    player          : Player,
+    arena           : Arena,
+    bullets         : [dynamic]Bullet,
+    debug_control   : Debug_Control,
+    particle_system : Particle_System,
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
@@ -39,8 +40,12 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         camera_init_default(ctx.camera)
 
         debug_control_init(&scene.debug_control, ctx)
+    
+        particle_system_init(&scene.particle_system)
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
+        particle_system_destroy(&scene.particle_system)
+
         arena_destroy(&scene.arena)
         
         player_destroy(&scene.player)
@@ -64,6 +69,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     update_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, dt : f32) {        
         physics_update_3d(&scene.physics, dt)
 
+        // Player
         if fired, fire_mode := player_update_3d(
             &scene.player,
             ctx = {
@@ -97,6 +103,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             } 
         }
 
+        // Camera
         follow_camera_update_3d(
             follow_cam = &scene.follow_camera,
             camera     = ctx.camera,
@@ -107,13 +114,20 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             dt = dt,
         )
 
+        // Bullets
         bullet_group_update_3d(&scene.bullets, &scene.physics, dt)
+        
+        // Particle
+        particle_system_update(&scene.particle_system, dt)
+
+        // Debug
         debug_control_update(&scene.debug_control, ctx, dt)
     },
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
         player_draw_3d(&scene.player, &scene.physics, renderer)
         bullet_group_draw_3d(scene.bullets[:])
+        particle_system_draw(&scene.particle_system, renderer)
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
         // Open pause menu

@@ -4,8 +4,6 @@ import "core:math"
 import "core:fmt"
 import ins "base:intrinsics"
 
-
-
 Menu :: union {
     Main_Menu,
     Pause_Menu,

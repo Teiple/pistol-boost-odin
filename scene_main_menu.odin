@@ -3,6 +3,7 @@ package main
 Main_Menu_Item_Id :: enum u8 {
     New_Game,
     Editor,
+    Preview_Particle,
     Settings,
     Archivements,
     About,
@@ -11,10 +12,12 @@ Main_Menu_Item_Id :: enum u8 {
 @(rodata)
 main_menu_items := [Main_Menu_Item_Id]Menu_Item{
     .New_Game     = { id = "main_menu:new_game",     term = .New_Game },
-    .Editor       = { id = "main_menu:editor",       term = {"Editor", .English} },
     .Settings     = { id = "main_menu:settings",     term = .Settings },
     .About        = { id = "main_menu:about",        term = .About },
     .Archivements = { id = "main_menu:archivements", term = .Archivements },
+    
+    .Editor = { id = "main_menu:editor", term = "Dev:Editor" },
+    .Preview_Particle = { id = "main_menu:preview_particle", term = "Dev:Preview Particle" },
 }
 
 Main_Menu :: struct {
@@ -34,10 +37,12 @@ MAIN_MENU_CALLBACKS : Menu_Callbacks(^Main_Menu) : {
                 game_request_switch_scene(Scene_Gameplay{
                     init = { selected_level = 1 },
                 })
-            case .Editor:
-                game_request_switch_scene(Scene_Editor{})
             case .Settings:
                 res.next_menu = Settings_Menu{}
+            case .Editor:
+                game_request_switch_scene(Scene_Editor{})
+            case .Preview_Particle:
+                game_request_switch_scene(Scene_Preview_Particle{})
         }
         
         if menu_helper_back_button(

@@ -64,7 +64,7 @@ bullet_group_spawn_or_hit :: proc(
 
     append(bullets, {
         life_time = 5,
-        length    = .2,
+        length    = .5,
         position  = position,
         direction = direction,
         speed     = speed,
@@ -112,7 +112,7 @@ bullet_group_draw_3d :: proc(bullets : []Bullet) {
         points := quad_points
         for &p in points {
             p    += { .5, 0, 0 }
-            p    *= { bullet.length, .05, .1 }
+            p    *= { bullet.length, .2, .1 }
             p.xy  = rotate_vector_2d(p.xy, angle)
             p    += bullet.position
         }
@@ -124,9 +124,9 @@ bullet_group_draw_3d :: proc(bullets : []Bullet) {
         )
 
         debug_draw_push_quad(
-            draw   = debug_draw_current(),
-            points = points,
-            color  = hsv(300)
+            draw    = debug_draw_current(),
+            points  = points,
+            color   = hsv(300),
         )
     }
 }

@@ -1,0 +1,47 @@
+package main
+
+import sapp "thirdparty/sokol-odin/sokol/app"
+import "core:fmt"
+
+Scene_Preview_Particle :: struct {
+    free_cam        : Free_Camera,
+    particle_system : Particle_System,
+}
+
+SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
+    init = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
+        free_camera_init_default(&scene.free_cam, ctx.viewport)
+        particle_system_init(&scene.particle_system)
+    },
+    destroy = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
+        particle_system_destroy(&scene.particle_system)
+    },
+    update_ui = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
+    },
+    update_3d = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context, dt : f32) {
+        debug_draw_push_grid(
+            draw       = debug_draw_current(),
+            unit       = 1,
+            size       = 50,
+            axis_color = hsv(145, .8, .5), 
+            sub_color  = hsv(0, 0, .2), 
+            planes     = editor_get_grid_axis(ctx),
+        )
+        free_camera_update(&scene.free_cam, ctx, dt)
+        if ctx.mouse.state[.Left] == .Pressed {
+            particle_system_emit_particles(&scene.particle_system, {0, 0, 0}, 5)
+        }
+        particle_system_update(&scene.particle_system, dt)
+    },
+    input_ui  = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context, ev : sapp.Event) {
+        if ev.type == .KEY_DOWN && ev.key_code == .ESCAPE {
+            game_request_switch_scene(Scene_Main_Menu{})
+        }
+    },
+    input_3d  = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context, ev : sapp.Event) {
+        free_camera_input(&scene.free_cam, ev)
+    },
+    draw_3d  = proc(scene: ^Scene_Preview_Particle, ctx : Game_Context, renderer: ^Renderer) {
+        particle_system_draw(&scene.particle_system, renderer)
+    },
+}

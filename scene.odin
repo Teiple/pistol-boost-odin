@@ -8,6 +8,8 @@ Scene :: union #no_nil {
 	Scene_Main_Menu,
 	Scene_Gameplay,
 	Scene_Editor,
+	Scene_Preview_Particle,
+	// more scenes will be registered here 
 }
 
 Game_Context :: struct {
@@ -60,6 +62,9 @@ scene_get_callbacks :: proc(scene : ^Scene) -> Scene_Callbacks_Any {
 			return convert_cbs(&s, SCENE_MAIN_MENU_CALLBACKS)
 		case Scene_Editor:
 			return convert_cbs(&s, SCENE_EDITOR_CALLBACKS)
+		case Scene_Preview_Particle:
+			return convert_cbs(&s, SCENE_PREVIEW_PARTICLE_CALLBACKS)
+		// assign callbacks when a new scene arrived
 	}
 	panic("Unreachable")
 }

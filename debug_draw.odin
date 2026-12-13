@@ -2,20 +2,10 @@ package main
 
 import "core:math/linalg"
 import "core:slice"
+import "core:fmt"
 import "core:math"
 import "core:image/png"
 import sg "thirdparty/sokol-odin/sokol/gfx"
-
-debug_draw : ^Debug_Draw
-
-Texture :: enum u8 {
-    Bullet,
-}
-
-@(rodata)
-texture_files : [Texture][]byte = {
-    .Bullet = #load("assets/textures/bullet.png")
-}
 
 Debug_Draw_Mode :: enum u8{
     // Must order this way, solid then wire on top
@@ -41,9 +31,6 @@ Debug_Draw_Mode_Resource :: struct {
 }
 
 Debug_Draw :: struct {
-    texture_views  : [Texture]sg.View,
-    texture_images : [Texture]sg.Image,
-    
     modes          : [Debug_Draw_Mode]Debug_Draw_Mode_Resource,
     shared_view    : sg.View,
     shared_sampler : sg.Sampler,
@@ -61,7 +48,7 @@ debug_draw_init :: proc(draw : ^Debug_Draw, allocator := context.allocator) {
             case .Triangles:
                 mode.pipeline = .Unlit_Triangles
 
-                mode.current_ibuf_cap = 1024
+                mode.current_ibuf_cap = 1024 * 2
                 mode.current_vbuf_cap = 1024
                 
                 mode.vertices  = make([dynamic]Vertex, len = 0, cap = mode.current_vbuf_cap, allocator = allocator)
@@ -84,7 +71,7 @@ debug_draw_init :: proc(draw : ^Debug_Draw, allocator := context.allocator) {
             case .Lines:
                 mode.pipeline = .Unlit_Lines
 
-                mode.current_ibuf_cap = 1024
+                mode.current_ibuf_cap = 1024 * 2
                 mode.current_vbuf_cap = 1024
                 
                 mode.vertices  = make([dynamic]Vertex, len = 0, cap = mode.current_vbuf_cap, allocator = allocator)
@@ -107,7 +94,7 @@ debug_draw_init :: proc(draw : ^Debug_Draw, allocator := context.allocator) {
             case .Triangles_Overlay:
                 mode.pipeline = .Unlit_Triangles_Overlay
 
-                mode.current_ibuf_cap = 1024
+                mode.current_ibuf_cap = 1024 * 2
                 mode.current_vbuf_cap = 1024
                 
                 mode.vertices  = make([dynamic]Vertex, len = 0, cap = mode.current_vbuf_cap, allocator = allocator)
@@ -130,7 +117,7 @@ debug_draw_init :: proc(draw : ^Debug_Draw, allocator := context.allocator) {
             case .Lines_Overlay:      
                 mode.pipeline = .Unlit_Lines_Overlay
 
-                mode.current_ibuf_cap = 1024
+                mode.current_ibuf_cap = 1024 * 2
                 mode.current_vbuf_cap = 1024
                 
                 mode.vertices  = make([dynamic]Vertex, len = 0, cap = mode.current_vbuf_cap, allocator = allocator)
@@ -153,7 +140,7 @@ debug_draw_init :: proc(draw : ^Debug_Draw, allocator := context.allocator) {
             case .Grid_Triangles:
                 mode.pipeline = .Unlit_Grid_Triangles
 
-                mode.current_ibuf_cap = 1024
+                mode.current_ibuf_cap = 1024 * 2
                 mode.current_vbuf_cap = 1024
                 
                 mode.vertices  = make([dynamic]Vertex, len = 0, cap = mode.current_vbuf_cap, allocator = allocator)
@@ -175,33 +162,6 @@ debug_draw_init :: proc(draw : ^Debug_Draw, allocator := context.allocator) {
                 mode.bindings.samplers[0] = draw.shared_sampler
         }
     }
-
-    // Load textures
-    for _, texture in draw.texture_images {
-        img, err := png.load(texture_files[texture], {.alpha_add_if_missing}, allocator = allocator)
-        assert(err == nil)
-        defer png.destroy(img)
-
-        draw.texture_images[texture] = sg.make_image({
-            width  = cast(i32)img.width,
-            height = cast(i32)img.height,
-            data   = {
-                mip_levels = {
-                    0 = {
-                        ptr  = raw_data(img.pixels[:]),
-                        size = cast(uint)slice.size(img.pixels[:]),
-                    }
-                }
-            }
-        })
-        draw.texture_views[texture] = sg.make_view({
-            texture = {
-                image = draw.texture_images[texture]
-            }
-        }) 
-    }
-
-    debug_draw = draw
 }
 
 debug_draw_destroy :: proc(draw : ^Debug_Draw) {
@@ -232,16 +192,18 @@ debug_draw_end :: proc(draw : ^Debug_Draw, renderer : ^Renderer, debug_grid_size
     assert(draw.active)
     defer draw.active = false
     
-    for &mode in draw.modes {
-        // Nothing to draw, if draw with buffer size sokol will panic (only in debug build)
+    for &mode, m in draw.modes {
+        // Nothing to draw, if draw with zero buffer size sokol will panic (only in debug build)
         if len(mode.indices) == 0 || len(mode.vertices) == 0 {
             continue
         }
-
+ 
         if uint(len(mode.indices)) > mode.current_ibuf_cap {
+            fmt.eprintfln("Too many indices! %v vs. %v", len(mode.indices), mode.current_ibuf_cap)
             panic("Exceed ibuf cap!")
         }
         if uint(len(mode.vertices)) > mode.current_vbuf_cap {
+            fmt.eprintfln("Too many vertices! %v vs. %v", len(mode.vertices), mode.current_vbuf_cap)
             panic("Exceed vbuf cap!")
         }
 
@@ -262,7 +224,15 @@ debug_draw_end :: proc(draw : ^Debug_Draw, renderer : ^Renderer, debug_grid_size
             }
         })
 
-        renderer_draw_bindings(renderer, mode.bindings, len(mode.indices), mode.pipeline, grid_size = debug_grid_size)
+        renderer_draw_bindings(
+            renderer    = renderer,
+            bindings    = mode.bindings,
+            index_count = len(mode.indices),
+            pipeline    = mode.pipeline,
+            pip_vars    = {
+                grid_size = debug_grid_size
+            }
+        )
     }
 }
 
@@ -713,8 +683,8 @@ debug_draw_push_grid :: proc(
         { position = {         0,          0,  half_size}, color = axis_color},
         { position = {-half_size,          0,          0}, color = axis_color},
         { position = { half_size,          0,          0}, color = axis_color},
-        { position = {         0, -half_size,         0},  color = axis_color },
-        { position = {         0,  half_size,         0},  color = axis_color },
+        { position = {         0, -half_size,          0},  color = axis_color },
+        { position = {         0,  half_size,          0},  color = axis_color },
     )
     append(indices, vert_index, vert_index + 1, vert_index + 2, vert_index + 3, vert_index + 4, vert_index + 5)
     

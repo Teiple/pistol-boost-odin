@@ -18,7 +18,7 @@
 	[
 		{
 			"name": "odin run",
-			"cmd": ["odin", "run", "$project_path", "-out:main.bin", "-o:none", "-thread-count:2", "-linker:lld", "-show-timings"],
+			"cmd": ["odin", "run", "$project_path", "-out:main.bin", "-o:none", "-thread-count:3", "-linker:lld", "-show-timings"],
 			"working_dir": "$project_path",
 			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
 		},
