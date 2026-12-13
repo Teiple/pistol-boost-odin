@@ -8,7 +8,6 @@ import "core:image/png"
 
 Pipeline_Vars :: struct {
 	grid_size : f32, // used for Unlit_Grid_Triangles
-	texture   : Texture_Id,
 }
 
 Pipeline_Type :: enum u8 {
@@ -28,11 +27,13 @@ Pipeline_Resource :: struct {
 
 Texture_Id :: enum u8 {
     Bullet,
+    Glow,
 }
 
 @(rodata)
 texture_files : [Texture_Id][]byte = {
-    .Bullet = #load("assets/textures/bullet.png")
+    .Bullet = #load("assets/textures/bullet.png"),
+    .Glow   = #load("assets/textures/glow.png"),
 }
 
 Renderer :: struct {
@@ -258,7 +259,7 @@ renderer_init :: proc(renderer : ^Renderer, allocator := context.allocator) {
 				cull_mode   = .BACK,
 				depth       = {
 					pixel_format  = .DEPTH,
-					write_enabled = true,
+					write_enabled = false,
 					compare       = .LESS_EQUAL
 				},
 				colors      = {
@@ -323,6 +324,12 @@ renderer_destroy :: proc(renderer : ^Renderer) {
 
 	// destroy shared resources, seems like the right place
 	sg.destroy_image(sg_placeholder_image)
+	for img in renderer.texture_images {
+		sg.destroy_image(img)
+	}
+	for view in renderer.texture_views {
+		sg.destroy_view(view)
+	}
 }
 
 renderer_draw_mesh :: proc(
@@ -392,12 +399,17 @@ renderer_calculate_mvp :: proc(renderer : ^Renderer) -> matrix[4,4]f32 {
 	return camera_view_projection_matrix(renderer.camera, renderer.viewport)
 }
 
+renderer_get_texture_view :: proc(renderer : ^Renderer, texture : Texture_Id) -> sg.View {
+	return renderer.texture_views[texture]
+}
+
 renderer_draw_bindings :: proc(
-	renderer    : ^Renderer,
-	bindings    : sg.Bindings,
-	index_count : int, 
-	pipeline    : Pipeline_Type,
-	pip_vars    : Pipeline_Vars = {},
+	renderer       : ^Renderer,
+	bindings       : sg.Bindings,
+	index_count    : int, 
+	pipeline       : Pipeline_Type,
+	instance_count : int = 1,
+	pip_vars       : Pipeline_Vars = {},
 ) {
 	sg.apply_pipeline(renderer.pip_resources[pipeline].pipeline)
 	// TODO: calculate once
@@ -426,5 +438,5 @@ renderer_draw_bindings :: proc(
 	}
 
 	sg.apply_bindings(bindings)
-	sg.draw(0, index_count, 1)
+	sg.draw(0, index_count, instance_count)
 }

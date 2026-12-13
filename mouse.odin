@@ -29,7 +29,9 @@ mouse_init :: proc(mouse : ^Mouse_Input) {
     // we implement our virtual mouse since sokol does not ultilize
     // platform specific window manager's mouse constraints to make confined
     // mouse mode as oppose to, for example, Godot
-    sapp.lock_mouse(true)
+    when !ODIN_DEBUG { // Usually when debug I want to use raddbg, which for some reason didn't break the mouse capture for some reason so I couldn't click anything on the raddgb
+        sapp.lock_mouse(true)
+    }
 }
 
 mouse_input :: proc(mouse : ^Mouse_Input, vp : ^Viewport, ev : sapp.Event) {

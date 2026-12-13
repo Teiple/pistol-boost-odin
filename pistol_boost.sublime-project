@@ -18,7 +18,7 @@
 	[
 		{
 			"name": "odin run",
-			"cmd": ["odin", "run", "$project_path", "-out:main.bin", "-o:none", "-thread-count:3", "-linker:lld", "-show-timings"],
+			"cmd": ["odin", "run", "$project_path", "-out:main.bin", "-o:none", "-thread-count:3", "-linker:mold", "-show-timings"],
 			"working_dir": "$project_path",
 			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
 		},
@@ -39,7 +39,13 @@
 			"cmd": ["./build_shaders.sh"],
 			"working_dir": "$project_path/shaders",
 			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
-		}
+		},
+		{
+			"name": "odin debug with raddbg",
+			"shell_cmd": "odin build \"$project_path\" -out:main.bin -o:none -debug -thread-count:3 -linker:mold -show-timings && raddbg main.bin",
+			"working_dir": "$project_path",
+			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
+		},
 	],
 	"settings":
 	{
