@@ -3,9 +3,11 @@ package main
 import "core:math/rand"
 import "core:slice"
 import "core:fmt"
+import "core:math/linalg"
+import "core:math"
 import sg "thirdparty/sokol-odin/sokol/gfx"
 
-MAX_PARTICLES :: 1000
+MAX_PARTICLES         :: 1000
 
 Particle_Texture_Id :: enum u8 {
 	Glow,
@@ -26,7 +28,19 @@ Particle_System :: struct {
 }
 
 Particle_Effect :: struct {
-	// emitter : []Particle_Emitter,
+	emitters : []Particle_Emitter,
+}
+
+// All ranges are inclusive at both ends
+Particle_Emitter :: struct {
+	direction    : [3]f32,
+	color        : [4]f32,
+	burst_rate   : [2]i32,
+	size         : [2]f32,
+	speed        : [2]f32,
+	life_time    : [2]f32,
+	spread_angle : f32,
+	gravity      : f32,
 }
 
 Particle :: struct {
@@ -42,6 +56,50 @@ Particle_Gpu_Instance :: struct {
 	color  : [4]f32,
 	center : [3]f32,
 	size   : f32,
+}
+
+particle_system_rand_range_float :: proc(range: [2]f32) -> f32 {
+	if range.x == range.y do return range.x
+	return rand.float32_range(range.x, range.y)
+}
+
+particle_system_rand_range_int :: proc(range: [2]i32) -> i32 {
+	if range.x == range.y do return range.x
+	return rand.int32_range(range.x, range.y + 1)
+}
+
+particle_system_effect_play :: proc(ps : ^Particle_System, effect : Particle_Effect, position : [3]f32) {
+	for e in effect.emitters {
+		particle_system_emitter_play(ps, e, position)
+	}
+}
+
+particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : Particle_Emitter, position : [3]f32){
+	forward := emitter.direction
+	up_ref  := abs(forward.y) < 0.99 ? [3]f32{0, 1, 0} : [3]f32{1, 0, 0}
+	right   := linalg.normalize(linalg.cross(up_ref, forward))
+	up      := linalg.cross(forward, right)
+	
+	cos_max := math.cos(math.to_radians(emitter.spread_angle))
+	
+	for i in 0..<particle_system_rand_range_int(emitter.burst_rate) {
+		cos_theta  := rand.float32_range(cos_max, 1.0)
+	    sin_theta  := math.sqrt(1.0 - cos_theta * cos_theta)
+	    phi        := rand.float32_range(0, math.TAU)
+	    
+	    spread_direction := right   * (math.cos(phi) * sin_theta) +
+	                        up      * (math.sin(phi) * sin_theta) +
+	                        forward * cos_theta
+
+		append(&ps.particles, Particle {
+			velocity  = spread_direction * particle_system_rand_range_float(emitter.speed), 
+			position  = position,
+			size      = particle_system_rand_range_float(emitter.size),
+			color     = emitter.color,
+			life_time = particle_system_rand_range_float(emitter.life_time),
+			texture   = .Glow,
+		})
+	}
 }
 
 particle_system_init :: proc(ps : ^Particle_System) {
@@ -96,19 +154,6 @@ particle_system_update :: proc(ps : ^Particle_System, dt : f32) {
 		if p.life_time < 0 {
 			unordered_remove(&ps.particles, i)
 		}
-	}
-}
-
-particle_system_emit_particles :: proc(ps : ^Particle_System, position : [3]f32, count : int) {
-	for i in 0..<count {
-		append(&ps.particles, {
-			velocity  = { rand.float32_range(-5, 5), 5, rand.float32_range(-5, 5)}, 
-			position  = position,
-			size      = rand.float32_range(.1, .2),
-			color     = hsv(rand.float32_range(0, 360)),
-			life_time = 1,
-			texture   = .Glow,
-		})
 	}
 }
 

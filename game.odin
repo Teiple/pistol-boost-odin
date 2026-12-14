@@ -123,7 +123,6 @@ game_update :: proc(unscaled_dt : f32) {
 	if cbs.draw_3d   != nil do cbs.draw_3d(&game.scene, ctx, &game.renderer)
 	if cbs.end_frame != nil do cbs.end_frame(&game.scene, ctx)
 	
-	// Grid size only used by editor for now
 	debug_draw_end(&game.debug_draw, &game.renderer, game.settings.editor.grid_size)
 	ui_end(&game.ui, &game.viewport)
 	

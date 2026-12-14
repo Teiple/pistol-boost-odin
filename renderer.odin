@@ -267,7 +267,6 @@ renderer_init :: proc(renderer : ^Renderer, allocator := context.allocator) {
 		                pixel_format = .RGBA8, // must specify since Windows and stuff
 		                blend = {
 		                    enabled = true,
-		                    // standard color overlay i guess
 		                    src_factor_rgb   = .SRC_ALPHA,
 		                    dst_factor_rgb   = .ONE_MINUS_SRC_ALPHA,
 		                    src_factor_alpha = .ONE,

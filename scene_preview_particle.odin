@@ -29,7 +29,18 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
         )
         free_camera_update(&scene.free_cam, ctx, dt)
         if ctx.mouse.state[.Left] == .Pressed {
-            particle_system_emit_particles(&scene.particle_system, {0, 0, 0}, 5)
+            particle_system_effect_play(&scene.particle_system, Particle_Effect {
+                emitters = []Particle_Emitter{{
+                    direction    = { 0, 1, 0 },
+                    color        = hsv(300),
+                    burst_rate   = 10,
+                    size         = {.1, .3},
+                    gravity      = -10,
+                    life_time    = {.5, 1},
+                    speed        = { 3, 5},
+                    spread_angle = 5, 
+                }}
+            }, {0, 0, 0})
         }
         particle_system_update(&scene.particle_system, dt)
     },
