@@ -251,9 +251,10 @@ renderer_init :: proc(renderer : ^Renderer, allocator := context.allocator) {
 						// in vertex buffer
 						shaders.ATTR_particle_ab_corner = { format = .FLOAT2, buffer_index = 0},
 						// in instance buffer
-						shaders.ATTR_particle_ab_color  = { format = .FLOAT4, buffer_index = 1},
-						shaders.ATTR_particle_ab_center = { format = .FLOAT3, buffer_index = 1},
-						shaders.ATTR_particle_ab_size   = { format = .FLOAT , buffer_index = 1},
+						shaders.ATTR_particle_ab_color       = { format = .FLOAT4, buffer_index = 1},
+						shaders.ATTR_particle_ab_center      = { format = .FLOAT3, buffer_index = 1},
+						shaders.ATTR_particle_ab_size        = { format = .FLOAT , buffer_index = 1},
+						shaders.ATTR_particle_ab_strech_size = { format = .FLOAT   , buffer_index = 1},
 					}
 				},
 				cull_mode   = .BACK,

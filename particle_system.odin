@@ -41,21 +41,25 @@ Particle_Emitter :: struct {
 	life_time    : [2]f32,
 	spread_angle : f32,
 	gravity      : f32,
+	strech_size  : f32,
 }
 
 Particle :: struct {
-	color     : [4]f32,
-	velocity  : [3]f32,
-	position  : [3]f32,
-	size      : f32,
-	life_time : f32,
-	texture   : Particle_Texture_Id, // TODO: generalize to material -> texture
+	color       : [4]f32,
+	velocity    : [3]f32,
+	position    : [3]f32,
+	size        : f32,
+	life_time   : f32,
+	strech_size : f32,
+	texture     : Particle_Texture_Id, // TODO: generalize to material -> texture
 }
 
 Particle_Gpu_Instance :: struct {
-	color  : [4]f32,
-	center : [3]f32,
-	size   : f32,
+	color       : [4]f32,
+	center      : [3]f32,
+	velocity    : [3]f32,
+	size        : f32,
+	strech_size : f32,
 }
 
 particle_system_rand_range_float :: proc(range: [2]f32) -> f32 {
@@ -92,12 +96,13 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : Particle_E
 	                        forward * cos_theta
 
 		append(&ps.particles, Particle {
-			velocity  = spread_direction * particle_system_rand_range_float(emitter.speed), 
-			position  = position,
-			size      = particle_system_rand_range_float(emitter.size),
-			color     = emitter.color,
-			life_time = particle_system_rand_range_float(emitter.life_time),
-			texture   = .Glow,
+			velocity    = spread_direction * particle_system_rand_range_float(emitter.speed), 
+			position    = position,
+			size        = particle_system_rand_range_float(emitter.size),
+			color       = emitter.color,
+			life_time   = particle_system_rand_range_float(emitter.life_time),
+			texture     = .Glow,
+			strech_size = emitter.strech_size,
 		})
 	}
 }
@@ -183,9 +188,10 @@ particle_system_draw :: proc(ps : ^Particle_System, renderer : ^Renderer) {
 	write_indices := offsets // a value copy, we need offsets for batch later
 	for &p in ps.particles {
 		ps.particle_gpu_instances[write_indices[p.texture]] = Particle_Gpu_Instance {
-			center = p.position,
-			color  = p.color,
-			size   = p.size,
+			center      = p.position,
+			color       = p.color,
+			size        = p.size,
+			strech_size = p.strech_size,
 		}
 		// reuse offsets array as counter
 		write_indices[p.texture] += 1

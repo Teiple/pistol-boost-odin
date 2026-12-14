@@ -7,6 +7,7 @@ layout(binding=0) uniform particle_ab_vs_params {
     mat4 mvp;
     vec3 cam_right;
     vec3 cam_up;
+    vec3 cam_forward;
 };
 
 // goes into vertex buffer
@@ -15,14 +16,30 @@ in vec2  corner;
 // goes into instance buffer
 in vec4  color;
 in vec3  center;
+in vec3  velocity;
 in float size;
+in float strech_size;
 
 out vec4 v_color;
 out vec2 v_uv;
 
 void main() {
+    vec3  axis_x, axis_y;
+    float size_y;
+    if (strech_size != 0) {
+        vec3  axis_y = normalize(velocity);
+        vec3  axis_x = cross(-cam_forward, axis_y);
+        float len_x  = length(axis_x);
+        // safe normalization
+        axis_x = (len_x > 1e-4) ? (axis_x / len_x) : cam_right;
+        size_y = size * length(velocity) * strech_size;
+    } else {
+        axis_x = cam_right;
+        axis_y = cam_up;
+    }
+
     // corner range -.5 -> .5
-    vec3 world  = center + cam_right * (corner.x * size) + cam_up * (corner.y * size);
+    vec3 world  = center + axis_x * (corner.x * size) + axis_y * (corner.y * size_y);
     gl_Position = mvp * vec4(world, 1);
     
     v_color = color;
