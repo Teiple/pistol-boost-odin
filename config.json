@@ -2,7 +2,7 @@
 	"graphics": {
 		"resolution": "Resolution_1366x768",
 		"fullscreen": false,
-		"gamma": 1.0000001
+		"gamma": 0.9999999
 	},
 	"controls": {
 		"horizontal_sensitivity": 3,

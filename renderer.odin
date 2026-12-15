@@ -253,8 +253,9 @@ renderer_init :: proc(renderer : ^Renderer, allocator := context.allocator) {
 						// in instance buffer
 						shaders.ATTR_particle_ab_color       = { format = .FLOAT4, buffer_index = 1},
 						shaders.ATTR_particle_ab_center      = { format = .FLOAT3, buffer_index = 1},
+						shaders.ATTR_particle_ab_velocity    = { format = .FLOAT3, buffer_index = 1},
 						shaders.ATTR_particle_ab_size        = { format = .FLOAT , buffer_index = 1},
-						shaders.ATTR_particle_ab_strech_size = { format = .FLOAT   , buffer_index = 1},
+						shaders.ATTR_particle_ab_strech_size = { format = .FLOAT , buffer_index = 1},
 					}
 				},
 				cull_mode   = .BACK,
@@ -423,11 +424,12 @@ renderer_draw_bindings :: proc(
 		sg.apply_uniforms(0, {ptr = &params, size = size_of(params)})
 	case .Particle_Alpha_Blend:
 		// TODO: calculate once
-		cam_right, cam_up, _ := camera_basis(renderer.camera, renderer.viewport)
+		cam_right, cam_up, cam_forward := camera_basis(renderer.camera, renderer.viewport)
 		params : shaders.Particle_Ab_Vs_Params = {
-			mvp       = mvp,
-			cam_right = cam_right,
-			cam_up    = cam_up,
+			mvp         = mvp,
+			cam_right   = cam_right,
+			cam_up      = cam_up,
+			cam_forward = cam_forward,
 		}
 		sg.apply_uniforms(0, {ptr = &params, size = size_of(params)})
 	case:

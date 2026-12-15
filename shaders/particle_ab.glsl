@@ -36,6 +36,7 @@ void main() {
     } else {
         axis_x = cam_right;
         axis_y = cam_up;
+        size_y = size;
     }
 
     // corner range -.5 -> .5
