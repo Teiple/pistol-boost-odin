@@ -320,7 +320,7 @@ SCENE_EDITOR_CALLBACKS : Scene_Callbacks(^Scene_Editor) : {
                 element = {1, 0},
                 parent  = {1, 0},
                 offset = { (show_inspector ? -INSPECTOR_WIDTH : 0) - 16, 0}
-            } 
+            }
         )
 
         // Save/Dirty marker

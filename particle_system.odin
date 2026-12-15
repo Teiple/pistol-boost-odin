@@ -7,7 +7,8 @@ import "core:math/linalg"
 import "core:math"
 import sg "thirdparty/sokol-odin/sokol/gfx"
 
-MAX_PARTICLES         :: 1000
+MAX_PARTICLES :: 1000
+MAX_EMITTERS  :: 100
 
 Particle_Texture_Id :: enum u8 {
 	Glow,
@@ -19,9 +20,9 @@ particle_texture_ids := [Particle_Texture_Id]Texture_Id {
 }
 
 Particle_System :: struct {
-	particles : [dynamic; MAX_PARTICLES]Particle,
 	particle_gpu_instances : [dynamic; MAX_PARTICLES]Particle_Gpu_Instance,
-	
+	particle_effects       : [dynamic]Particle_Effect,
+
 	bindings : sg.Bindings,
 	sampler  : sg.Sampler,
 	view     : sg.View,
@@ -33,15 +34,25 @@ Particle_Effect :: struct {
 
 // All ranges are inclusive at both ends
 Particle_Emitter :: struct {
-	direction    : [3]f32,
-	color        : [4]f32,
-	burst_rate   : [2]i32,
-	size         : [2]f32,
-	speed        : [2]f32,
-	life_time    : [2]f32,
-	spread_angle : f32,
-	gravity      : f32,
-	strech_size  : f32,
+	config : struct {
+		direction     : [3]f32,
+		color         : [4]f32,
+		burst_rate    : [2]i32,
+		emission_rate : [2]f32,
+		size          : [2]f32,
+		speed         : [2]f32,
+		life_time     : [2]f32,
+		spread_angle  : f32,
+		gravity       : f32,
+		strech_size   : f32,
+		time_scale    : f32,
+		duration      : f32,
+		looping       : bool,		
+	},
+
+	particles    : [dynamic]Particle,
+	
+	remaining_time : f32,
 }
 
 Particle :: struct {
@@ -72,21 +83,21 @@ particle_system_rand_range_int :: proc(range: [2]i32) -> i32 {
 	return rand.int32_range(range.x, range.y + 1)
 }
 
-particle_system_effect_play :: proc(ps : ^Particle_System, effect : Particle_Effect, position : [3]f32) {
-	for e in effect.emitters {
-		particle_system_emitter_play(ps, e, position)
+particle_system_effect_play :: proc(ps : ^Particle_System, effect : ^Particle_Effect, position : [3]f32) {
+	for &emitter in effect.emitters {
+		particle_system_emitter_play(ps, &emitter, position)
 	}
 }
 
-particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : Particle_Emitter, position : [3]f32){
-	forward := emitter.direction
+particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_Emitter, position : [3]f32){
+	forward := emitter.config.direction
 	up_ref  := abs(forward.y) < 0.99 ? [3]f32{0, 1, 0} : [3]f32{1, 0, 0}
 	right   := linalg.normalize(linalg.cross(up_ref, forward))
 	up      := linalg.cross(forward, right)
 	
-	cos_max := math.cos(math.to_radians(emitter.spread_angle))
+	cos_max := math.cos(math.to_radians(emitter.config.spread_angle))
 	
-	for i in 0..<particle_system_rand_range_int(emitter.burst_rate) {
+	for i in 0..<particle_system_rand_range_int(emitter.config.burst_rate) {
 		cos_theta  := rand.float32_range(cos_max, 1.0)
 	    sin_theta  := math.sqrt(1.0 - cos_theta * cos_theta)
 	    phi        := rand.float32_range(0, math.TAU)
@@ -95,14 +106,14 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : Particle_E
 	                        up      * (math.sin(phi) * sin_theta) +
 	                        forward * cos_theta
 
-		append(&ps.particles, Particle {
-			velocity    = spread_direction * particle_system_rand_range_float(emitter.speed), 
+		append(&emitter.particles, Particle {
+			velocity    = spread_direction * particle_system_rand_range_float(emitter.config.speed), 
 			position    = position,
-			size        = particle_system_rand_range_float(emitter.size),
-			color       = emitter.color,
-			life_time   = particle_system_rand_range_float(emitter.life_time),
+			size        = particle_system_rand_range_float(emitter.config.size),
+			color       = emitter.config.color,
+			life_time   = particle_system_rand_range_float(emitter.config.life_time),
 			texture     = .Glow,
-			strech_size = emitter.strech_size,
+			strech_size = emitter.config.strech_size,
 		})
 	}
 }
@@ -150,15 +161,18 @@ particle_system_destroy :: proc(ps : ^Particle_System) {
 
 particle_system_update :: proc(ps : ^Particle_System, dt : f32) {
 	gravity :: 10
-
-	// update life time
-	#reverse for &p, i in ps.particles {
-		p.velocity  -= {0, gravity * dt, 0}
-		p.position  += p.velocity * dt
-		p.life_time -= dt
-		if p.life_time < 0 {
-			unordered_remove(&ps.particles, i)
-		}
+	
+	for effect in ps.particle_effects {
+		for &emitter in effect.emitters  {
+			#reverse for &p, i in emitter.particles {
+				p.velocity  -= {0, gravity * dt, 0}
+				p.position  += p.velocity * dt
+				p.life_time -= dt
+				if p.life_time < 0 {
+					unordered_remove(&emitter.particles, i)
+				}
+			}		
+		}	
 	}
 }
 
