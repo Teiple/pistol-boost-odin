@@ -14,7 +14,7 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
         free_camera_init_default(&scene.free_cam, ctx.viewport)
         particle_system_init(&scene.particle_system)
 
-        scene.particle_effect = particle_system_push_effects(&scene.particle_system, {
+        scene.particle_effect = particle_system_push_effect(&scene.particle_system, {
             emitters = particle_system_push_emitters(&scene.particle_system, {
                 config = {
                     direction    = { 0, 1, 0 },

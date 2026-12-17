@@ -140,8 +140,8 @@ particle_system_push_emitters :: proc(ps : ^Particle_System, emitters : ..Partic
 	return range
 }
 
-particle_system_push_effects :: proc(ps : ^Particle_System, effects : ..Particle_Effect) -> int {
-	append(&ps.particle_effects, ..effects)
+particle_system_push_effect :: proc(ps : ^Particle_System, effect : Particle_Effect) -> int {
+	append(&ps.particle_effects, effect)
 	return len(ps.particle_effects) - 1
 }
 
