@@ -6,7 +6,7 @@ import "core:fmt"
 Scene_Preview_Particle :: struct {
     free_cam        : Free_Camera,
     particle_system : Particle_System,
-    particle_effect : Particle_Effect,
+    particle_effect : int,
 }
 
 SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
@@ -14,20 +14,20 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
         free_camera_init_default(&scene.free_cam, ctx.viewport)
         particle_system_init(&scene.particle_system)
 
-        particle_effect := Particle_Effect {
-            emitters = []Particle_Emitter{{
+        scene.particle_effect = particle_system_push_effects(&scene.particle_system, {
+            emitters = particle_system_push_emitters(&scene.particle_system, {
                 config = {
                     direction    = { 0, 1, 0 },
                     color        = hsv(300),
                     burst_rate   = 10,
                     size         = {.1, .3},
-                    gravity      = -10,
+                    gravity      = 10,
                     life_time    = {.5, 1},
                     speed        = { 3, 5},
                     spread_angle = 5, 
                 }
-            }}
-        }
+            })
+        })
     },
     destroy = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
         particle_system_destroy(&scene.particle_system)
@@ -54,7 +54,7 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
         )
         free_camera_update(&scene.free_cam, ctx, dt)
         if ctx.mouse.state[.Left] == .Pressed {
-            particle_system_effect_play(&scene.particle_system, &scene.particle_effect, {0, 0, 0})
+            particle_system_effect_play(&scene.particle_system, scene.particle_effect, {0, 0, 0})
         }
         particle_system_update(&scene.particle_system, dt)
     },

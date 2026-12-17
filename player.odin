@@ -268,6 +268,7 @@ player_draw_3d :: proc(player: ^Player, physics : ^Physics, renderer : ^Renderer
 	    	half_size = hb.size * .5,
 	    	position  = body_pos + linalg.mul(body_rot, hb.position),
 	    	rotation  = body_rot * hb.rotation,
+	    	color     = hsv(200),
 	    )
     }
 }

@@ -410,6 +410,7 @@ renderer_draw_bindings :: proc(
 	index_count    : int, 
 	pipeline       : Pipeline_Type,
 	instance_count : int = 1,
+	draw_offset    : int = 0,
 	pip_vars       : Pipeline_Vars = {},
 ) {
 	sg.apply_pipeline(renderer.pip_resources[pipeline].pipeline)
@@ -440,5 +441,5 @@ renderer_draw_bindings :: proc(
 	}
 
 	sg.apply_bindings(bindings)
-	sg.draw(0, index_count, instance_count)
+	sg.draw(draw_offset, index_count, instance_count)
 }

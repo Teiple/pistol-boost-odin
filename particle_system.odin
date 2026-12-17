@@ -8,7 +8,12 @@ import "core:math"
 import sg "thirdparty/sokol-odin/sokol/gfx"
 
 MAX_PARTICLES :: 1000
-MAX_EMITTERS  :: 100
+MAX_EMITTERS  :: 1000
+
+Particle_System_Range :: struct {
+	offset : int,
+	count  : int,
+}
 
 Particle_Texture_Id :: enum u8 {
 	Glow,
@@ -20,16 +25,25 @@ particle_texture_ids := [Particle_Texture_Id]Texture_Id {
 }
 
 Particle_System :: struct {
-	particle_gpu_instances : [dynamic; MAX_PARTICLES]Particle_Gpu_Instance,
-	particle_effects       : [dynamic]Particle_Effect,
+	particle_effects  : [dynamic]Particle_Effect,
+	particle_emitters : [dynamic]Particle_Emitter,
 
 	bindings : sg.Bindings,
 	sampler  : sg.Sampler,
 	view     : sg.View,
+
+	gpu_instancing : struct {
+		instances : [dynamic; MAX_PARTICLES]Particle_Gpu_Instance,
+		
+		batching : struct { // for particle view bathing 
+			offsets : [Particle_Texture_Id]int,
+			count   : [Particle_Texture_Id]int,
+		}
+	}
 }
 
 Particle_Effect :: struct {
-	emitters : []Particle_Emitter,
+	emitters : Particle_System_Range,
 }
 
 // All ranges are inclusive at both ends
@@ -83,8 +97,9 @@ particle_system_rand_range_int :: proc(range: [2]i32) -> i32 {
 	return rand.int32_range(range.x, range.y + 1)
 }
 
-particle_system_effect_play :: proc(ps : ^Particle_System, effect : ^Particle_Effect, position : [3]f32) {
-	for &emitter in effect.emitters {
+particle_system_effect_play :: proc(ps : ^Particle_System, index : int, position : [3]f32) {
+	effect := &ps.particle_effects[index]
+	for &emitter in ps.particle_emitters[effect.emitters.offset:][:effect.emitters.count] {
 		particle_system_emitter_play(ps, &emitter, position)
 	}
 }
@@ -118,7 +133,22 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_
 	}
 }
 
+particle_system_push_emitters :: proc(ps : ^Particle_System, emitters : ..Particle_Emitter) -> (range : Particle_System_Range) {
+	range.offset = len(ps.particle_emitters)
+	append(&ps.particle_emitters, ..emitters)
+	range.count  = len(ps.particle_emitters) - range.offset
+	return range
+}
+
+particle_system_push_effects :: proc(ps : ^Particle_System, effects : ..Particle_Effect) -> int {
+	append(&ps.particle_effects, ..effects)
+	return len(ps.particle_effects) - 1
+}
+
 particle_system_init :: proc(ps : ^Particle_System) {
+	ps.particle_effects  = make([dynamic]Particle_Effect,  len = 0, cap = 20)
+	ps.particle_emitters = make([dynamic]Particle_Emitter, len = 0, cap = 50)
+
 	// a fixed 4 vertices at unit size
 	quad_vertices := [4][2]f32 {
 		{-.5, -.5}, {-.5, .5}, {.5, .5}, {.5, -.5}
@@ -159,35 +189,25 @@ particle_system_init :: proc(ps : ^Particle_System) {
 particle_system_destroy :: proc(ps : ^Particle_System) {
 }
 
-particle_system_update :: proc(ps : ^Particle_System, dt : f32) {
-	gravity :: 10
-	
+particle_system_update :: proc(ps : ^Particle_System, dt : f32) {	
+	// Counting sort by texure to reduce draw call 
+	count   : [Particle_Texture_Id]int
+	offsets : [Particle_Texture_Id]int
+
+	// Prepare the counting as update the particles
 	for effect in ps.particle_effects {
-		for &emitter in effect.emitters  {
+		for &emitter in ps.particle_emitters[effect.emitters.offset:][:effect.emitters.count] {
 			#reverse for &p, i in emitter.particles {
-				p.velocity  -= {0, gravity * dt, 0}
+				p.velocity  -= {0, emitter.config.gravity * dt, 0}
 				p.position  += p.velocity * dt
 				p.life_time -= dt
 				if p.life_time < 0 {
 					unordered_remove(&emitter.particles, i)
+					continue
 				}
-			}		
+				count[p.texture] += 1
+			}
 		}	
-	}
-}
-
-particle_system_draw :: proc(ps : ^Particle_System, renderer : ^Renderer) {
-	// Nothing to draw, on debug mode sg panics when draw with zero size buffer
-	if len(ps.particles) == 0 do return
-	
-	// a very cool way to use counting sort to sort and batch particle by texture
-	// which will reduce bindings switch
-	// Prepare the ranges on the particle_gpu_instances that we would drop the groups onto
-	count   : [Particle_Texture_Id]int
-	offsets : [Particle_Texture_Id]int
-
-	for &p in ps.particles {
-		count[p.texture] += 1 
 	}
 
 	total := 0
@@ -196,40 +216,61 @@ particle_system_draw :: proc(ps : ^Particle_System, renderer : ^Renderer) {
 		total       += count[id]
 	}
 
-	assert(total > 0)
-	resize(&ps.particle_gpu_instances, length = total)
+	ps.gpu_instancing.batching.offsets = offsets
+	ps.gpu_instancing.batching.count   = count
 
-	write_indices := offsets // a value copy, we need offsets for batch later
-	for &p in ps.particles {
-		ps.particle_gpu_instances[write_indices[p.texture]] = Particle_Gpu_Instance {
-			center      = p.position,
-			color       = p.color,
-			size        = p.size,
-			strech_size = p.strech_size,
+	resize(&ps.gpu_instancing.instances, length = total)
+
+	write_indices := offsets
+	// Write instance data, have to loop through particle again
+	for effect in ps.particle_effects {
+		for &emitter in ps.particle_emitters[effect.emitters.offset:][:effect.emitters.count] {
+			for &p, i in emitter.particles {
+				ps.gpu_instancing.instances[write_indices[p.texture]] = Particle_Gpu_Instance {
+					center      = p.position,
+					color       = p.color,
+					size        = p.size,
+					strech_size = p.strech_size,
+				}
+				write_indices[p.texture] += 1	
+			}
 		}
-		// reuse offsets array as counter
-		write_indices[p.texture] += 1
 	}
+}
 
-	// upload the batched buffer
+particle_system_draw :: proc(ps : ^Particle_System, renderer : ^Renderer) {
+	// Nothing to draw, on debug mode sg panics when draw with zero size buffer
+	if len(ps.gpu_instancing.instances) == 0 do return
+
+	// Upload the instance batched by texture to the GPU 
+	
 	sg.write_buffer_transient({
         dst = { buffer = ps.bindings.vertex_buffers[1] },
         src = { data =
         	{
-        		ptr  = raw_data(&ps.particle_gpu_instances),
-        		size = cast(uint)slice.size(ps.particle_gpu_instances[:])
+        		ptr  = raw_data(&ps.gpu_instancing.instances),
+        		size = cast(uint)slice.size(ps.gpu_instancing.instances[:])
         	}
         },
     })
 
-	for offset, id in offsets {
+	for offset, id in ps.gpu_instancing.batching.offsets {
 		ps.bindings.views[0] = renderer_get_texture_view(renderer, particle_texture_ids[id])
+		ps.bindings.vertex_buffer_offsets[1] = cast(i32)(offset * size_of(Particle_Gpu_Instance))
 		renderer_draw_bindings(
 	    	renderer       = renderer,
 	    	bindings       = ps.bindings,
 	    	index_count    = 6,
 	    	pipeline       = .Particle_Alpha_Blend,
-	    	instance_count = count[id],
+	    	instance_count = ps.gpu_instancing.batching.count[id],
 	    )
+	    // for i in 0..<ps.gpu_instancing.batching.count[id] {
+		//     debug_draw_push_wire_box(
+		//     	draw      = debug_draw_current(),
+		//     	half_size = .1,
+		//     	color     = hsv(120),
+		//     	position  = ps.gpu_instancing.instances[offset + i].center,
+		//     )
+	    // }
 	}
 }

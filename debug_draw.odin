@@ -321,9 +321,9 @@ debug_draw_push_box :: proc(
 debug_draw_push_wire_box :: proc(
     draw      : ^Debug_Draw,
     half_size : [3]f32,
-    position  : [3]f32 = 0,
+    position  : [3]f32,
+    color     : [4]f32,
     rotation  : quaternion128 = 1,
-    color     : [4]f32 = {1, 0, 0, 1},
 ) {
     assert(draw.active)
 
