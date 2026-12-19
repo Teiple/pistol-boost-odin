@@ -10,9 +10,9 @@ import sg "thirdparty/sokol-odin/sokol/gfx"
 MAX_PARTICLES :: 1000
 MAX_EMITTERS  :: 1000
 
-Particle_System_Range :: struct {
+Particle_System_Range :: struct(T: typeid) {
 	offset : int,
-	count  : int,
+	length : int,
 }
 
 Particle_Texture_Id :: enum u8 {
@@ -24,9 +24,17 @@ particle_texture_ids := [Particle_Texture_Id]Texture_Id {
 	.Glow = .Glow,
 }
 
+Gradient_Keyframe :: struct {
+	time  : f32,
+	color : [4]f32,
+}
+
 Particle_System :: struct {
-	particle_effects  : [dynamic]Particle_Effect,
-	particle_emitters : [dynamic]Particle_Emitter,
+	pool : struct {
+		emitters  : [dynamic]Particle_Emitter,
+		effects   : [dynamic]Particle_Effect,
+		gradients : [dynamic]Gradient_Keyframe,
+	},
 
 	bindings : sg.Bindings,
 	sampler  : sg.Sampler,
@@ -43,25 +51,33 @@ Particle_System :: struct {
 }
 
 Particle_Effect :: struct {
-	emitters : Particle_System_Range,
+	emitters  : Particle_System_Range(Particle_Emitter),
+	gradients : Particle_System_Range(Gradient_Keyframe), 
+}
+
+Particle_Emitter_Config_Color :: union {
+	[4]f32,
+	Particle_System_Range(Gradient_Keyframe), 
 }
 
 // All ranges are inclusive at both ends
 Particle_Emitter :: struct {
 	config : struct {
-		direction     : [3]f32,
-		color         : [4]f32,
-		burst_rate    : [2]i32,
-		emission_rate : [2]f32,
-		size          : [2]f32,
-		speed         : [2]f32,
-		life_time     : [2]f32,
-		spread_angle  : f32,
-		gravity       : f32,
-		strech_size   : f32,
-		time_scale    : f32,
-		duration      : f32,
-		looping       : bool,		
+		direction      : [3]f32,
+		
+		color : Particle_Emitter_Config_Color,
+		
+		burst_rate     : [2]i32,
+		emission_rate  : [2]f32,
+		size           : [2]f32,
+		speed          : [2]f32,
+		life_time      : [2]f32,
+		spread_angle   : f32,
+		gravity        : f32,
+		strech_size    : f32,
+		time_scale     : f32,
+		duration       : f32,
+		looping        : bool,		
 	},
 
 	particles    : [dynamic]Particle,
@@ -98,10 +114,32 @@ particle_system_rand_range_int :: proc(range: [2]i32) -> i32 {
 }
 
 particle_system_effect_play :: proc(ps : ^Particle_System, index : int, position : [3]f32) {
-	effect := &ps.particle_effects[index]
-	for &emitter in ps.particle_emitters[effect.emitters.offset:][:effect.emitters.count] {
+	effect := &ps.pool.effects[index]
+	for &emitter in ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length] {
 		particle_system_emitter_play(ps, &emitter, position)
 	}
+}
+
+particle_system_validate_gradient :: proc(gradient : []Gradient_Keyframe) {
+	assert(len(gradient) >= 2)
+	assert(gradient[0].time == 0)
+	assert(gradient[len(gradient) - 1].time == 1)
+	for i in 1..<len(gradient) {
+		assert(gradient[i].time > gradient[i-1].time)
+	}	
+}
+
+particle_system_sample_gradient :: proc(gradient : []Gradient_Keyframe, sample_time : f32) -> [4]f32 {
+	for i in 1..<len(gradient) {
+		if gradient[i].time >= sample_time {
+			return linalg.lerp(
+				gradient[i-1].color,
+				gradient[i  ].color,
+				(sample_time - gradient[i-1].time) / (gradient[i].time - gradient[i-1].time)
+			)
+		}
+	}
+	panic("Unreachable")
 }
 
 particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_Emitter, position : [3]f32){
@@ -111,7 +149,7 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_
 	up      := linalg.cross(forward, right)
 	
 	cos_max := math.cos(math.to_radians(emitter.config.spread_angle))
-	
+
 	for i in 0..<particle_system_rand_range_int(emitter.config.burst_rate) {
 		cos_theta  := rand.float32_range(cos_max, 1.0)
 	    sin_theta  := math.sqrt(1.0 - cos_theta * cos_theta)
@@ -121,11 +159,22 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_
 	                        up      * (math.sin(phi) * sin_theta) +
 	                        forward * cos_theta
 
+	    particle_color : [4]f32
+	    switch variant in emitter.config.color {
+		case [4]f32:
+			particle_color = variant
+		case Particle_System_Range(Gradient_Keyframe):
+			particle_color = particle_system_sample_gradient(
+				ps.pool.gradients[variant.offset:][:variant.length],
+				rand.float32_range(0, 1),
+			)
+		}
+
 		append(&emitter.particles, Particle {
 			velocity    = spread_direction * particle_system_rand_range_float(emitter.config.speed), 
 			position    = position,
 			size        = particle_system_rand_range_float(emitter.config.size),
-			color       = emitter.config.color,
+			color       = particle_color,
 			life_time   = particle_system_rand_range_float(emitter.config.life_time),
 			texture     = .Glow,
 			strech_size = emitter.config.strech_size,
@@ -133,21 +182,29 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_
 	}
 }
 
-particle_system_push_emitters :: proc(ps : ^Particle_System, emitters : ..Particle_Emitter) -> (range : Particle_System_Range) {
-	range.offset = len(ps.particle_emitters)
-	append(&ps.particle_emitters, ..emitters)
-	range.count  = len(ps.particle_emitters) - range.offset
+particle_system_push_emitters :: proc(ps : ^Particle_System, emitters : ..Particle_Emitter) -> (range : Particle_System_Range(Particle_Emitter)) {
+	range.offset = len(ps.pool.emitters)
+	append(&ps.pool.emitters, ..emitters)
+	range.length  = len(ps.pool.emitters) - range.offset
+	return range
+}
+
+particle_system_push_gradient :: proc(ps : ^Particle_System, gradient : ..Gradient_Keyframe) -> (range : Particle_System_Range(Gradient_Keyframe)) {
+	particle_system_validate_gradient(gradient)
+	range.offset = len(ps.pool.gradients)
+	append(&ps.pool.gradients, ..gradient)
+	range.length  = len(ps.pool.gradients) - range.offset
 	return range
 }
 
 particle_system_push_effect :: proc(ps : ^Particle_System, effect : Particle_Effect) -> int {
-	append(&ps.particle_effects, effect)
-	return len(ps.particle_effects) - 1
+	append(&ps.pool.effects, effect)
+	return len(ps.pool.effects) - 1
 }
 
 particle_system_init :: proc(ps : ^Particle_System) {
-	ps.particle_effects  = make([dynamic]Particle_Effect,  len = 0, cap = 20)
-	ps.particle_emitters = make([dynamic]Particle_Emitter, len = 0, cap = 50)
+	ps.pool.effects  = make([dynamic]Particle_Effect,  len = 0, cap = 20)
+	ps.pool.emitters = make([dynamic]Particle_Emitter, len = 0, cap = 50)
 
 	// a fixed 4 vertices at unit size
 	quad_vertices := [4][2]f32 {
@@ -195,8 +252,8 @@ particle_system_update :: proc(ps : ^Particle_System, dt : f32) {
 	offsets : [Particle_Texture_Id]int
 
 	// Prepare the counting as update the particles
-	for effect in ps.particle_effects {
-		for &emitter in ps.particle_emitters[effect.emitters.offset:][:effect.emitters.count] {
+	for effect in ps.pool.effects {
+		for &emitter in ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length] {
 			#reverse for &p, i in emitter.particles {
 				p.velocity  -= {0, emitter.config.gravity * dt, 0}
 				p.position  += p.velocity * dt
@@ -223,8 +280,8 @@ particle_system_update :: proc(ps : ^Particle_System, dt : f32) {
 
 	write_indices := offsets
 	// Write instance data, have to loop through particle again
-	for effect in ps.particle_effects {
-		for &emitter in ps.particle_emitters[effect.emitters.offset:][:effect.emitters.count] {
+	for effect in ps.pool.effects {
+		for &emitter in ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length] {
 			for &p, i in emitter.particles {
 				ps.gpu_instancing.instances[write_indices[p.texture]] = Particle_Gpu_Instance {
 					center      = p.position,

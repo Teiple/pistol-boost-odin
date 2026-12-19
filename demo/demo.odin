@@ -2,6 +2,12 @@ package demo
 
 import "core:fmt"
 
+test :: proc(array: [$N]f32) {
+    fmt.println(N)
+}
+
 main :: proc() {
-    fmt.println("Hello World")
+    test({
+        12, 3, 7, 8
+    })
 }

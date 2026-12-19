@@ -18,12 +18,15 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
             emitters = particle_system_push_emitters(&scene.particle_system, {
                 config = {
                     direction    = { 0, 1, 0 },
-                    color        = hsv(300),
+                    color        = particle_system_push_gradient(&scene.particle_system,
+                        { 0,   hsv(200) },
+                        { 1.0, hsv(300) }
+                    ),
                     burst_rate   = 10,
                     size         = {.1, .3},
                     gravity      = 10,
                     life_time    = {.5, 1},
-                    speed        = { 3, 5},
+                    speed        = { 5, 10},
                     spread_angle = 5, 
                 }
             })
