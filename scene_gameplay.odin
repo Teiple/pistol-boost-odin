@@ -7,6 +7,7 @@ import "core:math"
 Gameplay_Particle_Effect :: enum {
     Muzzle,
     Bullet_Trail_Fade,
+    Hit_Dust,
 }
 
 Scene_Init :: struct {
@@ -52,6 +53,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         scene.effects = {
             .Muzzle            = effects_muzzle(&scene.particle_system),
             .Bullet_Trail_Fade = effects_bullet_trail_fade(&scene.particle_system),
+            .Hit_Dust          = effects_hit_dust(&scene.particle_system)
         }
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
