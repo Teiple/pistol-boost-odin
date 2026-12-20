@@ -18,21 +18,23 @@ in vec4  color;
 in vec3  center;
 in vec3  velocity;
 in float size;
-in float strech_size;
+in float stretch_size;
+in vec2  pivot_offset;
 
 out vec4 v_color;
 out vec2 v_uv;
 
 void main() {
-    vec3  axis_x, axis_y;
-    float size_y;
-    if (strech_size != 0) {
-        vec3  axis_y = normalize(velocity);
-        vec3  axis_x = cross(-cam_forward, axis_y);
-        float len_x  = length(axis_x);
+    vec3  axis_x = vec3(0);
+    vec3  axis_y = vec3(0);
+    float size_y = size;
+
+    if (stretch_size != 0) {
+        axis_y = length(velocity) > 1e-4 ? normalize(velocity) : cam_up;
+        axis_x = cross(-cam_forward, axis_y);
         // safe normalization
-        axis_x = (len_x > 1e-4) ? (axis_x / len_x) : cam_right;
-        size_y = size * length(velocity) * strech_size;
+        axis_x = length(axis_x) > 1e-4 ? normalize(axis_x) : cam_right;
+        size_y = size * stretch_size;
     } else {
         axis_x = cam_right;
         axis_y = cam_up;
@@ -40,7 +42,7 @@ void main() {
     }
 
     // corner range -.5 -> .5
-    vec3 world  = center + axis_x * (corner.x * size) + axis_y * (corner.y * size_y);
+    vec3 world  = center + axis_x * size * (corner.x + pivot_offset.x) + axis_y * size_y * (corner.y + pivot_offset.y);
     gl_Position = mvp * vec4(world, 1);
     
     v_color = color;

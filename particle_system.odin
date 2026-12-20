@@ -10,7 +10,8 @@ import sg "thirdparty/sokol-odin/sokol/gfx"
 MAX_PARTICLES :: 1000
 MAX_EMITTERS  :: 1000
 
-Particle_System_Range :: struct(T: typeid) {
+// Parapoly for type-safety and type hint sake
+Particle_System_Range :: struct($T: typeid) {
 	offset : int,
 	length : int,
 }
@@ -24,10 +25,12 @@ particle_texture_ids := [Particle_Texture_Id]Texture_Id {
 	.Glow = .Glow,
 }
 
-Gradient_Keyframe :: struct {
+Keyframe :: struct($T: typeid) {
 	time  : f32,
-	color : [4]f32,
+	value : T,
 }
+
+Gradient_Keyframe :: Keyframe([4]f32)
 
 Particle_System :: struct {
 	pool : struct {
@@ -60,6 +63,11 @@ Particle_Emitter_Config_Color :: union {
 	Particle_System_Range(Gradient_Keyframe), 
 }
 
+Particle_Emitter_Config_Scale_Over_Lifetime :: union {
+	[4]f32,
+	Particle_System_Range(Gradient_Keyframe), 
+}
+
 // All ranges are inclusive at both ends
 Particle_Emitter :: struct {
 	config : struct {
@@ -69,13 +77,15 @@ Particle_Emitter :: struct {
 		
 		burst_rate     : [2]i32,
 		emission_rate  : [2]f32,
-		size           : [2]f32,
+		size_initial   : [2]f32,
+		size_ramp      : Directional_Ease,
 		speed          : [2]f32,
 		life_time      : [2]f32,
 		spread_angle   : f32,
 		gravity        : f32,
-		strech_size    : f32,
-		time_scale     : f32,
+		stretch_size   : f32,
+		pivot_offset   : [2]f32,
+		time_scale     : Maybe(f32),
 		duration       : f32,
 		looping        : bool,		
 	},
@@ -86,21 +96,24 @@ Particle_Emitter :: struct {
 }
 
 Particle :: struct {
-	color       : [4]f32,
-	velocity    : [3]f32,
-	position    : [3]f32,
-	size        : f32,
-	life_time   : f32,
-	strech_size : f32,
-	texture     : Particle_Texture_Id, // TODO: generalize to material -> texture
+	color             : [4]f32,
+	velocity          : [3]f32,
+	position          : [3]f32,
+	size_initial      : f32,
+	size              : f32,
+	life_time_initial : f32,
+	life_time         : f32,
+	stretch_size      : f32,
+	texture           : Particle_Texture_Id, // TODO: generalize to material -> texture
 }
 
 Particle_Gpu_Instance :: struct {
-	color       : [4]f32,
-	center      : [3]f32,
-	velocity    : [3]f32,
-	size        : f32,
-	strech_size : f32,
+	color        : [4]f32,
+	center       : [3]f32,
+	velocity     : [3]f32,
+	size         : f32,
+	stretch_size : f32,
+	pivot_offset : [2]f32,
 }
 
 particle_system_rand_range_float :: proc(range: [2]f32) -> f32 {
@@ -133,8 +146,8 @@ particle_system_sample_gradient :: proc(gradient : []Gradient_Keyframe, sample_t
 	for i in 1..<len(gradient) {
 		if gradient[i].time >= sample_time {
 			return linalg.lerp(
-				gradient[i-1].color,
-				gradient[i  ].color,
+				gradient[i-1].value,
+				gradient[i  ].value,
 				(sample_time - gradient[i-1].time) / (gradient[i].time - gradient[i-1].time)
 			)
 		}
@@ -170,14 +183,19 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_
 			)
 		}
 
+		size_initial      := particle_system_rand_range_float(emitter.config.size_initial)
+		life_time_initial := particle_system_rand_range_float(emitter.config.life_time)
+
 		append(&emitter.particles, Particle {
-			velocity    = spread_direction * particle_system_rand_range_float(emitter.config.speed), 
-			position    = position,
-			size        = particle_system_rand_range_float(emitter.config.size),
-			color       = particle_color,
-			life_time   = particle_system_rand_range_float(emitter.config.life_time),
-			texture     = .Glow,
-			strech_size = emitter.config.strech_size,
+			velocity          = spread_direction * particle_system_rand_range_float(emitter.config.speed), 
+			position          = position,
+			size_initial      = size_initial,
+			size              = size_initial,
+			color             = particle_color,
+			life_time_initial = life_time_initial,
+			life_time         = life_time_initial,
+			texture           = .Glow,
+			stretch_size      = emitter.config.stretch_size,
 		})
 	}
 }
@@ -244,6 +262,12 @@ particle_system_init :: proc(ps : ^Particle_System) {
 }
 
 particle_system_destroy :: proc(ps : ^Particle_System) {
+	delete(ps.pool.effects)
+	for &emitter in ps.pool.emitters {
+		delete(emitter.particles)	
+	}
+	delete(ps.pool.emitters)
+	delete(ps.pool.gradients)
 }
 
 particle_system_update :: proc(ps : ^Particle_System, dt : f32) {	
@@ -254,13 +278,18 @@ particle_system_update :: proc(ps : ^Particle_System, dt : f32) {
 	// Prepare the counting as update the particles
 	for effect in ps.pool.effects {
 		for &emitter in ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length] {
+			time_scale := emitter.config.time_scale.? or_else 1
+			scaled_dt  := time_scale * dt
 			#reverse for &p, i in emitter.particles {
-				p.velocity  -= {0, emitter.config.gravity * dt, 0}
-				p.position  += p.velocity * dt
-				p.life_time -= dt
+				p.velocity  -= {0, emitter.config.gravity * scaled_dt, 0}
+				p.position  += p.velocity * scaled_dt
+				p.life_time -= scaled_dt
 				if p.life_time < 0 {
 					unordered_remove(&emitter.particles, i)
 					continue
+				}
+				if emitter.config.size_ramp != nil {
+					p.size = ease_sample(emitter.config.size_ramp, 1 - p.life_time / p.life_time_initial, p.size_initial)
 				}
 				count[p.texture] += 1
 			}
@@ -284,10 +313,12 @@ particle_system_update :: proc(ps : ^Particle_System, dt : f32) {
 		for &emitter in ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length] {
 			for &p, i in emitter.particles {
 				ps.gpu_instancing.instances[write_indices[p.texture]] = Particle_Gpu_Instance {
-					center      = p.position,
-					color       = p.color,
-					size        = p.size,
-					strech_size = p.strech_size,
+					center       = p.position,
+					color        = p.color,
+					size         = p.size,
+					stretch_size = p.stretch_size,
+					velocity     = p.velocity,
+					pivot_offset = emitter.config.pivot_offset,
 				}
 				write_indices[p.texture] += 1	
 			}

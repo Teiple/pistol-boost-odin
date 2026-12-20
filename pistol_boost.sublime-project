@@ -23,6 +23,12 @@
 			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
 		},
 		{
+			"name": "odin run debug",
+			"cmd": ["odin", "run", "$project_path", "-debug", "-out:main.bin", "-o:none", "-thread-count:3", "-linker:mold", "-show-timings"],
+			"working_dir": "$project_path",
+			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
+		},
+		{
 			"name": "odin check",
 			"cmd": ["odin", "check", "$project_path"],
 			"working_dir": "$project_path",

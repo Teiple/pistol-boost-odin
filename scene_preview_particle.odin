@@ -23,11 +23,14 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
                         { 1.0, hsv(300) }
                     ),
                     burst_rate   = 10,
-                    size         = {.1, .3},
+                    size_initial = {.1, .3},
+                    size_ramp    = .Reversed_Out_Cubic,
                     gravity      = 10,
-                    life_time    = {.5, 1},
+                    life_time    = {1, 2},
                     speed        = { 5, 10},
-                    spread_angle = 5, 
+                    spread_angle = 45, 
+                    // stretch_size = 2,
+                    pivot_offset = {0, .5},
                 }
             })
         })

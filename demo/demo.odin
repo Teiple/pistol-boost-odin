@@ -2,12 +2,10 @@ package demo
 
 import "core:fmt"
 
-test :: proc(array: [$N]f32) {
-    fmt.println(N)
+Struct :: struct(typeid) {
+    hello : f32
 }
 
 main :: proc() {
-    test({
-        12, 3, 7, 8
-    })
+    
 }
