@@ -1107,21 +1107,39 @@ ui_draw :: proc(ui : ^Ui, viewport : ^Viewport) {
     clear(&ui.builder.scissor_stack)
     append(&ui.builder.scissor_stack, {0, 0, viewport.base_size.x, viewport.base_size.y})
 
-    for command in ui.builder.commands {
-        switch cmd in command {
+    for i := 0; i < len(ui.builder.commands); {
+        switch cmd in ui.builder.commands[i] {
             case Ui_Paint_Cmd:
                 ui.bindings.views[0] = cmd.view
+                
+                batch_count := 0
+                num_indices := 0 
+                
+                // TODO: This can barely batch anything because usually
+                // texts and rects are intertwine, as in a list of label buttons
+                for k := i; k < len(ui.builder.commands); k += 1 {
+                    batchable_cmd := ui.builder.commands[k].(Ui_Paint_Cmd) or_break
+                    if batchable_cmd.view != cmd.view do break  
+                    
+                    num_indices += batchable_cmd.num_indices
+                    batch_count += 1
+                }
+
                 sg.apply_bindings(ui.bindings)
-                sg.draw(cmd.start_index, cmd.num_indices, 1)
+                sg.draw(cmd.start_index, num_indices, 1)
+
+                i += batch_count
             case Ui_Scissor_Push_Cmd:
                 append(&ui.builder.scissor_stack, cmd.rect)
                 sg.apply_scissor_rectf(expand_values(cmd.rect), origin_top_left = true)
+                i += 1
             case Ui_Scissor_Pop_Cmd:
                 pop(&ui.builder.scissor_stack)
                 sg.apply_scissor_rectf(
                     expand_values(ui_current_scissor_rect(ui)),
                     origin_top_left = true,
                 )
+                i += 1
         } 
     }
 

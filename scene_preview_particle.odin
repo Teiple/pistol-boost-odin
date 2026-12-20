@@ -14,26 +14,7 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
         free_camera_init_default(&scene.free_cam, ctx.viewport)
         particle_system_init(&scene.particle_system)
 
-        scene.particle_effect = particle_system_push_effect(&scene.particle_system, {
-            emitters = particle_system_push_emitters(&scene.particle_system, {
-                config = {
-                    direction    = { 0, 1, 0 },
-                    color        = particle_system_push_gradient(&scene.particle_system,
-                        { 0,   hsv(200) },
-                        { 1.0, hsv(300) }
-                    ),
-                    burst_rate   = 10,
-                    size_initial = {.1, .3},
-                    size_ramp    = .Reversed_Out_Cubic,
-                    gravity      = 10,
-                    life_time    = {1, 2},
-                    speed        = { 5, 10},
-                    spread_angle = 45, 
-                    // stretch_size = 2,
-                    pivot_offset = {0, .5},
-                }
-            })
-        })
+        scene.particle_effect = effects_muzzle(&scene.particle_system)
     },
     destroy = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
         particle_system_destroy(&scene.particle_system)

@@ -11,9 +11,9 @@ VIEWPORT_BASE_HEIGHT :: 540
 GAME_VERSION         :: "0.0.0"
 GAME_STARTUP_SCENE   :: 
 	// Scene_Editor{}
-	// Scene_Main_Menu{}
+	Scene_Main_Menu{}
 	// Scene_Gameplay{}
-	Scene_Preview_Particle{}
+	// Scene_Preview_Particle{}
 
 Game :: struct {
 	viewport   : Viewport,

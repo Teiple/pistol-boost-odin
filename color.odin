@@ -26,3 +26,9 @@ hsv :: proc(h: f32, s: f32 = 1.0, v : f32 = 1.0, a : f32 = 1.0) -> [4]f32 {
     
     return rgba
 }
+
+WHITE       : [4]f32 : {1, 1, 1, 1}  
+BLACK       : [4]f32 : {0, 0, 0, 1}
+
+WHITE_TRANSPARENT : [4]f32 : {0, 0, 0, 0}
+BLACK_TRANSPARENT : [4]f32 : {0, 0, 0, 0}

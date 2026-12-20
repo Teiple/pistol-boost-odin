@@ -4,6 +4,11 @@ import sapp "thirdparty/sokol-odin/sokol/app"
 import "core:math/rand"
 import "core:math"
 
+Gameplay_Particle_Effect :: enum {
+    Muzzle,
+    Bullet_Trail_Fade,
+}
+
 Scene_Init :: struct {
     selected_level : int,
 }
@@ -19,6 +24,7 @@ Scene_Gameplay :: struct {
     bullets         : [dynamic]Bullet,
     debug_control   : Debug_Control,
     particle_system : Particle_System,
+    effects         : [Gameplay_Particle_Effect]int,
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
@@ -42,6 +48,11 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         debug_control_init(&scene.debug_control, ctx)
     
         particle_system_init(&scene.particle_system)
+    
+        scene.effects = {
+            .Muzzle            = effects_muzzle(&scene.particle_system),
+            .Bullet_Trail_Fade = effects_bullet_trail_fade(&scene.particle_system),
+        }
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         particle_system_destroy(&scene.particle_system)
@@ -70,7 +81,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         physics_update_3d(&scene.physics, dt)
 
         // Player
-        if fired, fire_mode := player_update_3d(
+        fired, fire_mode := player_update_3d(
             &scene.player,
             ctx = {
                 camera   = ctx.camera,
@@ -85,37 +96,64 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                 locked = scene.debug_control.free_cam_enabled || ui_input_captured(ctx.ui) ,
             },
             dt  = dt,
-        ); fired {
-            fire_pos, fire_dir := player_get_fire_point(&scene.player)
-            muzzle_hit_res     := player_check_collision_at_muzzle(&scene.player, &scene.physics)
+        )
+        
+        fire_position, fire_rotation, fire_direction := player_get_fire_point(&scene.player)
+
+        // Player: Update muzzle effect transform
+        {
+            pos, rot, _ := player_get_interpolated_fire_point(&scene.player, &scene.physics)
+            particle_system_effect_update_transform(
+                ps        = &scene.particle_system,
+                index     = scene.effects[.Muzzle],
+                position  = pos,
+                rotation  = rot,
+            )
+        }
+
+        if fired {
+            muzzle_hit_res := player_check_collision_at_muzzle(&scene.player, &scene.physics)
 
             bullet_count := fire_mode == .Secondary ? 4 : 1
             spread_angle := fire_mode == .Secondary ? math.to_radians_f32(10) : 0 
-            speed        := fire_mode == .Secondary ?  f32(5) : f32(8) 
+            speed        := fire_mode == .Secondary ?  f32(100) : f32(80) 
             for _ in 0..<bullet_count {
-                fire_dir.xy = rotate_vector_2d(fire_dir.xy, rand.float32_range(-spread_angle, spread_angle))
-                bullet_group_spawn_or_hit(&scene.bullets,
-                    position  = fire_pos,
-                    direction = fire_dir,
+                fire_direction.xy = rotate_vector_2d(fire_direction.xy, rand.float32_range(-spread_angle, spread_angle))
+                bullet_group_spawn_or_hit(
+                    bullets   = &scene.bullets,
+                    position  = fire_position,
+                    direction = fire_direction,
                     speed     = speed,
                     hit_res   = muzzle_hit_res,
                 )
             } 
+            particle_system_effect_play(
+                ps    = &scene.particle_system,
+                index = scene.effects[.Muzzle],
+            )
         }
 
         // Camera
         follow_camera_update_3d(
             follow_cam = &scene.follow_camera,
             camera     = ctx.camera,
-            target_pos = player_get_interpolated_position(
-                &scene.player,
-                &scene.physics,
-            ),
-            dt = dt,
+            target_pos = player_get_interpolated_position(&scene.player, &scene.physics),
+            dt         = dt,
         )
 
         // Bullets
-        bullet_group_update_3d(&scene.bullets, &scene.physics, dt)
+        bullet_group_update_3d(
+            bullets      = &scene.bullets,
+            physics      = &scene.physics,
+            bullet_trail = {
+                particle_system = &scene.particle_system,
+                fade_effect     = {
+                    effect_index  = scene.effects[.Bullet_Trail_Fade],
+                    emitter_index = 0, 
+                }
+            },
+            dt = dt
+        )
         
         // Particle
         particle_system_update(&scene.particle_system, dt)
@@ -126,7 +164,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
         player_draw_3d(&scene.player, &scene.physics, renderer)
-        bullet_group_draw_3d(scene.bullets[:])
+        // bullet_group_draw(scene.bullets[:], &scene.particle_system)
         particle_system_draw(&scene.particle_system, renderer)
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {

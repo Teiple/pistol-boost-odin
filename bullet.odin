@@ -9,9 +9,9 @@ Bullet :: struct {
     position  : [3]f32,
     direction : [3]f32,
     life_time : f32,
-    speed     : f32,
-    length    : f32,
     config_id : Bullet_Config_Id,
+    speed     : f32,    
+    traveled_distance : f32,
 }
 
 Bullet_Config_Id :: distinct u16
@@ -64,7 +64,6 @@ bullet_group_spawn_or_hit :: proc(
 
     append(bullets, {
         life_time = 5,
-        length    = .5,
         position  = position,
         direction = direction,
         speed     = speed,
@@ -78,55 +77,77 @@ bullet_get_hit_query_filter :: proc() -> b3.QueryFilter {
     )
 }
 
-bullet_group_update_3d :: proc(bullets : ^[dynamic]Bullet, physics : ^Physics, dt : f32) {
+bullet_group_update_3d :: proc(
+    bullets                    : ^[dynamic]Bullet,
+    physics                    : ^Physics,
+
+    bullet_trail : struct {
+        particle_system : ^Particle_System,
+        fade_effect : struct {
+            effect_index  : int,
+            emitter_index : int,
+        }
+    },
+
+    dt : f32,
+) {
     query_filter := bullet_get_hit_query_filter()
 
     #reverse for &bullet, i in bullets  {
-        prev_position    := bullet.position
-        bullet.position  += bullet.speed * bullet.direction * dt 
+        prev_position             := bullet.position
+        bullet.position           += bullet.speed * bullet.direction * dt 
+        bullet.traveled_distance  += bullet.speed * dt 
         bullet.life_time -= dt
 
         if bullet.life_time < 0 {
             unordered_remove(bullets, i)
+            continue
         }
 
-        if res := b3.World_CastRayClosest(
+        bullet_width      :: .08
+        bullet_color_hue  :: 54
+        max_bullet_length :: 2 
+        @(static, rodata)
+        inversed_bullet_width : f32 = 1 / bullet_width
+
+        if res : b3.RayResult = b3.World_CastRayClosest(
             worldId     = physics.world,
             origin      = prev_position,
-            translation = (bullet.position + bullet.direction * bullet.length) - prev_position,
+            translation = bullet.position - prev_position,
             filter      = query_filter,
         ); res.hit {
+            bullet.traveled_distance -= (1 - res.fraction) * bullet.speed * dt
+
+            particle_system_effect_emit_particle(
+                ps            = bullet_trail.particle_system,
+                effect_index  = bullet_trail.fade_effect.effect_index, 
+                emitter_index = bullet_trail.fade_effect.emitter_index, 
+                particle      = Particle {
+                    color_initial = hsv(bullet_color_hue),
+                    stretch_size  = min(bullet.traveled_distance, max_bullet_length) * inversed_bullet_width,
+                    pivot_offset  = {0, -.5},
+                    position      = res.point,
+                    size_initial  = bullet_width,
+                    texture       = .Bullet,
+                    velocity      = bullet.direction * 0.001, // required for stretched billboard to work. why do I re-do Unity querk here?
+                },
+                opts = {
+                    recalculate_life_time = true,
+                },
+            )
+
             unordered_remove(bullets, i)
-        }
-    }
-}
-
-bullet_group_draw_3d :: proc(bullets : []Bullet) {
-    quad_points : [4][3]f32 : {
-        {-.5, -.5, 0}, {-.5, .5, 0}, {.5, .5, 0}, {.5, -.5, 0}
-    }
-
-    for &bullet in bullets {
-        angle := math.atan2(bullet.direction.y, bullet.direction.x)
-
-        points := quad_points
-        for &p in points {
-            p    += { .5, 0, 0 }
-            p    *= { bullet.length, .2, .1 }
-            p.xy  = rotate_vector_2d(p.xy, angle)
-            p    += bullet.position
+            continue
         }
 
-        debug_draw_push_marker(
-            draw     = debug_draw_current(),
-            position = bullet.position,
-            color    = hsv(120),
-        )
-
-        debug_draw_push_quad(
-            draw    = debug_draw_current(),
-            points  = points,
-            color   = hsv(300),
-        )
+        particle_system_push_immediate_particle(bullet_trail.particle_system, Particle {
+            color         = hsv(bullet_color_hue),
+            velocity      = bullet.direction * bullet.speed,
+            stretch_size  = min(bullet.traveled_distance, max_bullet_length) * inversed_bullet_width,
+            pivot_offset  = {0, -.5},
+            position      = bullet.position,
+            size          = bullet_width,
+            texture       = .Bullet,
+        })
     }
 }

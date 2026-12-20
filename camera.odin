@@ -138,7 +138,7 @@ free_camera_init_default :: proc(free_cam: ^Free_Camera, viewport : ^Viewport) {
         mode_perspective = {
             yaw      = math.PI,
             pitch    = 0,
-            position = { 0, 2, 10 },
+            position = { 1, 2, 5 },
             look_speed = .005,
         },
         mode_orthogonal  = {

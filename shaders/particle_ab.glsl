@@ -30,10 +30,10 @@ void main() {
     float size_y = size;
 
     if (stretch_size != 0) {
-        axis_y = length(velocity) > 1e-4 ? normalize(velocity) : cam_up;
+        axis_y = dot(velocity, velocity) > 1e-8 ? normalize(velocity) : cam_up;
         axis_x = cross(-cam_forward, axis_y);
         // safe normalization
-        axis_x = length(axis_x) > 1e-4 ? normalize(axis_x) : cam_right;
+        axis_x = dot(axis_x, axis_x)     > 1e-8 ? normalize(axis_x) : cam_right;
         size_y = size * stretch_size;
     } else {
         axis_x = cam_right;

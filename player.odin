@@ -191,13 +191,13 @@ player_update_3d :: proc(
 }
 
 player_check_collision_at_muzzle :: proc(player : ^Player, physics : ^Physics) -> b3.RayResult {
-	position, right  := player_get_fire_point(player)
+	position, _, right  := player_get_fire_point(player)
 	safe_inner_point := position - right * .05
-	debug_draw_push_marker(
+	/*debug_draw_push_marker(
 		draw     = debug_draw_current(),
 		position = safe_inner_point,
 		color    = hsv(200),
-	)
+	)*/
 	return b3.World_CastRayClosest(
 		worldId     = physics.world,
 		origin      = safe_inner_point,
@@ -258,7 +258,7 @@ player_draw_3d :: proc(player: ^Player, physics : ^Physics, renderer : ^Renderer
 
     renderer_draw_model(renderer, player.model, final_mat)
 
-    pos, right := player_get_fire_point(player)
+    /*pos, right := player_get_fire_point(player)
     debug_draw_push_marker(draw = debug_draw_current(), position = pos, color = hsv(120))
 
     body_pos, body_rot := expand_values(b3.Body_GetTransform(player.body))
@@ -270,7 +270,11 @@ player_draw_3d :: proc(player: ^Player, physics : ^Physics, renderer : ^Renderer
 	    	rotation  = body_rot * hb.rotation,
 	    	color     = hsv(200),
 	    )
-    }
+    }*/
+}
+
+player_get_interpolated_transform :: proc(player: ^Player, physics : ^Physics) -> (position : [3]f32, rotation : quaternion128) {
+	return physics_get_interpolated_transform(physics, player.visual_interpolation_index)
 }
 
 player_get_interpolated_position :: proc(player: ^Player, physics : ^Physics) -> (position : [3]f32) {
@@ -278,9 +282,16 @@ player_get_interpolated_position :: proc(player: ^Player, physics : ^Physics) ->
 	return
 }
 
-player_get_fire_point :: proc(player: ^Player) -> (position : [3]f32, direction : [3]f32) {
+player_get_fire_point :: proc(player: ^Player) -> (position : [3]f32, rotation : quaternion128, direction : [3]f32) {
 	pos, quat  := expand_values(b3.Body_GetTransform(player.body))	
-	right := linalg.mul(quat, [3]f32{1, .1, 0}) // <- muzzle offset + rotation
-	pos   += right * .15
-	return pos, right
+	pos   += linalg.mul(quat, [3]f32{.15, .005, 0})
+	right := linalg.mul(quat, [3]f32{1, 0, 0})
+	return pos, quat, right
+}
+
+player_get_interpolated_fire_point :: proc(player: ^Player, physics : ^Physics) -> (position : [3]f32, rotation : quaternion128, direction : [3]f32) {
+	pos, quat := player_get_interpolated_transform(player, physics)
+	pos   += linalg.mul(quat, [3]f32{.15, .005, 0})
+	right := linalg.mul(quat, [3]f32{1, 0, 0})
+	return pos, quat, right
 }

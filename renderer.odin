@@ -28,12 +28,14 @@ Pipeline_Resource :: struct {
 Texture_Id :: enum u8 {
     Bullet,
     Glow,
+    Spike,
 }
 
 @(rodata)
 texture_files : [Texture_Id][]byte = {
     .Bullet = #load("assets/textures/bullet.png"),
     .Glow   = #load("assets/textures/glow.png"),
+    .Spike  = #load("assets/textures/spike.png"),
 }
 
 Renderer :: struct {
@@ -249,7 +251,7 @@ renderer_init :: proc(renderer : ^Renderer, allocator := context.allocator) {
 					},
 					attrs   = {
 						// in vertex buffer
-						shaders.ATTR_particle_ab_corner = { format = .FLOAT2, buffer_index = 0},
+						shaders.ATTR_particle_ab_corner       = { format = .FLOAT2, buffer_index = 0},
 						// in instance buffer
 						shaders.ATTR_particle_ab_color        = { format = .FLOAT4, buffer_index = 1},
 						shaders.ATTR_particle_ab_center       = { format = .FLOAT3, buffer_index = 1},

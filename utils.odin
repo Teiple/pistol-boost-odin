@@ -27,8 +27,10 @@ euler_degrees_to_quat :: proc(angles: [3]f32) -> quaternion128 {
 }
 
 rotate_vector_2d :: proc(v: [2]f32, angle : f32) -> [2]f32 {
+	cos := math.cos(angle)
+    sin := math.sin(angle)
 	return {
-		v.x * math.cos(angle) - v.y * math.sin(angle),
-		v.x * math.sin(angle) + v.y * math.cos(angle),
+		v.x * cos - v.y * sin,
+		v.x * sin + v.y * cos,
 	}
 }
