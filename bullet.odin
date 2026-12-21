@@ -81,12 +81,13 @@ bullet_group_update_3d :: proc(
     bullets                    : ^[dynamic]Bullet,
     physics                    : ^Physics,
 
-    bullet_trail : struct {
+    effects : struct {
         particle_system : ^Particle_System,
         fade_effect : struct {
             effect_index  : int,
             emitter_index : int,
-        }
+        },
+        hit_effect_index : int,
     },
 
     dt : f32,
@@ -119,9 +120,9 @@ bullet_group_update_3d :: proc(
             bullet.traveled_distance -= (1 - res.fraction) * bullet.speed * dt
 
             particle_system_effect_emit_particle(
-                ps            = bullet_trail.particle_system,
-                effect_index  = bullet_trail.fade_effect.effect_index, 
-                emitter_index = bullet_trail.fade_effect.emitter_index, 
+                ps            = effects.particle_system,
+                effect_index  = effects.fade_effect.effect_index, 
+                emitter_index = effects.fade_effect.emitter_index, 
                 particle      = Particle {
                     color_initial = hsv(bullet_color_hue),
                     stretch_size  = min(bullet.traveled_distance, max_bullet_length) * inversed_bullet_width,
@@ -136,11 +137,13 @@ bullet_group_update_3d :: proc(
                 },
             )
 
+            particle_system_effect_play(effects.particle_system, effects.hit_effect_index, position = res.point, direction = res.normal)
+
             unordered_remove(bullets, i)
             continue
         }
 
-        particle_system_push_immediate_particle(bullet_trail.particle_system, Particle {
+        particle_system_push_immediate_particle(effects.particle_system, Particle {
             color         = hsv(bullet_color_hue),
             velocity      = bullet.direction * bullet.speed,
             stretch_size  = min(bullet.traveled_distance, max_bullet_length) * inversed_bullet_width,

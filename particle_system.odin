@@ -137,9 +137,12 @@ particle_system_rand_range_int :: proc(range: [2]i32) -> i32 {
 	return rand.int32_range(range.x, range.y + 1)
 }
 
-particle_system_effect_play :: proc(ps : ^Particle_System, index : int, position : [3]f32 = 0) {
+particle_system_effect_play :: proc(ps : ^Particle_System, index : int, position : [3]f32 = 0, direction : [3]f32 = 0) {
 	effect := &ps.pool.effects[index]
 	for &emitter in ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length] {
+		if direction != 0 {
+			emitter.config.direction = direction
+		}
 		particle_system_emitter_play(ps, &emitter, position)
 	}
 }

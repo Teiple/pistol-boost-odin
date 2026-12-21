@@ -11,7 +11,10 @@
 			"path": "/home/hongphuc/odin-lang/odin/base",
 		},
 		{
-			"path": "/home/hongphuc/odin-lang/odin/core"
+			"path": "/home/hongphuc/odin-lang/odin/core",
+		},
+		{
+			"path": "/Users/hongphuc/odin-2026-12/vendor/box3d"
 		},
 	],
 	"build_systems":

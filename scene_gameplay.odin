@@ -145,14 +145,15 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
 
         // Bullets
         bullet_group_update_3d(
-            bullets      = &scene.bullets,
-            physics      = &scene.physics,
-            bullet_trail = {
+            bullets = &scene.bullets,
+            physics = &scene.physics,
+            effects = {
                 particle_system = &scene.particle_system,
                 fade_effect     = {
                     effect_index  = scene.effects[.Bullet_Trail_Fade],
                     emitter_index = 0, 
-                }
+                },
+                hit_effect_index  = scene.effects[.Hit_Dust],
             },
             dt = dt
         )
