@@ -29,6 +29,7 @@ Scene_Gameplay :: struct {
     debug_control   : Debug_Control,
     particle_system : Particle_System,
     effects         : [Gameplay_Particle_Effect]int,
+    test_turret     : Turret,
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
@@ -58,8 +59,12 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             .Bullet_Trail_Fade = effects_bullet_trail_fade(&scene.particle_system),
             .Hit_Dust          = effects_hit_dust(&scene.particle_system)
         }
+
+        turret_init(&scene.test_turret)
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
+        turret_destroy(&scene.test_turret)
+
         particle_system_destroy(&scene.particle_system)
 
         arena_destroy(&scene.arena)
@@ -172,6 +177,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         player_draw_3d(&scene.player, &scene.physics, renderer)
         // bullet_group_draw(scene.bullets[:], &scene.particle_system)
         particle_system_draw(&scene.particle_system, renderer)
+        turret_draw(&scene.test_turret, renderer)
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
         // Open pause menu
