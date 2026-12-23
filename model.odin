@@ -421,3 +421,13 @@ model_play_animation :: proc(model : ^Model, play : ^Model_Animation_Play, anima
 	}
 	panic("Cannot found animation!")
 }
+
+model_update_bone_by_name :: proc(model :^Model, bone_name : string, local_position : [3]f32, local_rotation : quaternion128) {
+	for &bone in model.bones {
+		if bone.name == bone_name {
+			bone.local_position = local_position
+			bone.local_rotation = local_rotation
+			break
+		}
+	}
+}
