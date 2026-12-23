@@ -2,6 +2,7 @@ package main
 
 import "core:strings"
 import "core:math"
+import "core:fmt"
 import "core:math/linalg"
 import "base:runtime"
 import "core:image/png"
@@ -20,7 +21,8 @@ Model_Vertex :: struct {
 Model_Bone :: struct {
 	model_matrix   : matrix[4,4]f32,
 	local_rotation : quaternion128,
-	local_position : [3]f32, 
+	local_position : [3]f32,
+	name           : string, 
 	parent         : int,
 }
 
@@ -98,6 +100,7 @@ model_init_from_glb :: proc(model : ^Model, file_data : []byte, allocator := con
 		node       := dat.nodes[node_index]
 		node_to_bone_lookup[node_index] = i
 		model.bones[i] = {
+			name           = node.name != nil ? strings.clone(node.name.?) : {},
 			local_position = node.translation,
 			local_rotation = node.rotation,
 			parent         = -1,
@@ -122,17 +125,23 @@ model_init_from_glb :: proc(model : ^Model, file_data : []byte, allocator := con
 	defer delete(model_vertices)
 
 	for &m in dat.meshes {
-		for prim in m.primitives {
-			position := gltf.buffer_slice(dat, prim.attributes[MODEL_ATTRIBUTES[.Position]]).([][3]f32)
-			color    := gltf.buffer_slice(dat, prim.attributes[MODEL_ATTRIBUTES[.Color]]).([][3]f32)
-			uv       := gltf.buffer_slice(dat, prim.attributes[MODEL_ATTRIBUTES[.UV]]).([][2]f32)
-			joints   := gltf.buffer_slice(dat, prim.attributes[MODEL_ATTRIBUTES[.Joints]]).([][4]u8)
-			weights  := gltf.buffer_slice(dat, prim.attributes[MODEL_ATTRIBUTES[.Weights]]).([][4]f32)
+		for &prim in m.primitives {
+			get_attribute_slice :: proc($T: typeid, data : ^gltf.Data, primitive : ^gltf.Mesh_Primitive, attribute : string) -> T {
+				buf_slice , ok := primitive.attributes[attribute]
+				if !ok do return nil
+				return gltf.buffer_slice(data, buf_slice).(T) or_else nil
+			}
+
+			position := get_attribute_slice([][3]f32, dat, &prim, MODEL_ATTRIBUTES[.Position])
+			color    := get_attribute_slice([][3]f32, dat, &prim, MODEL_ATTRIBUTES[.Color])  
+			uv       := get_attribute_slice([][2]f32, dat, &prim, MODEL_ATTRIBUTES[.UV])     
+			joints   := get_attribute_slice([][4]u8,  dat, &prim, MODEL_ATTRIBUTES[.Joints]) 
+			weights  := get_attribute_slice([][4]f32, dat, &prim, MODEL_ATTRIBUTES[.Weights])
 			
 			vert_count := len(position)
-
-			assert(len(color)   == vert_count)
-			assert(len(uv)      == vert_count)
+			
+			assert(color == nil || len(color)   == vert_count)
+			assert(uv    == nil || len(uv)      == vert_count)
 			assert(len(weights) == vert_count)
 			assert(len(joints)  == vert_count)
 			
@@ -143,8 +152,8 @@ model_init_from_glb :: proc(model : ^Model, file_data : []byte, allocator := con
 			for i in 0..<vert_count {
 				vertex := Model_Vertex{
 					position = position[i],
-					uv       = uv[i],
-					color    = {expand_values(color[i]), 1},
+					uv       = uv != nil ? uv[i] : 0,
+					color    = color != nil ? {expand_values(color[i]), 1} : 1,
 					joints   = cast([4]f32)joints[i],
 					weights  = weights[i],
 				}
@@ -290,6 +299,9 @@ model_destroy :: proc(model : ^Model) {
 	sg.destroy_image(model.texture_image)
 
 	delete(model.model_to_bone_matrix)
+	for &bone in model.bones {
+		delete(bone.name)
+	}
 	delete(model.bones)
 
 	for &anim in model.animations {

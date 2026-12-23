@@ -4,6 +4,7 @@ Main_Menu_Item_Id :: enum u8 {
     New_Game,
     Editor,
     Preview_Particle,
+    Preview_Enemy,
     Settings,
     Archivements,
     About,
@@ -18,6 +19,7 @@ main_menu_items := [Main_Menu_Item_Id]Menu_Item{
     
     .Editor = { id = "main_menu:editor", term = "Dev:Editor" },
     .Preview_Particle = { id = "main_menu:preview_particle", term = "Dev:Preview Particle" },
+    .Preview_Enemy    = { id = "main_menu:preview_enemy",    term = "Dev:Preview Enemy" },
 }
 
 Main_Menu :: struct {
@@ -43,6 +45,8 @@ MAIN_MENU_CALLBACKS : Menu_Callbacks(^Main_Menu) : {
                 game_request_switch_scene(Scene_Editor{})
             case .Preview_Particle:
                 game_request_switch_scene(Scene_Preview_Particle{})
+            case .Preview_Enemy:
+                game_request_switch_scene(Scene_Preview_Enemy{})
         }
         
         if menu_helper_back_button(

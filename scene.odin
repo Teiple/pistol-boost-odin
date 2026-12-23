@@ -9,6 +9,7 @@ Scene :: union #no_nil {
 	Scene_Gameplay,
 	Scene_Editor,
 	Scene_Preview_Particle,
+	Scene_Preview_Enemy,
 	// more scenes will be registered here 
 }
 
@@ -64,6 +65,8 @@ scene_get_callbacks :: proc(scene : ^Scene) -> Scene_Callbacks_Any {
 			return convert_cbs(&s, SCENE_EDITOR_CALLBACKS)
 		case Scene_Preview_Particle:
 			return convert_cbs(&s, SCENE_PREVIEW_PARTICLE_CALLBACKS)
+		case Scene_Preview_Enemy:
+        	return convert_cbs(&s, SCENE_PREVIEW_ENEMY_CALLBACKS)
 		// assign callbacks when a new scene arrived
 	}
 	panic("Unreachable")
