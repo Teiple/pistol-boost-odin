@@ -147,7 +147,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             )
         }
 
-        turret_update(&scene.test_turret, ctx)
+        turret_update(&scene.test_turret, ctx, dt)
 
         // Camera
         follow_camera_update_3d(

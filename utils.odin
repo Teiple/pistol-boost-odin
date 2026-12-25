@@ -34,3 +34,9 @@ rotate_vector_2d :: proc(v: [2]f32, angle : f32) -> [2]f32 {
 		v.x * sin + v.y * cos,
 	}
 }
+
+rotate_toward_angle :: proc(from, to, max_delta : f32) -> f32 {
+	diff := math.angle_diff(from, to)
+	if abs(diff) <= max_delta do return to
+	return from + math.clamp(diff, -max_delta, max_delta)
+}

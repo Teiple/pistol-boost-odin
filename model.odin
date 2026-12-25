@@ -451,7 +451,21 @@ model_update_bone_by_name :: proc(model :^Model, bone_name : string, local_posit
 		if bone.name == bone_name {
 			if local_position != nil do bone.local_position = local_position.?
 			if local_rotation != nil do bone.local_rotation = local_rotation.?
-			break
+			return
 		}
 	}
+}
+
+model_get_bone_global_transform :: proc(
+	model        : Model,
+	bone_name    : string,
+	world_matrix : matrix[4,4]f32,
+) -> (position : [3]f32, rotation : quaternion128) {
+	for bone in model.bones {
+		if bone.name == bone_name {
+			global_mat := world_matrix * bone.model_matrix
+			return global_mat[3].xyz, linalg.quaternion_from_matrix4(global_mat)
+		}
+	}
+	panic("Cannot find requested bone")
 }
