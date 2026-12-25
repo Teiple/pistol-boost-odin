@@ -43,7 +43,7 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
         )
         free_camera_update(&scene.free_cam, ctx, dt)
 
-        turret_update(&scene.turret)
+        turret_update(&scene.turret, ctx)
     },
     input_ui  = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context, ev : sapp.Event) {
         if ev.type == .KEY_DOWN && ev.key_code == .ESCAPE {

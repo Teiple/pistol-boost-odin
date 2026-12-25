@@ -33,6 +33,13 @@ Scene_Gameplay :: struct {
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
+    enrich_context = proc(scene : ^Scene_Gameplay, ctx : Game_Context) -> Game_Context {
+        ctx := ctx
+        ctx.scene_vars.player        = &scene.player
+        ctx.scene_vars.physics       = &scene.physics
+        ctx.scene_vars.debug_control = &scene.debug_control
+        return ctx
+    },
 	init = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         scene.meshes  = make([dynamic]Mesh,   len = 0, cap = 10)
         scene.bullets = make([dynamic]Bullet, len = 0, cap = 50)
@@ -82,9 +89,6 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     },
     update_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         if menu_stack_active(&scene.menu_stack) do ui_capture_input(ctx.ui)
-        
-        ctx := ctx
-        ctx.scene_vars.debug_control = &scene.debug_control
         menu_stack_update_ui(&scene.menu_stack, ctx)
     },
     update_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, dt : f32) {        
@@ -142,6 +146,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                 index = scene.effects[.Muzzle],
             )
         }
+
+        turret_update(&scene.test_turret, ctx)
 
         // Camera
         follow_camera_update_3d(

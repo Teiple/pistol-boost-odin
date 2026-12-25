@@ -295,3 +295,11 @@ player_get_interpolated_fire_point :: proc(player: ^Player, physics : ^Physics) 
 	right := linalg.mul(quat, [3]f32{1, 0, 0})
 	return pos, quat, right
 }
+
+player_get_transform :: proc(player: ^Player, physics : ^Physics) -> (position : [3]f32, rotation : quaternion128) {
+	return expand_values(b3.Body_GetTransform(player.body))
+}
+
+player_get_position :: proc(player: ^Player, physics : ^Physics) -> (position : [3]f32) {
+	return b3.Body_GetPosition(player.body)
+}

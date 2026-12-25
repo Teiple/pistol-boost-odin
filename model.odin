@@ -19,11 +19,13 @@ Model_Vertex :: struct {
 }
 
 Model_Bone :: struct {
-	model_matrix   : matrix[4,4]f32,
-	local_rotation : quaternion128,
-	local_position : [3]f32,
-	name           : string, 
-	parent         : int,
+	model_matrix        : matrix[4,4]f32,
+	local_rotation      : quaternion128,
+	local_position      : [3]f32,
+	rest_local_rotation : quaternion128,
+	rest_local_position : [3]f32,
+	name                : string, 
+	parent              : int,
 }
 
 Model_Animation_Channel :: union {
@@ -101,7 +103,7 @@ model_init_from_glb :: proc(model : ^Model, file_data : []byte, allocator := con
 	node_to_bone_lookup := make(map[u32]int, allocator = allocator)
 	defer delete(node_to_bone_lookup) 
 
-	// Save transform at rest, assumming parent bones first
+	// Save transform at rest, assumming parent-before-child order
 	for i in 0..<bone_count {
 		node_index := skin.joints[i]
 		node       := dat.nodes[node_index]
@@ -110,7 +112,9 @@ model_init_from_glb :: proc(model : ^Model, file_data : []byte, allocator := con
 			name           = node.name != nil ? strings.clone(node.name.?) : {},
 			local_position = node.translation,
 			local_rotation = node.rotation,
-			parent         = -1,
+			rest_local_position = node.translation, 
+			rest_local_rotation = node.rotation,
+			parent = -1,
 		}
 	}
 
@@ -442,11 +446,11 @@ model_play_animation :: proc(model : ^Model, play : ^Model_Animation_Play, anima
 	panic("Cannot found animation!")
 }
 
-model_update_bone_by_name :: proc(model :^Model, bone_name : string, local_position : [3]f32, local_rotation : quaternion128) {
+model_update_bone_by_name :: proc(model :^Model, bone_name : string, local_position : Maybe([3]f32) = nil, local_rotation : Maybe(quaternion128) = nil) {
 	for &bone in model.bones {
 		if bone.name == bone_name {
-			bone.local_position = local_position
-			bone.local_rotation = local_rotation
+			if local_position != nil do bone.local_position = local_position.?
+			if local_rotation != nil do bone.local_rotation = local_rotation.?
 			break
 		}
 	}

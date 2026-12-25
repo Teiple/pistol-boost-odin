@@ -40,7 +40,7 @@ game : Game
 
 @(private = "file")
 game_context_make :: proc(game : ^Game) -> Game_Context {
-	return {
+	base_ctx : Game_Context = {
 		camera     = &game.camera,
 		viewport   = &game.viewport,
 		mouse      = &game.mouse,
@@ -50,6 +50,12 @@ game_context_make :: proc(game : ^Game) -> Game_Context {
 		frame_time = &game.frame_time,
 		settings   = &game.settings,
 	}
+
+	if enrich_context := game.scene_callbacks.enrich_context; enrich_context != nil {
+		return enrich_context(&game.scene, base_ctx)
+	}
+
+	return base_ctx
 }
 
 game_init :: proc() {

@@ -655,7 +655,7 @@ debug_draw_push_grid :: proc(
     draw       : ^Debug_Draw,
     unit       : f32    = 1,
     size       : f32    = 10,
-    axis_color : [4]f32 = {.1, .1, .1 , 1},
+    axis_color : [4]f32 = {.1, .1, .1 , 1}, // deprecated
     sub_color  : [4]f32 = {.2, .2, .2, 1},
     planes     : bit_set[Debug_Grid_Axis; u8] = {.Y},
 ) {
@@ -672,21 +672,36 @@ debug_draw_push_grid :: proc(
 
     count := int(size / unit)
 
-    vertex_count := 6 + 8 * count/2 * card(planes)
-    index_count  := 3 + 4 * count/2 * card(planes)
+    vertex_count := 6*3 + 8 * count/2 * card(planes)
+    index_count  := 3*2 + 4 * count/2 * card(planes)
 
     assert(uint(cur_vbuf_len + vertex_count) <= draw.modes[.Lines].current_vbuf_cap, "Exceed vbuf cap!")
     assert(uint(cur_ibuf_len + index_count)  <= draw.modes[.Lines].current_ibuf_cap, "Exceed ibuf cap!")
 
-    append(vertices, 
-        { position = {         0,          0, -half_size}, color = axis_color},
-        { position = {         0,          0,  half_size}, color = axis_color},
-        { position = {-half_size,          0,          0}, color = axis_color},
-        { position = { half_size,          0,          0}, color = axis_color},
-        { position = {         0, -half_size,          0},  color = axis_color },
-        { position = {         0,  half_size,          0},  color = axis_color },
+    append(vertices,
+        { position = {         0,          0, -half_size},  color = hsv(200, v = .5)},
+        { position = {         0,          0,          0},  color = hsv(200, v = .5)},
+
+        { position = {         0,          0,          0},  color = hsv(200)},
+        { position = {         0,          0,  half_size},  color = hsv(200)},
+        
+        { position = {-half_size,          0,          0},  color = hsv(332, v = .5)},
+        { position = {         0,          0,          0},  color = hsv(332, v = .5)},
+
+        { position = {         0,          0,          0},  color = hsv(332)},
+        { position = { half_size,          0,          0},  color = hsv(332)},
+
+        { position = {         0, -half_size,          0},  color = hsv(100, v = .5)},
+        { position = {         0,          0,          0},  color = hsv(100, v = .5)},
+
+        { position = {         0,          0,          0},  color = hsv(100)},
+        { position = {         0,  half_size,          0},  color = hsv(100)},
     )
-    append(indices, vert_index, vert_index + 1, vert_index + 2, vert_index + 3, vert_index + 4, vert_index + 5)
+    append(
+        indices,
+        vert_index    , vert_index + 1, vert_index + 2, vert_index + 3, vert_index +  4, vert_index +  5,
+        vert_index + 6, vert_index + 7, vert_index + 8, vert_index + 9, vert_index + 10, vert_index + 11,
+    )
     
     // I think I got why metaprogramming is needed
     if .Y in planes do #unroll for side in ([2]f32{-1, 1}) do for i in 1..=count/2 {

@@ -24,6 +24,8 @@ Game_Context :: struct {
 	frame_time : ^Frame_Time, 
 
 	scene_vars : struct {
+		player        : ^Player,
+		physics       : ^Physics,
 		debug_control : ^Debug_Control,
 	} 
 }
@@ -38,14 +40,15 @@ Scene_Callbacks :: struct($T: typeid) where
 		ins.type_is_variant_of(Scene, ins.type_elem_type(T))
 	)
 {
-	init      : proc(scene : T, ctx : Game_Context),
-	update_3d : proc(scene : T, ctx : Game_Context, dt : f32),
-	update_ui : proc(scene : T, ctx : Game_Context),
-	end_frame : proc(scene : T, ctx : Game_Context),
-	draw_3d   : proc(scene : T, ctx : Game_Context, renderer : ^Renderer),
-	input_3d  : proc(scene : T, ctx : Game_Context, ev : sapp.Event),
-	input_ui  : proc(scene : T, ctx : Game_Context, ev : sapp.Event),
-	destroy   : proc(scene : T, ctx : Game_Context),
+	init           : proc(scene : T, ctx : Game_Context),
+	update_3d      : proc(scene : T, ctx : Game_Context, dt : f32),
+	update_ui      : proc(scene : T, ctx : Game_Context),
+	end_frame      : proc(scene : T, ctx : Game_Context),
+	draw_3d        : proc(scene : T, ctx : Game_Context, renderer : ^Renderer),
+	input_3d       : proc(scene : T, ctx : Game_Context, ev : sapp.Event),
+	input_ui       : proc(scene : T, ctx : Game_Context, ev : sapp.Event),
+	destroy        : proc(scene : T, ctx : Game_Context),
+	enrich_context : proc(scene : T, ctx : Game_Context) -> Game_Context,
 }
 
 scene_get_callbacks :: proc(scene : ^Scene) -> Scene_Callbacks_Any {
