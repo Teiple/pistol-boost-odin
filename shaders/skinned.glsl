@@ -6,6 +6,7 @@
 layout(binding=0) uniform skinned_vs_params {
     mat4 mvp;
     mat4 bones[64];
+    vec4 tint;
 };
 
 in vec4 pos;
@@ -26,7 +27,7 @@ void main() {
 
     vec4 skinned_pos = skin_mat * pos;
     gl_Position = mvp * skinned_pos;
-    color = color0;
+    color = color0 * tint;
     uv = texcoord0;
 }
 @end

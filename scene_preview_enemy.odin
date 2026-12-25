@@ -42,9 +42,8 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
             planes     = {.Y},
         )
         free_camera_update(&scene.free_cam, ctx, dt)
-        
-        model_update_bone_by_name(&scene.turret.model, "body", {math.sin(ctx.time.scaled_time), 0, 0}, 1)
-        model_calculate_hierachy(&scene.turret.model)
+
+        turret_update(&scene.turret)
     },
     input_ui  = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context, ev : sapp.Event) {
         if ev.type == .KEY_DOWN && ev.key_code == .ESCAPE {

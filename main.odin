@@ -5,8 +5,8 @@ import "core:fmt"
 import sapp "thirdparty/sokol-odin/sokol/app"
 import "core:mem"
 
-WINDOW_INITIAL_WIDTH  :: 320
-WINDOW_INITIAL_HEIGHT :: 240
+WINDOW_INITIAL_WIDTH  :: 600
+WINDOW_INITIAL_HEIGHT :: 480
 
 odin_ctx := runtime.default_context()
 

@@ -16,6 +16,7 @@ Pipeline_Type :: enum u8 {
 	Unlit_Triangles_Overlay,
 	Unlit_Grid_Triangles,
 	Skinned_Unlit_Triangles,
+	Skinned_Unlit_Lines,
 	Unlit_Lines_Overlay,
 	Particle_Alpha_Blend,
 }
@@ -216,18 +217,46 @@ renderer_init :: proc(renderer : ^Renderer, allocator := context.allocator) {
 						shaders.ATTR_skinned_weights   = { format = .FLOAT4 },
 					}
 				},
-				cull_mode   = .BACK,
-				depth       = {
+				cull_mode    = .BACK,
+				depth        = {
 					pixel_format  = .DEPTH,
 					write_enabled = true,
 					compare       = .LESS_EQUAL
+				},
+				face_winding = .CCW, 
+				colors       = {
+					0 = {
+						pixel_format = .RGBA8,
+					}
+				},
+				primitive_type = .TRIANGLES,
+			})
+		case .Skinned_Unlit_Lines:
+			pip_res.shader   = unlit_skinned_shader
+			pip_res.pipeline = sg.make_pipeline({
+				index_type  = .UINT16,
+				shader      = pip_res.shader,
+				layout      = {
+					attrs   = {
+						shaders.ATTR_skinned_pos       = { format = .FLOAT3 },
+						shaders.ATTR_skinned_color0    = { format = .FLOAT4 },
+						shaders.ATTR_skinned_texcoord0 = { format = .FLOAT2 },
+						shaders.ATTR_skinned_joints    = { format = .FLOAT4 },
+						shaders.ATTR_skinned_weights   = { format = .FLOAT4 },
+					}
+				},
+				cull_mode    = .NONE,
+				face_winding = .CCW, 
+				depth        = {
+					write_enabled = false,
+					compare       = .LESS_EQUAL,
 				},
 				colors      = {
 					0 = {
 						pixel_format = .RGBA8,
 					}
 				},
-				primitive_type = .TRIANGLES,
+				primitive_type = .LINES,
 			})
 		case .Particle_Alpha_Blend:
 			pip_res.shader   = particle_ab_shader
@@ -369,11 +398,16 @@ renderer_draw_model_by_matrix :: proc(
 	renderer     : ^Renderer,
 	model        : Model,
 	model_matrix : matrix[4, 4]f32,
+	wireframe    : bool   = false,
+	tint         : [4]f32 = 1,
 ) {
-	sg.apply_pipeline(renderer.pip_resources[.Skinned_Unlit_Triangles].pipeline)
+	pipeline : Pipeline_Type = wireframe ? .Skinned_Unlit_Lines : .Skinned_Unlit_Triangles 
+
+	sg.apply_pipeline(renderer.pip_resources[pipeline].pipeline)
 	
 	params : shaders.Skinned_Vs_Params = {
-		mvp = camera_view_projection_matrix(renderer.camera, renderer.viewport) * model_matrix,
+		mvp  = camera_view_projection_matrix(renderer.camera, renderer.viewport) * model_matrix,
+		tint = tint, 
 	}
 
 	assert(len(model.model_to_bone_matrix) <= len(params.bones))
@@ -383,20 +417,24 @@ renderer_draw_model_by_matrix :: proc(
 	
 	// Warning: This assumes alot, that all pipelines must use mvp and the ub index is 0
 	sg.apply_uniforms(0, {ptr = &params, size = size_of(params)})
-	sg.apply_bindings(model.bindings)
+	bindings    := model.bindings
+	bindings.index_buffer = wireframe ? model.wireframe_index_buffer : model.index_buffer
+	index_count := wireframe ? model.wireframe_index_count : model.index_count
+	sg.apply_bindings(bindings)
 
-	sg.draw(0, model.index_count, 1)
+	sg.draw(0, index_count, 1)
 }
 
 renderer_draw_model_by_transform :: proc(
-	renderer : ^Renderer,
-	model    : Model,
-	position: [3]f32,
-	rotation : quaternion128,
+	renderer  : ^Renderer,
+	model     : Model,
+	position  : [3]f32,
+	rotation  : quaternion128,
+	wireframe : bool   = false,
+	tint      : [4]f32 = 1,
 ) {
 	model_matrix := linalg.matrix4_translate(position) * linalg.matrix4_from_quaternion(rotation)
-	
-	renderer_draw_model_by_matrix(renderer, model, model_matrix)
+	renderer_draw_model_by_matrix(renderer, model, model_matrix, wireframe = wireframe, tint = tint)
 }
 
 renderer_calculate_mvp :: proc(renderer : ^Renderer) -> matrix[4,4]f32 {

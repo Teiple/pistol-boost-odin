@@ -59,8 +59,15 @@ Model :: struct {
 	model_to_bone_matrix : [dynamic]matrix[4,4]f32, 
 	animations           : [dynamic]Model_Animation,
 	bindings             : sg.Bindings,
+	
+	index_buffer : sg.Buffer,
+	index_count  : i32,
+	
+	wireframe_index_buffer : sg.Buffer,
+	wireframe_index_count  : i32,
+	
 	texture_image        : sg.Image,
-	index_count          : i32,
+	wire_index_count     : i32,
 }
 
 Model_Attribute :: enum u8 {
@@ -225,7 +232,7 @@ model_init_from_glb :: proc(model : ^Model, file_data : []byte, allocator := con
 
 	model.index_count = i32(len(model_indices))
 
-	model.bindings.index_buffer = sg.make_buffer({
+	model.index_buffer = sg.make_buffer({
 		usage = { index_buffer = true },
 		data = {
 			ptr = raw_data(model_indices), size = cast(uint)slice.size(model_indices[:])
@@ -238,6 +245,17 @@ model_init_from_glb :: proc(model : ^Model, file_data : []byte, allocator := con
 			ptr = raw_data(model_vertices), size = cast(uint)slice.size(model_vertices[:])
 		}
 	})
+
+	model_wire_indices := mesh_triangle_index_buffer_to_line(model_indices[:], allocator = allocator)
+	defer delete(model_wire_indices, allocator = allocator)
+
+	model.wireframe_index_buffer = sg.make_buffer({
+		usage = { index_buffer = true },
+		data = {
+			ptr = raw_data(model_wire_indices), size = cast(uint)slice.size(model_wire_indices[:])
+		}
+	})
+	model.wireframe_index_count = i32(len(model_wire_indices))
 
 	// Load texture image
 	if len(dat.images) > 0 {
@@ -294,6 +312,8 @@ model_init_from_glb :: proc(model : ^Model, file_data : []byte, allocator := con
 model_destroy :: proc(model : ^Model) {
 	sg.destroy_buffer(model.bindings.index_buffer)
 	sg.destroy_buffer(model.bindings.vertex_buffers[0])
+	sg.destroy_buffer(model.index_buffer)
+	sg.destroy_buffer(model.wireframe_index_buffer)
 	sg.destroy_view(model.bindings.views[0])
 	sg.destroy_sampler(model.bindings.samplers[0])
 	sg.destroy_image(model.texture_image)

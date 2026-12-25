@@ -1,7 +1,7 @@
 {
 	"graphics": {
 		"resolution": "Resolution_1366x768",
-		"fullscreen": false,
+		"fullscreen": true,
 		"gamma": 0.9999999
 	},
 	"controls": {

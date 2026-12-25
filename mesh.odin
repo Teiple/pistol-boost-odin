@@ -169,3 +169,28 @@ mesh_destroy :: proc(mesh : ^Mesh) {
     sg.destroy_buffer(mesh.bindings.index_buffer)
     sg.destroy_view(mesh.bindings.views[0])
 }
+
+mesh_triangle_index_buffer_to_line :: proc(index_buffer : []u16, allocator := context.allocator) -> []u16 {
+    assert(len(index_buffer) % 3 == 0)
+    
+    k := 0;
+    triangle_count := len(index_buffer) / 3
+    line_buffer := make([]u16, len = 6 * triangle_count, allocator = allocator)
+    
+    for i := 0; i < triangle_count; i += 1 {
+        a := index_buffer[3 * i]
+        b := index_buffer[3 * i + 1]
+        c := index_buffer[3 * i + 2]
+        
+        line_buffer[k    ] = a
+        line_buffer[k + 1] = b;
+        line_buffer[k + 2] = b
+        line_buffer[k + 3] = c;
+        line_buffer[k + 4] = c
+        line_buffer[k + 5] = a;
+        
+        k += 6
+    }
+
+    return line_buffer
+}

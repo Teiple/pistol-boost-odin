@@ -1,0 +1,15 @@
+// = done, % doing, - todo 
+
+[Menu]
+- Arena selector
+
+[Environent]
+% Drafting Area 1 layout
+- Add editor support for per face texture
+[Player]
+= Implement basic bullets for player
+= Add bullet trails and basic impact effects
+
+[Enemies]
+- Trooper : hummanoid robot walks between edges
+- Turret  : static robot that shoots straight
