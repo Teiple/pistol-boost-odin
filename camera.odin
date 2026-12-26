@@ -169,6 +169,8 @@ free_camera_input :: proc(free_cam: ^Free_Camera, ev : sapp.Event) {
             }
 
             if free_cam.mode_orthogonal.allow_shortcuts do #partial switch ev.key_code {
+                case .BACKSPACE:
+                    free_cam.mode = .Perspective
                 case .DOWN:
                     free_cam.mode = .Orthogonal
                     free_cam.mode_orthogonal.direction = { 0,  0, -1} // front
@@ -231,6 +233,7 @@ free_camera_update :: proc(free_cam: ^Free_Camera, ctx: Game_Context, dt: f32) {
             forward * free_cam.move_direction.z
         ) * free_cam.move_speed * dt
         
+        camera.up         = {0, 1, 0}
         camera.position   = free_cam.mode_perspective.position 
         camera.ortho_size = 0
         camera.target     = camera.position +

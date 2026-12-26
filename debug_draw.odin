@@ -435,7 +435,7 @@ debug_draw_push_sphere :: proc(
 
     mode : Debug_Draw_Mode = overlay ? .Triangles_Overlay : .Triangles
 
-    start_v := u16(len(draw.modes[mode].vertices))
+    base := u16(len(draw.modes[mode].vertices))
 
     for i in 0..=stacks {
         phi := math.PI * f32(i) / f32(stacks) - (math.PI * 0.5)
@@ -453,7 +453,17 @@ debug_draw_push_sphere :: proc(
                 position.z + radius * cos_phi * sin_theta,
             }
 
-            append(&draw.modes[mode].vertices, Vertex{position = p, color = color})
+
+            vertices := [?]Vertex {{position = p, color = color}}
+
+            debug_draw_push_geometry(
+                draw     = draw,
+                mode     = mode,
+                base     = base,
+                indices  = {},
+                vertices = vertices[:],
+            )
+
         }
     }
 
@@ -464,11 +474,26 @@ debug_draw_push_sphere :: proc(
 
         for j in 0..<sectors {
             s := u16(j)
+            // TODO: add capacity assertion
             if i != 0 {
-                append(&draw.modes[mode].indices, start_v + k1 + s, start_v + k1 + s + 1, start_v + k2 + s)
+                indices := [3]u16 { k1 + s, k1 + s + 1, k2 + s }
+                debug_draw_push_geometry(
+                    draw     = draw,
+                    mode     = mode,
+                    base     = base,
+                    indices  = indices[:], 
+                    vertices = {},
+                )
             }
             if i != (stacks - 1) {
-                append(&draw.modes[mode].indices, start_v + k1 + s + 1, start_v + k2 + s + 1, start_v + k2 + s)
+                indices := [3]u16 { k1 + s + 1, k2 + s + 1, k2 + s }
+                debug_draw_push_geometry(
+                    draw     = draw,
+                    mode     = mode,
+                    base     = base,
+                    indices  = indices[:],
+                    vertices = {},
+                )
             }
         }
     }
@@ -486,7 +511,7 @@ debug_draw_push_wire_sphere :: proc(
 
     mode : Debug_Draw_Mode = overlay ? .Lines_Overlay : .Lines
 
-    start_v := u16(len(draw.modes[mode].vertices))
+    base := u16(len(draw.modes[mode].vertices))
 
     step := math.TAU / f32(segments)
 
@@ -494,17 +519,29 @@ debug_draw_push_wire_sphere :: proc(
         theta := f32(i) * step
         c := math.cos(theta) * radius
         s := math.sin(theta) * radius
-
-        append(&draw.modes[mode].vertices, Vertex{position = {position.x + c, position.y + s, position.z}, color = color})
-        append(&draw.modes[mode].vertices, Vertex{position = {position.x + c, position.y, position.z + s}, color = color})
-        append(&draw.modes[mode].vertices, Vertex{position = {position.x, position.y + c, position.z + s}, color = color})
+        
+        vertices := [3]Vertex {
+            {position = {position.x + c, position.y + s, position.z}, color = color},
+            {position = {position.x + c, position.y, position.z + s}, color = color},
+            {position = {position.x, position.y + c, position.z + s}, color = color},
+        }
 
         next := u16((i + 1) % segments)
         cur  := u16(i)
 
-        append(&draw.modes[mode].indices, start_v + cur * 3 + 0, start_v + next * 3 + 0)
-        append(&draw.modes[mode].indices, start_v + cur * 3 + 1, start_v + next * 3 + 1)
-        append(&draw.modes[mode].indices, start_v + cur * 3 + 2, start_v + next * 3 + 2)
+        indices := [6]u16 {
+            cur * 3 + 0, next * 3 + 0,
+            cur * 3 + 1, next * 3 + 1,
+            cur * 3 + 2, next * 3 + 2,
+        }
+
+        debug_draw_push_geometry(
+            draw     = draw,
+            mode     = mode,
+            vertices = vertices[:],
+            indices  = indices[:],
+            base     = base,
+        )
     }
 }
 
@@ -846,6 +883,29 @@ debug_draw_push_line :: proc(
     
     append(&draw.modes[mode].vertices, Vertex{position = p1, color = color}, Vertex{position = p2, color = color})
     append(&draw.modes[mode].indices, base, base + 1)
+}
+
+@(private = "file")
+debug_draw_push_geometry :: proc(
+    draw     : ^Debug_Draw,
+    mode     : Debug_Draw_Mode,
+    vertices : []Vertex,
+    indices  : []u16,
+    base     : u16,
+) {
+    assert(draw.active)
+    draw_mode := &draw.modes[mode]
+
+    vertex_count := uint(len(draw_mode.vertices) + len(vertices))
+    index_count  := uint(len(draw_mode.indices)  + len(indices))
+
+    fmt.assertf(vertex_count <= draw_mode.current_vbuf_cap, "Exceed vbuf cap! %v vs. %v", vertex_count, draw_mode.current_vbuf_cap)
+    fmt.assertf(index_count  <= draw_mode.current_ibuf_cap, "Exceed ibuf cap! %v vs. %v", index_count,  draw_mode.current_ibuf_cap)
+
+    append(&draw_mode.vertices, ..vertices)
+    for index in indices {
+        append(&draw_mode.indices, index + base)
+    }
 }
 
 debug_draw_current :: proc() -> ^Debug_Draw {
