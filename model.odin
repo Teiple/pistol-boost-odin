@@ -467,5 +467,5 @@ model_get_bone_global_transform :: proc(
 			return global_mat[3].xyz, linalg.quaternion_from_matrix4(global_mat)
 		}
 	}
-	panic("Cannot find requested bone")
+	fmt.panicf("Cannot find requested bone named \"%v\"", bone_name)
 }

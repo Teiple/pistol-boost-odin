@@ -1,3 +1,6 @@
+// NOTE: Stole from https://github.com/nicolausYes/easing-functions
+// NOTE: Odin has official ease AND tween support under math/core:ease
+// How cool is that? Maybe I will use their version later when I have time to migrate
 package main
 
 import "core:math"

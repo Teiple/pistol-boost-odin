@@ -5,6 +5,8 @@ import "base:intrinsics"
 import b3 "vendor:box3d"
 import "core:fmt"
 
+Bullets :: distinct [dynamic]Bullet
+
 Bullet :: struct {
     position  : [3]f32,
     direction : [3]f32,
@@ -51,11 +53,11 @@ bullet_config_instance :: proc(config: ^Bullet_Config, variant : ^$V) -> Bullet_
 }
 
 bullet_group_spawn_or_hit :: proc(
-    bullets   : ^[dynamic]Bullet,
+    bullets   : ^Bullets,
     position  : [3]f32,
     direction : [3]f32,
     speed     : f32,
-    hit_res   : b3.RayResult,
+    hit_res   : b3.RayResult = {},
 ) {
     if hit_res.hit {
         fmt.println("hit")
@@ -78,8 +80,8 @@ bullet_get_hit_query_filter :: proc() -> b3.QueryFilter {
 }
 
 bullet_group_update_3d :: proc(
-    bullets                    : ^[dynamic]Bullet,
-    physics                    : ^Physics,
+    bullets : ^Bullets,
+    physics : ^Physics,
 
     effects : struct {
         particle_system : ^Particle_System,

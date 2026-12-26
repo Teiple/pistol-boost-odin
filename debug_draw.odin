@@ -422,12 +422,15 @@ debug_draw_push_sphere :: proc(
     position : [3]f32,
     radius   : f32,
     color    : [4]f32,
-    stacks   : int = 4,
-    sectors  : int = 8,
+    stacks   : int  = 4,
+    sectors  : int  = 8,
+    overlay  : bool = false,
 ) {
     assert(draw.active)
 
-    start_v := u16(len(draw.modes[.Triangles].vertices))
+    mode : Debug_Draw_Mode = overlay ? .Triangles_Overlay : .Triangles
+
+    start_v := u16(len(draw.modes[mode].vertices))
 
     for i in 0..=stacks {
         phi := math.PI * f32(i) / f32(stacks) - (math.PI * 0.5)
@@ -445,7 +448,7 @@ debug_draw_push_sphere :: proc(
                 position.z + radius * cos_phi * sin_theta,
             }
 
-            append(&draw.modes[.Triangles].vertices, Vertex{position = p, color = color})
+            append(&draw.modes[mode].vertices, Vertex{position = p, color = color})
         }
     }
 
@@ -457,10 +460,10 @@ debug_draw_push_sphere :: proc(
         for j in 0..<sectors {
             s := u16(j)
             if i != 0 {
-                append(&draw.modes[.Triangles].indices, start_v + k1 + s, start_v + k1 + s + 1, start_v + k2 + s)
+                append(&draw.modes[mode].indices, start_v + k1 + s, start_v + k1 + s + 1, start_v + k2 + s)
             }
             if i != (stacks - 1) {
-                append(&draw.modes[.Triangles].indices, start_v + k1 + s + 1, start_v + k2 + s + 1, start_v + k2 + s)
+                append(&draw.modes[mode].indices, start_v + k1 + s + 1, start_v + k2 + s + 1, start_v + k2 + s)
             }
         }
     }
@@ -819,4 +822,17 @@ debug_draw_push_quad :: proc(
 
 debug_draw_current :: proc() -> ^Debug_Draw {
     return game_get_debug_draw()
+}
+
+debug_draw_push_line :: proc(draw: ^Debug_Draw, p1, p2: [3]f32, color: [4]f32) {
+    assert(draw.active)
+    
+    mode := &draw.modes[.Lines]
+    base := u16(len(mode.vertices))
+    
+    assert(uint(len(mode.vertices) + 2) <= mode.current_vbuf_cap, "Exceed vbuf cap!")
+    assert(uint(len(mode.indices) + 2)  <= mode.current_ibuf_cap, "Exceed ibuf cap!")
+    
+    append(&mode.vertices, Vertex{position = p1, color = color}, Vertex{position = p2, color = color})
+    append(&mode.indices, base, base + 1)
 }

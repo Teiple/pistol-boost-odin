@@ -27,6 +27,7 @@ Game_Context :: struct {
 		player        : ^Player,
 		physics       : ^Physics,
 		debug_control : ^Debug_Control,
+		bullets       : ^Bullets,
 	} 
 }
 

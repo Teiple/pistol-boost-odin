@@ -1,11 +1,9 @@
-
-
-
 package main
 
 import sapp "thirdparty/sokol-odin/sokol/app"
-import "core:math/rand"
 import "core:math"
+import "core:math/rand"
+import "core:fmt"
 
 Gameplay_Particle_Effect :: enum {
     Muzzle,
@@ -25,7 +23,7 @@ Scene_Gameplay :: struct {
     menu_stack      : Menu_Stack,
     player          : Player,
     arena           : Arena,
-    bullets         : [dynamic]Bullet,
+    bullets         : Bullets,
     debug_control   : Debug_Control,
     particle_system : Particle_System,
     effects         : [Gameplay_Particle_Effect]int,
@@ -38,11 +36,12 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         ctx.scene_vars.player        = &scene.player
         ctx.scene_vars.physics       = &scene.physics
         ctx.scene_vars.debug_control = &scene.debug_control
+        ctx.scene_vars.bullets       = &scene.bullets
         return ctx
     },
 	init = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
-        scene.meshes  = make([dynamic]Mesh,   len = 0, cap = 10)
-        scene.bullets = make([dynamic]Bullet, len = 0, cap = 50)
+        scene.meshes  = make([dynamic]Mesh, len = 0, cap = 10)
+        scene.bullets = make(Bullets,       len = 0, cap = 50)
         
         menu_stack_init(&scene.menu_stack)
         
@@ -68,6 +67,10 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         }
 
         turret_init(&scene.test_turret)
+
+        for &bone in scene.test_turret.model.bones {
+            fmt.println(bone.name)
+        }
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         turret_destroy(&scene.test_turret)
@@ -184,6 +187,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         // bullet_group_draw(scene.bullets[:], &scene.particle_system)
         particle_system_draw(&scene.particle_system, renderer)
         turret_draw(&scene.test_turret, renderer)
+        physics_draw_debug_shapes(&scene.physics)
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
         // Open pause menu

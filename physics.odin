@@ -47,11 +47,14 @@ Physics :: struct {
 	world           : b3.WorldId,
 	accumulator     : f32,
 	interpolatables : [dynamic]Physics_Interpolatable, 
+	b3_debug_draw   : b3.DebugDraw,
 }
 
 physics_init :: proc(physics: ^Physics, allocator := context.allocator) {
-	world_def              := b3.DefaultWorldDef()
-	world_def.gravity       = {0, PHYSICS_GRAVITY, 0}
+	world_def                  := b3.DefaultWorldDef()
+	world_def.gravity          = {0, PHYSICS_GRAVITY, 0}
+	world_def.createDebugShape = b3_create_debug_shape
+	
 	physics.world           = b3.CreateWorld(world_def)
 	physics.accumulator     = 0
 	physics.interpolatables = make(
@@ -59,7 +62,17 @@ physics_init :: proc(physics: ^Physics, allocator := context.allocator) {
 		len = 0,
 		cap = 10,
 		allocator = allocator
-	) 
+	)
+
+	// enable box3d debug draw and redirect draw calls to our debug draw
+	physics.b3_debug_draw               = b3.DefaultDebugDraw()
+	physics.b3_debug_draw.drawShapes    = true
+	physics.b3_debug_draw.DrawShapeFcn  = b3_draw_shape
+	physics.b3_debug_draw.ctx           = debug_draw_current()
+}
+
+physics_draw_debug_shapes :: proc(physics: ^Physics) {
+	b3.World_Draw(physics.world, &physics.b3_debug_draw, transmute(u64)ALL_PHYSICS_LAYERS)
 }
 
 physics_add_interpolatable_body :: proc(physics : ^Physics, body : b3.BodyId) -> (interpolatable_index : int) {
