@@ -11,7 +11,7 @@ Scene_Preview_Particle :: struct {
 
 SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
     init = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
-        free_camera_init_default(&scene.free_cam, ctx.viewport)
+        free_camera_init_default(&scene.free_cam, ctx.viewport, {0, 1, 2})
         particle_system_init(&scene.particle_system)
 
         scene.particle_effect = effects_muzzle(&scene.particle_system)

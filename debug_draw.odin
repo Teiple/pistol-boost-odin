@@ -295,6 +295,8 @@ debug_draw_push_box :: proc(
         ) + position
     }
 
+    // TODO: This should be .Triangles, the brush box should use another version of this
+    // Or this should have a param the grid option instead
     cur_vbuf_len := len(draw.modes[.Grid_Triangles].vertices)
     vertex_count := len(vertices)
 
@@ -324,8 +326,11 @@ debug_draw_push_wire_box :: proc(
     position  : [3]f32,
     color     : [4]f32,
     rotation  : quaternion128 = 1,
+    overlay   : bool = false,
 ) {
     assert(draw.active)
+
+    mode : Debug_Draw_Mode = overlay ? .Lines_Overlay : .Lines
 
     vertices := [?]Vertex {
         {{-1.0, -1.0, -1.0}, 1, 0},
@@ -350,27 +355,27 @@ debug_draw_push_wire_box :: proc(
         ) + position
     }
 
-    cur_vbuf_len := len(draw.modes[.Lines].vertices)
+    cur_vbuf_len := len(draw.modes[mode].vertices)
     vertex_count := len(vertices)
 
-    cur_ibuf_len := len(draw.modes[.Lines].indices)
+    cur_ibuf_len := len(draw.modes[mode].indices)
     index_count  := len(indices)
 
     // offset other vertices that has been added
     indices += u16(cur_vbuf_len)
 
     assert(
-        uint(cur_vbuf_len + vertex_count) <= draw.modes[.Lines].current_vbuf_cap,
+        uint(cur_vbuf_len + vertex_count) <= draw.modes[mode].current_vbuf_cap,
         "Exceed vbuf cap!",
     )
 
     assert(
-        uint(cur_ibuf_len + index_count) <= draw.modes[.Lines].current_ibuf_cap,
+        uint(cur_ibuf_len + index_count) <= draw.modes[mode].current_ibuf_cap,
         "Exceed ibuf cap!",
     )
 
-    append(&draw.modes[.Lines].vertices, ..vertices[:])
-    append(&draw.modes[.Lines].indices,  ..indices[:])
+    append(&draw.modes[mode].vertices, ..vertices[:])
+    append(&draw.modes[mode].indices,  ..indices[:])
 }
 
 debug_draw_push_marker :: proc(
@@ -474,11 +479,14 @@ debug_draw_push_wire_sphere :: proc(
     radius    : f32,
     position  : [3]f32,
     color     : [4]f32 = {1, 0, 0, 1},
-    segments  : int = 6,
+    segments  : int  = 8,
+    overlay   : bool = false,
 ) {
     assert(draw.active)
 
-    start_v := u16(len(draw.modes[.Lines].vertices))
+    mode : Debug_Draw_Mode = overlay ? .Lines_Overlay : .Lines
+
+    start_v := u16(len(draw.modes[mode].vertices))
 
     step := math.TAU / f32(segments)
 
@@ -487,16 +495,16 @@ debug_draw_push_wire_sphere :: proc(
         c := math.cos(theta) * radius
         s := math.sin(theta) * radius
 
-        append(&draw.modes[.Lines].vertices, Vertex{position = {position.x + c, position.y + s, position.z}, color = color})
-        append(&draw.modes[.Lines].vertices, Vertex{position = {position.x + c, position.y, position.z + s}, color = color})
-        append(&draw.modes[.Lines].vertices, Vertex{position = {position.x, position.y + c, position.z + s}, color = color})
+        append(&draw.modes[mode].vertices, Vertex{position = {position.x + c, position.y + s, position.z}, color = color})
+        append(&draw.modes[mode].vertices, Vertex{position = {position.x + c, position.y, position.z + s}, color = color})
+        append(&draw.modes[mode].vertices, Vertex{position = {position.x, position.y + c, position.z + s}, color = color})
 
         next := u16((i + 1) % segments)
         cur  := u16(i)
 
-        append(&draw.modes[.Lines].indices, start_v + cur * 3 + 0, start_v + next * 3 + 0)
-        append(&draw.modes[.Lines].indices, start_v + cur * 3 + 1, start_v + next * 3 + 1)
-        append(&draw.modes[.Lines].indices, start_v + cur * 3 + 2, start_v + next * 3 + 2)
+        append(&draw.modes[mode].indices, start_v + cur * 3 + 0, start_v + next * 3 + 0)
+        append(&draw.modes[mode].indices, start_v + cur * 3 + 1, start_v + next * 3 + 1)
+        append(&draw.modes[mode].indices, start_v + cur * 3 + 2, start_v + next * 3 + 2)
     }
 }
 
@@ -750,7 +758,7 @@ debug_draw_push_wire_quad :: proc(
 ) {
     assert(draw.active)
 
-    mode := overlay ? Debug_Draw_Mode.Lines_Overlay : Debug_Draw_Mode.Lines
+    mode : Debug_Draw_Mode = overlay ? .Lines_Overlay : .Lines
 
     cur_vbuf_len := len(draw.modes[mode].vertices)
     cur_ibuf_len := len(draw.modes[mode].indices)
@@ -820,19 +828,26 @@ debug_draw_push_quad :: proc(
     append(&draw.modes[mode].indices, ..indices[:])
 }
 
-debug_draw_current :: proc() -> ^Debug_Draw {
-    return game_get_debug_draw()
+debug_draw_push_line :: proc(
+    draw    : ^Debug_Draw,
+    p1      : [3]f32,
+    p2      : [3]f32,
+    color   : [4]f32,
+    overlay : bool = false,
+) {
+    assert(draw.active)
+
+    mode : Debug_Draw_Mode = overlay ? .Lines_Overlay : .Lines
+    
+    base := u16(len(draw.modes[mode].vertices))
+    
+    assert(uint(len(draw.modes[mode].vertices) + 2) <= draw.modes[mode].current_vbuf_cap, "Exceed vbuf cap!")
+    assert(uint(len(draw.modes[mode].indices) + 2)  <= draw.modes[mode].current_ibuf_cap, "Exceed ibuf cap!")
+    
+    append(&draw.modes[mode].vertices, Vertex{position = p1, color = color}, Vertex{position = p2, color = color})
+    append(&draw.modes[mode].indices, base, base + 1)
 }
 
-debug_draw_push_line :: proc(draw: ^Debug_Draw, p1, p2: [3]f32, color: [4]f32) {
-    assert(draw.active)
-    
-    mode := &draw.modes[.Lines]
-    base := u16(len(mode.vertices))
-    
-    assert(uint(len(mode.vertices) + 2) <= mode.current_vbuf_cap, "Exceed vbuf cap!")
-    assert(uint(len(mode.indices) + 2)  <= mode.current_ibuf_cap, "Exceed ibuf cap!")
-    
-    append(&mode.vertices, Vertex{position = p1, color = color}, Vertex{position = p2, color = color})
-    append(&mode.indices, base, base + 1)
+debug_draw_current :: proc() -> ^Debug_Draw {
+    return game_get_debug_draw()
 }

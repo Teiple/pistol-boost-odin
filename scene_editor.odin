@@ -1168,7 +1168,7 @@ editor_save_map :: proc(scene : ^Scene_Editor, allocator := context.allocator) {
 }
 
 editor_init_map_default :: proc(scene : ^Scene_Editor, ctx : Game_Context) {
-    free_camera_init_default(&scene.free_cam, ctx.viewport)
+    free_camera_init_default(&scene.free_cam, ctx.viewport, {2, 2, 5})
 }
 
 editor_load_map_save :: proc(allocator := context.allocator) -> (map_save : Editor_Map_Save, loaded : bool) {

@@ -66,7 +66,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             .Hit_Dust          = effects_hit_dust(&scene.particle_system)
         }
 
-        turret_init(&scene.test_turret)
+        turret_init(&scene.test_turret, &scene.physics, {.5, 1, 0})
 
         for &bone in scene.test_turret.model.bones {
             fmt.println(bone.name)
@@ -136,7 +136,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             speed        := fire_mode == .Secondary ?  f32(100) : f32(80) 
             for _ in 0..<bullet_count {
                 fire_direction.xy = rotate_vector_2d(fire_direction.xy, rand.float32_range(-spread_angle, spread_angle))
-                bullet_group_spawn_or_hit(
+                bullets_spawn_or_hit(
                     bullets   = &scene.bullets,
                     position  = fire_position,
                     direction = fire_direction,
@@ -161,7 +161,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         )
 
         // Bullets
-        bullet_group_update_3d(
+        bullets_update(
             bullets = &scene.bullets,
             physics = &scene.physics,
             effects = {
@@ -184,7 +184,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
         player_draw_3d(&scene.player, &scene.physics, renderer)
-        // bullet_group_draw(scene.bullets[:], &scene.particle_system)
+        // bullets_draw(scene.bullets[:], &scene.particle_system)
         particle_system_draw(&scene.particle_system, renderer)
         turret_draw(&scene.test_turret, renderer)
         physics_draw_debug_shapes(&scene.physics)

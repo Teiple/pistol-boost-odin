@@ -14,7 +14,7 @@ Debug_Control :: struct {
 }
 
 debug_control_init :: proc(debug : ^Debug_Control, ctx : Game_Context) {
-	free_camera_init_default(&debug.free_cam, ctx.viewport)
+	free_camera_init_default(&debug.free_cam, ctx.viewport, {2, 2, 5})
 	debug.time_scale = 1
 }
 

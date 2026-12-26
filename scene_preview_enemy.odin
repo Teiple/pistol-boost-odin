@@ -5,14 +5,22 @@ import "core:fmt"
 import "core:math"
 
 Scene_Preview_Enemy :: struct {
-    free_cam : Free_Camera,
-    turret   : Turret,
+    free_cam     : Free_Camera,
+    turret       : Turret,
+    
+    turret_hulls       : []Collider_Hull_Def,
+    turret_hulls_watch : Json_Watch([]Collider_Hull_Def),
 }
 
 SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
     init = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context) {
-        free_camera_init_default(&scene.free_cam, ctx.viewport)
-        turret_init(&scene.turret)
+        free_camera_init_default(&scene.free_cam, ctx.viewport, {.05, .5, 2})
+        scene.free_cam.mode_orthogonal.size = 1
+        scene.free_cam.mode_orthogonal.allow_shortcuts = true
+
+        turret_init(&scene.turret, nil, initial_position = {0,0,0}, preview = true)
+
+        scene.turret_hulls_watch.path = "./turret_collider_defs"
 
         for &bone in scene.turret.model.bones {
             fmt.println(bone.name)
@@ -33,6 +41,13 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
         )
     },
     update_3d = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context, dt : f32) {
+        if new_value, changed := json_watch_poll(&scene.turret_hulls_watch, dt, allocator = context.allocator); changed {
+            delete(scene.turret_hulls, allocator = context.allocator)
+            scene.turret_hulls = new_value
+        }
+
+        collider_push_debug_definitions(scene.turret_hulls, overlay = true)
+
         debug_draw_push_grid(
             draw       = debug_draw_current(),
             unit       = 1,
@@ -42,7 +57,6 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
             planes     = {.Y},
         )
         free_camera_update(&scene.free_cam, ctx, dt)
-
         turret_update(&scene.turret, ctx, dt)
     },
     input_ui  = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context, ev : sapp.Event) {

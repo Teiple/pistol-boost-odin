@@ -3,8 +3,10 @@ package main
 import "core:math/linalg"
 import "core:math"
 import "core:fmt"
+import b3 "vendor:box3d"
 
 Turret :: struct {
+	body           : b3.BodyId,
 	model          : Model,
 	position       : [3]f32,
 	aim : struct {
@@ -16,23 +18,75 @@ Turret :: struct {
 	config : struct {
 		fire_rate          : f32, 
 		fire_angle_degrees : f32,   
-	}
+	},
+	preview        : bool,
 }
 
-turret_init :: proc(turret : ^Turret, allocator := context.allocator) {
+turret_init :: proc(
+	turret           : ^Turret,
+	physics          : ^Physics,
+	initial_position : [3]f32,
+	preview          : bool = false,
+	allocator        := context.allocator,
+) {
+	turret.preview = preview
+
+	// Load turret model
 	model_init_from_glb(&turret.model, #load("assets/models/turret.glb"), allocator = allocator)
 
-	turret.position       = {0.5, 1, 0}
+	turret.position       = initial_position
 	turret.fixed_rotation = euler_degrees_to_quat({0, 90, 0})
 
 	turret.config = {
 		fire_rate          = 4,   
 		fire_angle_degrees = 5,
 	}
+
+	if turret.preview do return
+
+	// Create body
+	body_def                     := b3.DefaultBodyDef()
+	body_def.type                = .staticBody
+	body_def.position            = initial_position
+	body_def.rotation            = 1 // identity
+	body_def.motionLocks.linearZ = true
+	body_def.gravityScale        = 1
+	body_def.linearDamping       = .25
+	body_def.angularDamping      = .25
+
+	turret.body = b3.CreateBody(physics.world, body_def)
+
+	// Add colliders
+	@(static)
+	turret_hulls : [2]Collider_Hull_Def
+	turret_hulls = {
+		{
+			center   = {0, 0.7, 0},
+			radius   = .3,
+		},
+		{
+			center   = {0, 0.25, 0},
+			rotation = {0, 0, 0},
+			size     = {.55, .5, .55},
+		},
+	}
+
+	collider_attach_to_body(turret.body, turret_hulls[:], physics_filter_create(
+		collision_layer = { .Enemy_Physics },
+		collision_mask  = { .Player_Physics, .Static_World }
+	))
+
 }
 
 turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
-	lookat_position  := player_get_position(ctx.scene_vars.player, ctx.scene_vars.physics)
+	lookat_position : [3]f32
+	
+	if turret.preview {
+		lookat_position = {10, 10, 10}
+	} else {
+		lookat_position = player_get_position(ctx.scene_vars.player, ctx.scene_vars.physics)
+	}
+
 	head_position, _ := model_get_bone_global_transform(turret.model, "head", turret_get_world_matrix(turret))
 	to_lookat  := lookat_position - head_position
 	
@@ -42,27 +96,24 @@ turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
 	turret.aim.pitch = rotate_toward_angle(turret.aim.pitch, target_pitch, 5 * dt)
 	turret.aim.yaw   = rotate_toward_angle(turret.aim.yaw  , target_yaw  , 4 * dt)
 
-	if ctx.time.scaled_time > turret.last_fire_time + 1 / turret.config.fire_rate &&
-		abs(math.angle_diff(turret.aim.pitch, target_pitch)) < math.to_radians(turret.config.fire_angle_degrees) &&
-		abs(math.angle_diff(turret.aim.yaw, target_yaw)) < math.to_radians(turret.config.fire_angle_degrees) {
-		
-		pos, rot := model_get_bone_global_transform(turret.model, "tip", turret_get_world_matrix(turret))
-		debug_draw_push_sphere(
-			draw     = debug_draw_current(),
-			position = pos + linalg.mul(rot, [3]f32 {0, .09, 0}), 
-			radius   = .01,
-			color    = hsv(0),
-			overlay  = true,
-		)
+	firing : {
+		if turret.preview do break firing
 
-		bullet_group_spawn_or_hit(
-	        bullets   = ctx.scene_vars.bullets,
-	        position  = pos,
-	        direction = linalg.mul(rot, [3]f32 {0, 1, 0}),
-	        speed     = 30,
-	    )
+		if ctx.time.scaled_time > turret.last_fire_time + 1 / turret.config.fire_rate &&
+			abs(math.angle_diff(turret.aim.pitch, target_pitch)) < math.to_radians(turret.config.fire_angle_degrees) &&
+			abs(math.angle_diff(turret.aim.yaw, target_yaw)) < math.to_radians(turret.config.fire_angle_degrees) {
+			
+			muzzle_position, muzzle_rotation := model_get_bone_global_transform(turret.model, "tip", turret_get_world_matrix(turret))
 
-	    turret.last_fire_time = ctx.time.scaled_time
+			bullets_spawn_or_hit(
+		        bullets   = ctx.scene_vars.bullets,
+		        position  = muzzle_position,
+		        direction = linalg.mul(muzzle_rotation, [3]f32 {0, 1, 0}),
+		        speed     = 30,
+		    )
+
+		    turret.last_fire_time = ctx.time.scaled_time
+		}
 	}
 
 	model_update_bone_by_name(&turret.model, "head", local_rotation = linalg.quaternion_from_pitch_yaw_roll(
@@ -82,7 +133,7 @@ turret_destroy :: proc(turret : ^Turret) {
 
 turret_draw :: proc(turret : ^Turret, renderer : ^Renderer) {
 	body_mat := turret_get_world_matrix(turret)
-	renderer_draw_model(renderer, turret.model, body_mat, wireframe = false, tint = 1)
+	renderer_draw_model(renderer, turret.model, body_mat, wireframe = false, tint = .5)
 	renderer_draw_model(renderer, turret.model, body_mat, wireframe = true,  tint = .2)
 }
 

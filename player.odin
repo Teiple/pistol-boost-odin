@@ -10,12 +10,6 @@ Player_Fire_Mode :: enum {
 	Secondary,
 }
 
-Hit_Box :: struct {
-	position : [3]f32,
-	size     : [3]f32,
-	rotation : quaternion128,
-}
-
 Player :: struct {
     model : Model,
     visual_offset : struct {
@@ -29,7 +23,6 @@ Player :: struct {
 	visual_interpolation_index : int, 
 
 	last_aim_vector : [3]f32,
-	hit_boxes : []Hit_Box,
 }
 
 player_init :: proc(
@@ -47,7 +40,7 @@ player_init :: proc(
 	body_def                     := b3.DefaultBodyDef()
 	body_def.type                = .dynamicBody
 	body_def.position            = position
-	body_def.rotation            = linalg.QUATERNIONF32_IDENTITY
+	body_def.rotation            = 1 // identity
 	body_def.motionLocks.linearZ = true
 	body_def.gravityScale        = 1
 	body_def.linearDamping       = .25
@@ -55,81 +48,33 @@ player_init :: proc(
 
 	player.body = b3.CreateBody(physics.world, body_def)
 
-	box_colliders := [?]struct {
-		size:     [3]f32,
-		position: [3]f32,
-		rotation: quaternion128,
-	} {
-		{
+	@(static)
+	player_collision_hulls : [2]Collider_Hull_Def
+
+	player_collision_hulls = {
+		Collider_Box_Def {
 			size     = {0.191, 0.060, 0.034},
-			position = {0.033, 0.001, 0},
-			rotation = euler_degrees_to_quat({0, 0, 0}),
+			center   = {0.033, 0.001, 0},
+			rotation = {0, 0, 0},
 		},
-		{
+		Collider_Box_Def {
 			size     = {0.065, 0.106, 0.032},
-			position = {-0.024, -0.070, 0},
-			rotation = euler_degrees_to_quat({0, 0, -12.086}),
+			center   = {-0.024, -0.070, 0},
+			rotation = {0, 0, -12.086},
 		},
 	}
 
-	for box in box_colliders {
-		half_size := box.size * 0.5
-		box_hull := b3.MakeBoxHull(half_size.x, half_size.y, half_size.z)
-		shape_def := b3.DefaultShapeDef()
-		shape_def.baseMaterial.friction = 0.5
-		shape_def.density = 1100
-		shape_def.filter = physics_filter_create(
-			{.Player_Physics},
-			{.Static_World, .Enemy_Physics},
-		)
+	collider_attach_to_body(player.body, player_collision_hulls[:], physics_filter_create(
+		collision_layer = { .Player_Physics },
+		collision_mask  = { .Enemy_Physics, .Static_World },
+	))
 
-		_ = b3.CreateTransformedHullShape(
-			player.body,
-			shape_def,
-			&box_hull.base,
-			{p = box.position, q = box.rotation},
-			{1, 1, 1},
-		)
-	}
-
-	hit_boxes := [?]Hit_Box {
-		{
-			size = {0.191, 0.060, 0.034} * 0.98,
-			position = {0.033, 0.001, 0} * 0.98,
-			rotation = euler_degrees_to_quat({0, 0, 0}),
-		},
-		{
-			size = {0.065, 0.106, 0.032} * 0.98,
-			position = {-0.024, -0.070, 0} * 0.98,
-			rotation = euler_degrees_to_quat({0, 0, -12.086}),
-		},
-	}
-
-	for box in hit_boxes {
-		half_size := box.size * 0.5
-		box_hull  := b3.MakeBoxHull(half_size.x, half_size.y, half_size.z)
-		shape_def := b3.DefaultShapeDef()
-		shape_def.isSensor = true
-		shape_def.density = 0
-		shape_def.filter = physics_filter_create({.Player_Hitbox})
-
-		_ = b3.CreateTransformedHullShape(
-			player.body,
-			shape_def,
-			&box_hull.base,
-			{p = box.position, q = box.rotation},
-			{1, 1, 1},
-		)
-	}
-
-	player.hit_boxes = slice.clone(hit_boxes[:], context.allocator)
 	player.visual_interpolation_index = physics_add_interpolatable_body(
 		physics, player.body
 	)
 }
 
 player_destroy :: proc(player: ^Player) {
-	delete(player.hit_boxes[:], context.allocator)
 	model_destroy(&player.model)
 }
 

@@ -52,8 +52,9 @@ Physics :: struct {
 
 physics_init :: proc(physics: ^Physics, allocator := context.allocator) {
 	world_def                  := b3.DefaultWorldDef()
-	world_def.gravity          = {0, PHYSICS_GRAVITY, 0}
-	world_def.createDebugShape = b3_create_debug_shape
+	world_def.gravity           = {0, PHYSICS_GRAVITY, 0}
+	world_def.createDebugShape  = b3_create_debug_shape
+	world_def.destroyDebugShape = b3_destroy_debug_shape
 	
 	physics.world           = b3.CreateWorld(world_def)
 	physics.accumulator     = 0
@@ -88,11 +89,11 @@ physics_add_interpolatable_body :: proc(physics : ^Physics, body : b3.BodyId) ->
 }
 
 // For teleportion or transform after created
-// physics_force_update_interpolatable_body :: proc(physics : ^Physics, interpolatable_index : int) {
-// 	interpolatable := &physics.interpolatables[interpolatable_index]
-// 	interpolatable.previous_position = b3.Body_GetPosition(interpolatable.body_id)
-// 	interpolatable.previous_rotation = b3.Body_GetRotation(interpolatable.body_id)
-// }
+physics_force_update_interpolatable_body :: proc(physics : ^Physics, interpolatable_index : int) {
+	interpolatable := &physics.interpolatables[interpolatable_index]
+	interpolatable.previous_position = b3.Body_GetPosition(interpolatable.body_id)
+	interpolatable.previous_rotation = b3.Body_GetRotation(interpolatable.body_id)
+}
 
 physics_destroy :: proc(physics: ^Physics) {
 	b3.DestroyWorld(physics.world)

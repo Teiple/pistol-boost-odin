@@ -52,7 +52,7 @@ bullet_config_instance :: proc(config: ^Bullet_Config, variant : ^$V) -> Bullet_
     return { base = config, variant = variant}
 }
 
-bullet_group_spawn_or_hit :: proc(
+bullets_spawn_or_hit :: proc(
     bullets   : ^Bullets,
     position  : [3]f32,
     direction : [3]f32,
@@ -79,7 +79,7 @@ bullet_get_hit_query_filter :: proc() -> b3.QueryFilter {
     )
 }
 
-bullet_group_update_3d :: proc(
+bullets_update :: proc(
     bullets : ^Bullets,
     physics : ^Physics,
 
