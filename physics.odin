@@ -72,7 +72,7 @@ physics_init :: proc(physics: ^Physics, allocator := context.allocator) {
 	physics.b3_debug_draw.ctx           = debug_draw_current()
 }
 
-physics_draw_debug_shapes :: proc(physics: ^Physics) {
+physics_draw_b3_debug_draw :: proc(physics: ^Physics) {
 	b3.World_Draw(physics.world, &physics.b3_debug_draw, transmute(u64)ALL_PHYSICS_LAYERS)
 }
 

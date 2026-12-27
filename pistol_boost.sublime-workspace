@@ -4,16 +4,112 @@
 		"selected_items":
 		[
 			[
+				"debug_control_u",
+				"debug_control_update"
+			],
+			[
+				"act",
+				"active"
+			],
+			[
+				"deb",
+				"debug"
+			],
+			[
+				"sce",
+				"scene_vars"
+			],
+			[
+				"de",
+				"debug_control"
+			],
+			[
+				"physics_d",
+				"physics_draw_debug_shapes"
+			],
+			[
+				"ph",
+				"physics"
+			],
+			[
+				"uns",
+				"unscaled_time"
+			],
+			[
+				"s",
+				"size_ramp"
+			],
+			[
+				"Hit_",
+				"Hit_Energy"
+			],
+			[
+				"sc",
+				"scene"
+			],
+			[
+				"Bullet",
+				"Bullet_Trail_Fade"
+			],
+			[
+				"eff",
+				"effect"
+			],
+			[
+				"effect_in",
+				"effect_intializers"
+			],
+			[
+				"add",
+				"added_named_effects"
+			],
+			[
+				"Efdf",
+				"Effect_Id"
+			],
+			[
+				"Part",
+				"Particle_Effect"
+			],
+			[
+				"color_",
+				"color_ramp"
+			],
+			[
+				"size",
+				"size_ramp"
+			],
+			[
+				"con",
+				"config"
+			],
+			[
+				"is",
+				"is_hitbox"
+			],
+			[
+				"bu",
+				"bullet"
+			],
+			[
+				"le",
+				"length"
+			],
+			[
+				"Coll",
+				"Collider_Hull_Def"
+			],
+			[
+				"tu",
+				"turret_hulls_watch"
+			],
+			[
 				"BAC",
 				"BACKSPACE"
 			],
 			[
 				"debug_draw_push",
 				"debug_draw_push_geometry"
-			],
-			[
-				"deb",
-				"debug_draw_end"
 			],
 			[
 				"inde",
@@ -36,20 +132,12 @@
 				"mode_orthogonal"
 			],
 			[
-				"sc",
-				"scene"
-			],
-			[
 				"m",
 				"mode_orthogonal"
 			],
 			[
 				"ass",
 				"assert"
-			],
-			[
-				"sce",
-				"scene"
 			],
 			[
 				"imp",
@@ -64,19 +152,11 @@
 				"half_size"
 			],
 			[
-				"Coll",
-				"Collider_Hull_Def"
-			],
-			[
 				"json_",
 				"json_watch_poll"
 			],
 			[
 				"b",
-				"bullets"
-			],
-			[
-				"bu",
 				"bullets"
 			],
 			[
@@ -256,10 +336,6 @@
 				"emitter_index"
 			],
 			[
-				"eff",
-				"effect_index"
-			],
-			[
 				"emitt",
 				"emitter"
 			],
@@ -300,10 +376,6 @@
 				"Particle_Emitter"
 			],
 			[
-				"le",
-				"length"
-			],
-			[
 				"lia",
 				"linalg"
 			],
@@ -338,10 +410,6 @@
 			[
 				"particle_system_pus",
 				"particle_system_push_immediate_particle"
-			],
-			[
-				"Part",
-				"Particle_System"
 			],
 			[
 				"f",
@@ -446,435 +514,2297 @@
 			[
 				"gra",
 				"gradient"
-			],
-			[
-				"Gra",
-				"Gradient_Keyframe"
-			],
-			[
-				"P",
-				"Particle_System_Range"
-			],
-			[
-				"par",
-				"Particle_System"
-			],
-			[
-				"gr",
-				"gradient"
-			],
-			[
-				"off",
-				"offset"
-			],
-			[
-				"particle_e",
-				"particle_emitters"
-			],
-			[
-				"of",
-				"offset"
-			],
-			[
-				"parti",
-				"particle_emitters"
-			],
-			[
-				"ran",
-				"range"
-			],
-			[
-				"co",
-				"count"
-			],
-			[
-				"o",
-				"offset"
-			],
-			[
-				"Particle_",
-				"Particle_Emitter"
-			],
-			[
-				"gpu",
-				"gpu_instancing"
-			],
-			[
-				"sp",
-				"spread_angle"
-			],
-			[
-				"ri",
-				"right"
-			],
-			[
-				"Vec",
-				"Vec3"
-			],
-			[
-				"te",
-				"texture_images"
 			]
 		]
 	},
 	"buffers":
 	[
 		{
-			"file": "collider.odin",
-			"file_size": 1854,
-			"file_write_time": 134427676508463006,
-			"redo_stack":
-			[
-				[
-					18,
-					1,
-					"left_delete",
-					null,
-					"BQAAAI4GAAAAAAAAjwYAAAAAAAAAAAAAjwYAAAAAAACQBgAAAAAAAAAAAACQBgAAAAAAAJEGAAAAAAAAAAAAAJEGAAAAAAAAkgYAAAAAAAAAAAAAkgYAAAAAAACTBgAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACOBgAAAAAAAI4GAAAAAAAAAAAAAAAA8L8"
-				]
-			],
+			"file": "scene_gameplay.odin",
+			"file_size": 7133,
+			"file_write_time": 134428643414591349,
 			"settings":
 			{
-				"buffer_size": 1854,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "camera.odin",
-			"file_size": 8872,
-			"file_write_time": 134427678821017394,
-			"settings":
-			{
-				"buffer_size": 8872,
+				"buffer_size": 7133,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			},
 			"undo_stack":
 			[
 				[
-					13,
-					1,
-					"insert",
-					{
-						"characters": "\n"
-					},
-					"AgAAAD8SAAAAAAAAQBIAAAAAAAAAAAAAQBIAAAAAAABQEgAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAA/EgAAAAAAAD8SAAAAAAAAAAAAAAAAWEA"
-				],
-				[
-					15,
-					1,
-					"paste",
-					null,
-					"AQAAAD8SAAAAAAAATRIAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAA/EgAAAAAAAD8SAAAAAAAAAAAAAAAAWEA"
-				],
-				[
-					21,
+					3,
 					1,
 					"left_delete",
 					null,
-					"AQAAAEUSAAAAAAAARRIAAAAAAAAHAAAAUEFHRV9VUA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABMEgAAAAAAAEUSAAAAAAAAAAAAAAAA8L8"
+					"AQAAAJ0YAAAAAAAAnRgAAAAAAAAZAAAAcGh5c2ljc19kcmF3X2RlYnVnX3NoYXBlcw",
+					"AQAAAAAAAAABAAAAnRgAAAAAAAC2GAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					4,
+					1,
+					"insert",
+					{
+						"characters": "ph"
+					},
+					"AgAAAJ0YAAAAAAAAnhgAAAAAAAAAAAAAnhgAAAAAAACfGAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnRgAAAAAAACdGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					13,
+					1,
+					"insert_completion",
+					{
+						"completion": "physics",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "physics"
+					},
+					"AgAAAJ0YAAAAAAAAnRgAAAAAAAACAAAAcGidGAAAAAAAAKQYAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnxgAAAAAAACfGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					14,
+					1,
+					"insert",
+					{
+						"characters": "_d"
+					},
+					"AgAAAKQYAAAAAAAApRgAAAAAAAAAAAAApRgAAAAAAACmGAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAApBgAAAAAAACkGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					18,
+					1,
+					"insert_completion",
+					{
+						"completion": "physics_draw_debug_shapes",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "physics_draw_debug_shapes"
+					},
+					"AgAAAJ0YAAAAAAAAnRgAAAAAAAAJAAAAcGh5c2ljc19knRgAAAAAAAC2GAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAphgAAAAAAACmGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					19,
+					12,
+					"left_delete",
+					null,
+					"DAAAALUYAAAAAAAAtRgAAAAAAAABAAAAc7QYAAAAAAAAtBgAAAAAAAABAAAAZbMYAAAAAAAAsxgAAAAAAAABAAAAcLIYAAAAAAAAshgAAAAAAAABAAAAYbEYAAAAAAAAsRgAAAAAAAABAAAAaLAYAAAAAAAAsBgAAAAAAAABAAAAc68YAAAAAAAArxgAAAAAAAABAAAAX64YAAAAAAAArhgAAAAAAAABAAAAZ60YAAAAAAAArRgAAAAAAAABAAAAdawYAAAAAAAArBgAAAAAAAABAAAAYqsYAAAAAAAAqxgAAAAAAAABAAAAZaoYAAAAAAAAqhgAAAAAAAABAAAAZA",
+					"AQAAAAAAAAABAAAAthgAAAAAAAC2GAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					20,
+					1,
+					"insert",
+					{
+						"characters": "b3_debyug"
+					},
+					"CQAAAKoYAAAAAAAAqxgAAAAAAAAAAAAAqxgAAAAAAACsGAAAAAAAAAAAAACsGAAAAAAAAK0YAAAAAAAAAAAAAK0YAAAAAAAArhgAAAAAAAAAAAAArhgAAAAAAACvGAAAAAAAAAAAAACvGAAAAAAAALAYAAAAAAAAAAAAALAYAAAAAAAAsRgAAAAAAAAAAAAAsRgAAAAAAACyGAAAAAAAAAAAAACyGAAAAAAAALMYAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqhgAAAAAAACqGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					21,
+					3,
+					"left_delete",
+					null,
+					"AwAAALIYAAAAAAAAshgAAAAAAAABAAAAZ7EYAAAAAAAAsRgAAAAAAAABAAAAdbAYAAAAAAAAsBgAAAAAAAABAAAAeQ",
+					"AQAAAAAAAAABAAAAsxgAAAAAAACzGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					22,
 					1,
 					"insert",
 					{
-						"characters": "SPA"
+						"characters": "ug_draw"
 					},
-					"AwAAAEUSAAAAAAAARhIAAAAAAAAAAAAARhIAAAAAAABHEgAAAAAAAAAAAABHEgAAAAAAAEgSAAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABFEgAAAAAAAEUSAAAAAAAAAAAAAAAA8L8"
+					"BwAAALAYAAAAAAAAsRgAAAAAAAAAAAAAsRgAAAAAAACyGAAAAAAAAAAAAACyGAAAAAAAALMYAAAAAAAAAAAAALMYAAAAAAAAtBgAAAAAAAAAAAAAtBgAAAAAAAC1GAAAAAAAAAAAAAC1GAAAAAAAALYYAAAAAAAAAAAAALYYAAAAAAAAtxgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsBgAAAAAAACwGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					23,
+					24,
 					1,
-					"insert_completion",
+					"insert",
 					{
-						"completion": "SPACE",
-						"format": "text",
-						"keep_prefix": false,
-						"must_insert": false,
-						"trigger": "SPACE"
+						"characters": ","
 					},
-					"AgAAAEUSAAAAAAAARRIAAAAAAAADAAAAU1BBRRIAAAAAAABKEgAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABIEgAAAAAAAEgSAAAAAAAAAAAAAAAA8L8"
+					"AQAAAMYYAAAAAAAAxxgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAxhgAAAAAAADGGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					25,
 					1,
 					"insert",
 					{
-						"characters": "\n\t"
+						"characters": " ct"
 					},
-					"AwAAAEsSAAAAAAAATBIAAAAAAAAAAAAATBIAAAAAAABcEgAAAAAAAAAAAABcEgAAAAAAAGASAAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABLEgAAAAAAAEsSAAAAAAAAAAAAAAAA8L8"
+					"AwAAAMcYAAAAAAAAyBgAAAAAAAAAAAAAyBgAAAAAAADJGAAAAAAAAAAAAADJGAAAAAAAAMoYAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAxxgAAAAAAADHGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					30,
+					26,
 					1,
-					"paste",
-					null,
-					"AQAAAEwSAAAAAAAAfBIAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABgEgAAAAAAAGASAAAAAAAAAAAAAAAAXkA"
+					"insert_completion",
+					{
+						"completion": "ctx",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "ctx"
+					},
+					"AgAAAMgYAAAAAAAAyBgAAAAAAAACAAAAY3TIGAAAAAAAAMsYAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyhgAAAAAAADKGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					31,
+					33,
 					1,
-					"cut",
-					null,
-					"AQAAAHwSAAAAAAAAfBIAAAAAAAAVAAAAICAgICAgICAgICAgICAgICAgICAK",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACQEgAAAAAAAJASAAAAAAAAAAAAAAAA8L8"
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"BQAAAJ0YAAAAAAAAnhgAAAAAAAAAAAAAnhgAAAAAAACmGAAAAAAAAAAAAACmGAAAAAAAAKcYAAAAAAAAAAAAAKcYAAAAAAAArxgAAAAAAAAAAAAAnhgAAAAAAACeGAAAAAAAAAgAAAAgICAgICAgIA",
+					"AQAAAAAAAAABAAAAnRgAAAAAAACdGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					35,
 					1,
 					"insert",
 					{
-						"characters": "BACK"
+						"characters": "\t"
 					},
-					"BAAAAEUSAAAAAAAARhIAAAAAAAAFAAAAU1BBQ0VGEgAAAAAAAEcSAAAAAAAAAAAAAEcSAAAAAAAASBIAAAAAAAAAAAAASBIAAAAAAABJEgAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABKEgAAAAAAAEUSAAAAAAAAAAAAAAAA8L8"
+					"AQAAAJ0YAAAAAAAAoRgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAnRgAAAAAAACdGAAAAAAAAAAAAAAAAExA"
 				],
 				[
-					36,
+					37,
 					1,
-					"insert_completion",
-					{
-						"completion": "BACKSPACE",
-						"format": "text",
-						"keep_prefix": false,
-						"must_insert": false,
-						"trigger": "BACKSPACE"
-					},
-					"AgAAAEUSAAAAAAAARRIAAAAAAAAEAAAAQkFDS0USAAAAAAAAThIAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABJEgAAAAAAAEkSAAAAAAAAAAAAAAAA8L8"
+					"reindent",
+					null,
+					"AQAAAKIYAAAAAAAAqhgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAohgAAAAAAACiGAAAAAAAAAAAAAAAAFVA"
 				],
 				[
-					40,
+					38,
 					1,
 					"insert",
 					{
-						"characters": "O"
+						"characters": "if"
 					},
-					"AQAAAHUSAAAAAAAAdhIAAAAAAAAKAAAAT3J0aG9nb25hbA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAB/EgAAAAAAAHUSAAAAAAAAAAAAAAAA8L8"
+					"AgAAAKoYAAAAAAAAqxgAAAAAAAAAAAAAqxgAAAAAAACsGAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqhgAAAAAAACqGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					39,
+					1,
+					"insert",
+					{
+						"characters": " ctx.de"
+					},
+					"BwAAAKwYAAAAAAAArRgAAAAAAAAAAAAArRgAAAAAAACuGAAAAAAAAAAAAACuGAAAAAAAAK8YAAAAAAAAAAAAAK8YAAAAAAAAsBgAAAAAAAAAAAAAsBgAAAAAAACxGAAAAAAAAAAAAACxGAAAAAAAALIYAAAAAAAAAAAAALIYAAAAAAAAsxgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAArBgAAAAAAACsGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					41,
 					1,
-					"left_delete",
-					null,
-					"AQAAAHUSAAAAAAAAdRIAAAAAAAABAAAATw",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAB2EgAAAAAAAHYSAAAAAAAAAAAAAAAA8L8"
+					"insert_completion",
+					{
+						"completion": "debug_control",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "debug_control"
+					},
+					"AgAAALEYAAAAAAAAsRgAAAAAAAACAAAAZGWxGAAAAAAAAL4YAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsxgAAAAAAACzGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					42,
 					1,
 					"insert",
 					{
-						"characters": "Per"
+						"characters": " "
 					},
-					"AwAAAHUSAAAAAAAAdhIAAAAAAAAAAAAAdhIAAAAAAAB3EgAAAAAAAAAAAAB3EgAAAAAAAHgSAAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAB1EgAAAAAAAHUSAAAAAAAAAAAAAAAA8L8"
+					"AQAAAL4YAAAAAAAAvxgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvhgAAAAAAAC+GAAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					43,
 					1,
-					"insert_completion",
+					"insert_snippet",
 					{
-						"completion": "Perspective",
-						"format": "text",
-						"keep_prefix": false,
-						"must_insert": false,
-						"trigger": "Perspective"
+						"contents": "{$0}"
 					},
-					"AgAAAHUSAAAAAAAAdRIAAAAAAAADAAAAUGVydRIAAAAAAACAEgAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAB4EgAAAAAAAHgSAAAAAAAAAAAAAAAA8L8"
+					"AQAAAL8YAAAAAAAAwRgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvxgAAAAAAAC/GAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					44,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"BgAAAMAYAAAAAAAAwRgAAAAAAAAAAAAAwRgAAAAAAADJGAAAAAAAAAAAAADJGAAAAAAAAMoYAAAAAAAAAAAAAMoYAAAAAAAA0hgAAAAAAAAAAAAAwRgAAAAAAADBGAAAAAAAAAgAAAAgICAgICAgIMEYAAAAAAAAzRgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAwBgAAAAAAADAGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					46,
 					1,
-					"insert",
-					{
-						"characters": "\ncame"
-					},
-					"BgAAAIASAAAAAAAAgRIAAAAAAAAAAAAAgRIAAAAAAACVEgAAAAAAAAAAAACVEgAAAAAAAJYSAAAAAAAAAAAAAJYSAAAAAAAAlxIAAAAAAAAAAAAAlxIAAAAAAACYEgAAAAAAAAAAAACYEgAAAAAAAJkSAAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACAEgAAAAAAAIASAAAAAAAAAAAAAAAAckA"
-				],
-				[
-					47,
-					4,
-					"left_delete",
+					"swap_line_up",
 					null,
-					"BAAAAJgSAAAAAAAAmBIAAAAAAAABAAAAZZcSAAAAAAAAlxIAAAAAAAABAAAAbZYSAAAAAAAAlhIAAAAAAAABAAAAYZUSAAAAAAAAlRIAAAAAAAABAAAAYw",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACZEgAAAAAAAJkSAAAAAAAAAAAAAAAA8L8"
+					"AgAAANgYAAAAAAAA2BgAAAAAAAA4AAAAICAgICAgICBwaHlzaWNzX2RyYXdfYjNfZGVidWdfZHJhdygmc2NlbmUucGh5c2ljcywgY3R4KQrOGAAAAAAAAAYZAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5BgAAAAAAADkGAAAAAAAAAAAAAAAAFVA"
 				],
 				[
 					48,
 					1,
 					"insert",
 					{
-						"characters": "fre"
+						"characters": "\t"
 					},
-					"AwAAAJUSAAAAAAAAlhIAAAAAAAAAAAAAlhIAAAAAAACXEgAAAAAAAAAAAACXEgAAAAAAAJgSAAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACVEgAAAAAAAJUSAAAAAAAAAAAAAAAA8L8"
+					"AgAAANYYAAAAAAAA2hgAAAAAAAAAAAAAwRgAAAAAAADBGAAAAAAAAAwAAAAgICAgICAgICAgICA",
+					"AQAAAAAAAAABAAAA1hgAAAAAAADWGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					49,
+					50,
 					1,
-					"insert_completion",
-					{
-						"completion": "free_cam",
-						"format": "text",
-						"keep_prefix": false,
-						"must_insert": false,
-						"trigger": "free_cam"
-					},
-					"AgAAAJUSAAAAAAAAlRIAAAAAAAADAAAAZnJllRIAAAAAAACdEgAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACYEgAAAAAAAJgSAAAAAAAAAAAAAAAA8L8"
-				],
-				[
-					51,
-					2,
 					"cut",
 					null,
-					"AgAAAJUSAAAAAAAAlRIAAAAAAAAIAAAAZnJlZV9jYW2BEgAAAAAAAIESAAAAAAAAFQAAACAgICAgICAgICAgICAgICAgICAgCg",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACdEgAAAAAAAJUSAAAAAAAAAAAAAAAA8L8"
+					"AQAAAMEYAAAAAAAAwRgAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAAwRgAAAAAAADBGAAAAAAAAAAAAAAAAFVA"
 				],
 				[
-					70,
+					52,
 					1,
 					"insert",
 					{
-						"characters": "\t"
+						"characters": " "
 					},
-					"AQAAAK8dAAAAAAAAsx0AAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACvHQAAAAAAAK8dAAAAAAAAAAAAAAAASEA"
+					"AQAAALEYAAAAAAAAshgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsRgAAAAAAACxGAAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					71,
+					54,
+					1,
+					"insert",
+					{
+						"characters": "sce"
+					},
+					"AwAAALEYAAAAAAAAshgAAAAAAAAAAAAAshgAAAAAAACzGAAAAAAAAAAAAACzGAAAAAAAALQYAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsRgAAAAAAACxGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					56,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene_vars",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene_vars"
+					},
+					"AgAAALEYAAAAAAAAsRgAAAAAAAADAAAAc2NlsRgAAAAAAAC7GAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtBgAAAAAAAC0GAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					57,
+					1,
+					"insert",
+					{
+						"characters": "."
+					},
+					"AQAAALsYAAAAAAAAvBgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuxgAAAAAAAC7GAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					59,
 					1,
 					"left_delete",
 					null,
-					"AQAAAK8dAAAAAAAArx0AAAAAAAAEAAAAICAgIA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACzHQAAAAAAALMdAAAAAAAAAAAAAAAA8L8"
+					"AQAAALwYAAAAAAAAvBgAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAvRgAAAAAAAC9GAAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					72,
+					61,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAMkYAAAAAAAAyhgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyRgAAAAAAADJGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					62,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMkYAAAAAAAAyRgAAAAAAAABAAAALA",
+					"AQAAAAAAAAABAAAAyhgAAAAAAADKGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					63,
+					1,
+					"insert",
+					{
+						"characters": "."
+					},
+					"AQAAAMkYAAAAAAAAyhgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyRgAAAAAAADJGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					109,
+					2,
+					"left_delete",
+					null,
+					"AgAAAAMZAAAAAAAAAxkAAAAAAAAEAAAAIGN0eAIZAAAAAAAAAhkAAAAAAAABAAAALA",
+					"AQAAAAAAAAABAAAAAxkAAAAAAAAHGQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					112,
+					1,
+					"insert",
+					{
+						"characters": "f"
+					},
+					"AQAAAMoYAAAAAAAAyxgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyhgAAAAAAADKGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					113,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMoYAAAAAAAAyhgAAAAAAAABAAAAZg",
+					"AQAAAAAAAAABAAAAyxgAAAAAAADLGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					114,
+					1,
+					"insert",
+					{
+						"characters": "deb"
+					},
+					"AwAAAMoYAAAAAAAAyxgAAAAAAAAAAAAAyxgAAAAAAADMGAAAAAAAAAAAAADMGAAAAAAAAM0YAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyhgAAAAAAADKGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					118,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMoYAAAAAAAAyhgAAAAAAAADAAAAZGVi",
+					"AQAAAAAAAAABAAAAzRgAAAAAAADKGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					119,
+					1,
+					"insert",
+					{
+						"characters": "b3"
+					},
+					"AgAAAMoYAAAAAAAAyxgAAAAAAAAAAAAAyxgAAAAAAADMGAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyhgAAAAAAADKGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					120,
+					1,
+					"insert_completion",
+					{
+						"completion": "b3_debug_draw",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "b3_debug_draw"
+					},
+					"AgAAAMoYAAAAAAAAyhgAAAAAAAACAAAAYjPKGAAAAAAAANcYAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzBgAAAAAAADMGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					125,
+					1,
+					"insert",
+					{
+						"characters": ".s"
+					},
+					"AgAAADgNAAAAAAAAOQ0AAAAAAAAAAAAAOQ0AAAAAAAA6DQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOA0AAAAAAAA4DQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					126,
+					1,
+					"left_delete",
+					null,
+					"AQAAADkNAAAAAAAAOQ0AAAAAAAABAAAAcw",
+					"AQAAAAAAAAABAAAAOg0AAAAAAAA6DQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					127,
+					1,
+					"insert",
+					{
+						"characters": "av"
+					},
+					"AgAAADkNAAAAAAAAOg0AAAAAAAAAAAAAOg0AAAAAAAA7DQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOQ0AAAAAAAA5DQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					128,
+					1,
+					"left_delete",
+					null,
+					"AQAAADoNAAAAAAAAOg0AAAAAAAABAAAAdg",
+					"AQAAAAAAAAABAAAAOw0AAAAAAAA7DQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					129,
+					1,
+					"insert",
+					{
+						"characters": "ct"
+					},
+					"AgAAADoNAAAAAAAAOw0AAAAAAAAAAAAAOw0AAAAAAAA8DQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOg0AAAAAAAA6DQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					132,
+					1,
+					"insert_completion",
+					{
+						"completion": "active",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "active"
+					},
+					"AgAAADkNAAAAAAAAOQ0AAAAAAAADAAAAYWN0OQ0AAAAAAAA/DQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAPA0AAAAAAAA8DQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					138,
+					1,
+					"insert",
+					{
+						"characters": "active."
+					},
+					"BwAAANEYAAAAAAAA0hgAAAAAAAAAAAAA0hgAAAAAAADTGAAAAAAAAAAAAADTGAAAAAAAANQYAAAAAAAAAAAAANQYAAAAAAAA1RgAAAAAAAAAAAAA1RgAAAAAAADWGAAAAAAAAAAAAADWGAAAAAAAANcYAAAAAAAAAAAAANcYAAAAAAAA2BgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA0RgAAAAAAADRGAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					141,
+					1,
+					"insert",
+					{
+						"characters": "_3d"
+					},
+					"AwAAAOoWAAAAAAAA6xYAAAAAAAAAAAAA6xYAAAAAAADsFgAAAAAAAAAAAADsFgAAAAAAAO0WAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6hYAAAAAAADqFgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					142,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAO0WAAAAAAAA7hYAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7RYAAAAAAADtFgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					143,
+					1,
+					"left_delete",
+					null,
+					"AQAAAO0WAAAAAAAA7RYAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA7hYAAAAAAADuFgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					159,
+					1,
+					"insert",
+					{
+						"characters": "_3d"
+					},
+					"AwAAAHobAAAAAAAAexsAAAAAAAAAAAAAexsAAAAAAAB8GwAAAAAAAAAAAAB8GwAAAAAAAH0bAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAehsAAAAAAAB6GwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					160,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAH0bAAAAAAAAfhsAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAfRsAAAAAAAB9GwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					161,
+					1,
+					"left_delete",
+					null,
+					"AQAAAH0bAAAAAAAAfRsAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAfhsAAAAAAAB+GwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					175,
+					1,
+					"insert",
+					{
+						"characters": "\ndeb"
+					},
+					"BQAAABkKAAAAAAAAGgoAAAAAAAAAAAAAGgoAAAAAAAAiCgAAAAAAAAAAAAAiCgAAAAAAACMKAAAAAAAAAAAAACMKAAAAAAAAJAoAAAAAAAAAAAAAJAoAAAAAAAAlCgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAGQoAAAAAAAAZCgAAAAAAAAAAAAAA2IBA"
+				],
+				[
+					176,
+					1,
+					"insert_completion",
+					{
+						"completion": "debug_control",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "debug_control"
+					},
+					"AgAAACIKAAAAAAAAIgoAAAAAAAADAAAAZGViIgoAAAAAAAAvCgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAJQoAAAAAAAAlCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					177,
+					1,
+					"insert",
+					{
+						"characters": "_u"
+					},
+					"AgAAAC8KAAAAAAAAMAoAAAAAAAAAAAAAMAoAAAAAAAAxCgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAALwoAAAAAAAAvCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					184,
+					1,
+					"insert_completion",
+					{
+						"completion": "debug_control_update",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "debug_control_update"
+					},
+					"AgAAACIKAAAAAAAAIgoAAAAAAAAPAAAAZGVidWdfY29udHJvbF91IgoAAAAAAAA2CgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAMQoAAAAAAAAxCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					185,
+					1,
+					"insert",
+					{
+						"characters": "_ui"
+					},
+					"AwAAADYKAAAAAAAANwoAAAAAAAAAAAAANwoAAAAAAAA4CgAAAAAAAAAAAAA4CgAAAAAAADkKAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAANgoAAAAAAAA2CgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					186,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAADkKAAAAAAAAOgoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOQoAAAAAAAA5CgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					187,
+					1,
+					"left_delete",
+					null,
+					"AQAAADkKAAAAAAAAOQoAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAOgoAAAAAAAA6CgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					188,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAADkKAAAAAAAAOwoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOQoAAAAAAAA5CgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					189,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAADoKAAAAAAAAOwoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOgoAAAAAAAA6CgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					190,
+					1,
+					"left_delete",
+					null,
+					"AQAAADoKAAAAAAAAOgoAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAOwoAAAAAAAA7CgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					191,
+					1,
+					"insert",
+					{
+						"characters": "&sc"
+					},
+					"AwAAADoKAAAAAAAAOwoAAAAAAAAAAAAAOwoAAAAAAAA8CgAAAAAAAAAAAAA8CgAAAAAAAD0KAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOgoAAAAAAAA6CgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					192,
+					1,
+					"insert_completion",
+					{
+						"completion": "scene",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "scene"
+					},
+					"AgAAADsKAAAAAAAAOwoAAAAAAAACAAAAc2M7CgAAAAAAAEAKAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAPQoAAAAAAAA9CgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					193,
+					1,
+					"insert",
+					{
+						"characters": ".de"
+					},
+					"AwAAAEAKAAAAAAAAQQoAAAAAAAAAAAAAQQoAAAAAAABCCgAAAAAAAAAAAABCCgAAAAAAAEMKAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQAoAAAAAAABACgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					194,
+					1,
+					"insert_completion",
+					{
+						"completion": "debug_control",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "debug_control"
+					},
+					"AgAAAEEKAAAAAAAAQQoAAAAAAAACAAAAZGVBCgAAAAAAAE4KAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQwoAAAAAAABDCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					195,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAE4KAAAAAAAATwoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATgoAAAAAAABOCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					196,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAE8KAAAAAAAAUAoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATwoAAAAAAABPCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					200,
 					1,
 					"insert",
 					{
 						"characters": "\n"
 					},
-					"AgAAAK8dAAAAAAAAsB0AAAAAAAAAAAAAsB0AAAAAAAC4HQAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAACvHQAAAAAAAK8dAAAAAAAAAAAAAAAA8L8"
+					"AgAAAFEKAAAAAAAAUgoAAAAAAAAAAAAAUgoAAAAAAABaCgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAUQoAAAAAAABRCgAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					73,
-					1,
-					"paste",
-					null,
-					"AQAAALAdAAAAAAAABx4AAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAC4HQAAAAAAALgdAAAAAAAAAAAAAAAA8L8"
-				],
-				[
-					74,
-					1,
-					"cut",
-					null,
-					"AQAAAAceAAAAAAAABx4AAAAAAAAJAAAAICAgICAgICAK",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAPHgAAAAAAAA8eAAAAAAAAAAAAAAAA8L8"
-				],
-				[
-					79,
-					1,
-					"insert_snippet",
-					{
-						"contents": "{${0:$SELECTION}}"
-					},
-					"AgAAAMwdAAAAAAAAzB0AAAAAAAA6AAAAYWJzKGRpci55KSA+IDAuOTkgPyB7MCwgMCwgZGlyLnkgPCAwID8gLTEgOiAxfSA6IHswLCAxLCAwfcwdAAAAAAAACB4AAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAGHgAAAAAAAMwdAAAAAAAAAAAAAAAA8L8"
-				],
-				[
-					80,
+					205,
 					1,
 					"insert",
 					{
-						"characters": "1"
+						"characters": "ctx"
 					},
-					"AQAAAM0dAAAAAAAAzh0AAAAAAAA6AAAAYWJzKGRpci55KSA+IDAuOTkgPyB7MCwgMCwgZGlyLnkgPCAwID8gLTEgOiAxfSA6IHswLCAxLCAwfQ",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAADNHQAAAAAAAAceAAAAAAAAAAAAAAAA8L8"
-				],
-				[
-					81,
-					1,
-					"left_delete",
-					null,
-					"AQAAAM0dAAAAAAAAzR0AAAAAAAABAAAAMQ",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAADOHQAAAAAAAM4dAAAAAAAAAAAAAAAA8L8"
-				],
-				[
-					82,
-					1,
-					"insert",
-					{
-						"characters": "0,"
-					},
-					"AgAAAM0dAAAAAAAAzh0AAAAAAAAAAAAAzh0AAAAAAADPHQAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAADNHQAAAAAAAM0dAAAAAAAAAAAAAAAA8L8"
-				],
-				[
-					83,
-					1,
-					"insert",
-					{
-						"characters": " 1,"
-					},
-					"AwAAAM8dAAAAAAAA0B0AAAAAAAAAAAAA0B0AAAAAAADRHQAAAAAAAAAAAADRHQAAAAAAANIdAAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAADPHQAAAAAAAM8dAAAAAAAAAAAAAAAA8L8"
-				],
-				[
-					84,
-					1,
-					"insert",
-					{
-						"characters": " 0"
-					},
-					"AgAAANIdAAAAAAAA0x0AAAAAAAAAAAAA0x0AAAAAAADUHQAAAAAAAAAAAAA",
-					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAADSHQAAAAAAANIdAAAAAAAAAAAAAAAA8L8"
+					"BAAAAFAKAAAAAAAAUQoAAAAAAAAAAAAAUwoAAAAAAABTCgAAAAAAAAgAAAAgICAgICAgIFEKAAAAAAAAUgoAAAAAAAAAAAAAUgoAAAAAAABTCgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAUAoAAAAAAABQCgAAAAAAAAAAAAAAAPC/"
 				]
 			]
 		},
 		{
-			"file": "bullet.odin",
-			"file_size": 4540,
-			"file_write_time": 134427679080653847,
+			"file": "debug_control_menu.odin",
+			"file_size": 4186,
+			"file_write_time": 134428646639314673,
+			"redo_stack":
+			[
+				[
+					523,
+					1,
+					"insert",
+					{
+						"characters": "`"
+					},
+					"AQAAAPAPAAAAAAAA8A8AAAAAAAABAAAAYA",
+					"AQAAAAAAAAABAAAA8Q8AAAAAAADxDwAAAAAAAAAAAAAAAPC/"
+				]
+			],
 			"settings":
 			{
-				"buffer_size": 4540,
+				"buffer_size": 4186,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			},
 			"undo_stack":
 			[
+				[
+					23,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"BQAAABwIAAAAAAAAHQgAAAAAAAAAAAAAHQgAAAAAAAApCAAAAAAAAAAAAAApCAAAAAAAACoIAAAAAAAAAAAAACoIAAAAAAAANggAAAAAAAAAAAAAHQgAAAAAAAAdCAAAAAAAAAwAAAAgICAgICAgICAgICA",
+					"AQAAAAAAAAABAAAAHAgAAAAAAAAcCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					24,
+					1,
+					"paste",
+					null,
+					"AQAAACoIAAAAAAAAWgkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAKggAAAAAAAAqCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					30,
+					1,
+					"insert",
+					{
+						"characters": "b3_debyg"
+					},
+					"CAAAAHwIAAAAAAAAfQgAAAAAAAAIAAAAZnJlZV9jYW19CAAAAAAAAH4IAAAAAAAAAAAAAH4IAAAAAAAAfwgAAAAAAAAAAAAAfwgAAAAAAACACAAAAAAAAAAAAACACAAAAAAAAIEIAAAAAAAAAAAAAIEIAAAAAAAAgggAAAAAAAAAAAAAgggAAAAAAACDCAAAAAAAAAAAAACDCAAAAAAAAIQIAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhAgAAAAAAAB8CAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					31,
+					2,
+					"left_delete",
+					null,
+					"AgAAAIMIAAAAAAAAgwgAAAAAAAABAAAAZ4IIAAAAAAAAgggAAAAAAAABAAAAeQ",
+					"AQAAAAAAAAABAAAAhAgAAAAAAACECAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					32,
+					1,
+					"insert",
+					{
+						"characters": "ug_draw"
+					},
+					"BwAAAIIIAAAAAAAAgwgAAAAAAAAAAAAAgwgAAAAAAACECAAAAAAAAAAAAACECAAAAAAAAIUIAAAAAAAAAAAAAIUIAAAAAAAAhggAAAAAAAAAAAAAhggAAAAAAACHCAAAAAAAAAAAAACHCAAAAAAAAIgIAAAAAAAAAAAAAIgIAAAAAAAAiQgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAgggAAAAAAACCCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					33,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAIkIAAAAAAAAiggAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAiQgAAAAAAACJCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					34,
+					1,
+					"left_delete",
+					null,
+					"AQAAAIkIAAAAAAAAiQgAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAiggAAAAAAACKCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					41,
+					1,
+					"insert",
+					{
+						"characters": "Box3d"
+					},
+					"BQAAAKUIAAAAAAAApggAAAAAAAAIAAAARnJlZSBDYW2mCAAAAAAAAKcIAAAAAAAAAAAAAKcIAAAAAAAAqAgAAAAAAAAAAAAAqAgAAAAAAACpCAAAAAAAAAAAAACpCAAAAAAAAKoIAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAArQgAAAAAAAClCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					42,
+					2,
+					"left_delete",
+					null,
+					"AgAAAKkIAAAAAAAAqQgAAAAAAAABAAAAZKgIAAAAAAAAqAgAAAAAAAABAAAAMw",
+					"AQAAAAAAAAABAAAAqggAAAAAAACqCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					43,
+					1,
+					"insert",
+					{
+						"characters": " 3d"
+					},
+					"AwAAAKgIAAAAAAAAqQgAAAAAAAAAAAAAqQgAAAAAAACqCAAAAAAAAAAAAACqCAAAAAAAAKsIAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqAgAAAAAAACoCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					44,
+					1,
+					"insert",
+					{
+						"characters": " Debug"
+					},
+					"BgAAAKsIAAAAAAAArAgAAAAAAAAAAAAArAgAAAAAAACtCAAAAAAAAAAAAACtCAAAAAAAAK4IAAAAAAAAAAAAAK4IAAAAAAAArwgAAAAAAAAAAAAArwgAAAAAAACwCAAAAAAAAAAAAACwCAAAAAAAALEIAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqwgAAAAAAACrCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					45,
+					1,
+					"left_delete",
+					null,
+					"AQAAALAIAAAAAAAAsAgAAAAAAAABAAAAZw",
+					"AQAAAAAAAAABAAAAsQgAAAAAAACxCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					46,
+					1,
+					"insert",
+					{
+						"characters": "g"
+					},
+					"AQAAALAIAAAAAAAAsQgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsAgAAAAAAACwCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					47,
+					1,
+					"insert",
+					{
+						"characters": " Draw"
+					},
+					"BQAAALEIAAAAAAAAsggAAAAAAAAAAAAAsggAAAAAAACzCAAAAAAAAAAAAACzCAAAAAAAALQIAAAAAAAAAAAAALQIAAAAAAAAtQgAAAAAAAAAAAAAtQgAAAAAAAC2CAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAsQgAAAAAAACxCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					48,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAALYIAAAAAAAAtwgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtggAAAAAAAC2CAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					49,
+					1,
+					"left_delete",
+					null,
+					"AQAAALYIAAAAAAAAtggAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAtwgAAAAAAAC3CAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					51,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKgIAAAAAAAAqAgAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAqQgAAAAAAACpCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					57,
+					1,
+					"left_delete",
+					null,
+					"AQAAAN8IAAAAAAAA3wgAAAAAAAAQAAAAZnJlZV9jYW1fZW5hYmxlZA",
+					"AQAAAAAAAAABAAAA3wgAAAAAAADvCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					58,
+					1,
+					"insert",
+					{
+						"characters": "d"
+					},
+					"AQAAAN8IAAAAAAAA4AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA3wgAAAAAAADfCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					59,
+					1,
+					"left_delete",
+					null,
+					"AQAAAN8IAAAAAAAA3wgAAAAAAAABAAAAZA",
+					"AQAAAAAAAAABAAAA4AgAAAAAAADgCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					60,
+					1,
+					"insert",
+					{
+						"characters": "b3"
+					},
+					"AgAAAN8IAAAAAAAA4AgAAAAAAAAAAAAA4AgAAAAAAADhCAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA3wgAAAAAAADfCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					61,
+					1,
+					"insert_completion",
+					{
+						"completion": "b3_debug_draw",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "b3_debug_draw"
+					},
+					"AgAAAN8IAAAAAAAA3wgAAAAAAAACAAAAYjPfCAAAAAAAAOwIAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4QgAAAAAAADhCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					98,
+					1,
+					"left_delete",
+					null,
+					"AQAAAKkIAAAAAAAAqQgAAAAAAAABAAAAZA",
+					"AQAAAAAAAAABAAAAqggAAAAAAACqCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					99,
+					1,
+					"insert",
+					{
+						"characters": "D"
+					},
+					"AQAAAKkIAAAAAAAAqggAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqQgAAAAAAACpCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					121,
+					1,
+					"insert",
+					{
+						"characters": "options."
+					},
+					"CAAAAJQHAAAAAAAAlQcAAAAAAAAAAAAAlQcAAAAAAACWBwAAAAAAAAAAAACWBwAAAAAAAJcHAAAAAAAAAAAAAJcHAAAAAAAAmAcAAAAAAAAAAAAAmAcAAAAAAACZBwAAAAAAAAAAAACZBwAAAAAAAJoHAAAAAAAAAAAAAJoHAAAAAAAAmwcAAAAAAAAAAAAAmwcAAAAAAACcBwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAlAcAAAAAAACUBwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					129,
+					1,
+					"paste",
+					null,
+					"AQAAAOcIAAAAAAAA7wgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5wgAAAAAAADnCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					136,
+					1,
+					"paste",
+					null,
+					"AQAAAIILAAAAAAAAigsAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAggsAAAAAAACCCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					142,
+					1,
+					"paste",
+					null,
+					"AQAAAEAMAAAAAAAASAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQAwAAAAAAABADAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					149,
+					1,
+					"insert",
+					{
+						"characters": ".?"
+					},
+					"AgAAAJQLAAAAAAAAlQsAAAAAAAAAAAAAlQsAAAAAAACWCwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAlAsAAAAAAACUCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					162,
+					1,
+					"insert",
+					{
+						"characters": "\n\nig"
+					},
+					"BwAAAHQJAAAAAAAAdQkAAAAAAAAAAAAAdQkAAAAAAACBCQAAAAAAAAAAAACBCQAAAAAAAIIJAAAAAAAAAAAAAIIJAAAAAAAAjgkAAAAAAAAAAAAAdQkAAAAAAAB1CQAAAAAAAAwAAAAgICAgICAgICAgICCCCQAAAAAAAIMJAAAAAAAAAAAAAIMJAAAAAAAAhAkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAdAkAAAAAAAB0CQAAAAAAAAAAAAAAwG1A"
+				],
+				[
+					163,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAIQJAAAAAAAAhQkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhAkAAAAAAACECQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					164,
+					2,
+					"left_delete",
+					null,
+					"AgAAAIQJAAAAAAAAhAkAAAAAAAABAAAAIIMJAAAAAAAAgwkAAAAAAAABAAAAZw",
+					"AQAAAAAAAAABAAAAhQkAAAAAAACFCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					165,
+					1,
+					"insert",
+					{
+						"characters": "f"
+					},
+					"AQAAAIMJAAAAAAAAhAkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAgwkAAAAAAACDCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					166,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAIQJAAAAAAAAhQkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhAkAAAAAAACECQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					167,
+					1,
+					"paste",
+					null,
+					"AQAAAIUJAAAAAAAApQkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhQkAAAAAAACFCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					168,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAKUJAAAAAAAApgkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAApQkAAAAAAAClCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					169,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAAKYJAAAAAAAAqAkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAApgkAAAAAAACmCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					170,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"BgAAAKcJAAAAAAAAqAkAAAAAAAAAAAAAqAkAAAAAAAC0CQAAAAAAAAAAAAC0CQAAAAAAALUJAAAAAAAAAAAAALUJAAAAAAAAwQkAAAAAAAAAAAAAqAkAAAAAAACoCQAAAAAAAAwAAAAgICAgICAgICAgICCoCQAAAAAAALgJAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAApwkAAAAAAACnCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					176,
+					1,
+					"swap_line_up",
+					null,
+					"BgAAAMgJAAAAAAAAyAkAAAAAAAD5AgAAICAgICAgICAgICAgaWYgbmV3X3ZhbHVlLCBjaGFuZ2VkIDo9IHVpX3B1c2hfc3Bpbm5lcigKICAgICAgICAgICAgICAgIHVpICAgICAgICAgICAgICA9IHVpLAogICAgICAgICAgICAgICAgaWQgICAgICAgICAgICAgID0gImRlYnVnX21lbnU6dGltZV9zY2FsZSIsCiAgICAgICAgICAgICAgICB1cF9jb250cm9sX2lkICAgPSAiZGVidWdfbWVudTp0aW1lX3NjYWxlOnVwIiwKICAgICAgICAgICAgICAgIGRvd25fY29udHJvbF9pZCA9ICJkZWJ1Z19tZW51OnRpbWVfc2NhbGU6ZG93biIsCiAgICAgICAgICAgICAgICBsYWJlbCAgICAgICAgICAgPSAiVGltZSBTY2FsZSIsCiAgICAgICAgICAgICAgICBtaW5fdmFsICAgICAgICAgPSAwLAogICAgICAgICAgICAgICAgbWF4X3ZhbCAgICAgICAgID0gNSwKICAgICAgICAgICAgICAgIHN0ZXAgICAgICAgICAgICA9IC4xLAogICAgICAgICAgICAgICAgbGFiZWxfd2lkdGggICAgID0gMTYwLAogICAgICAgICAgICAgICAgdmFsdWUgICAgICAgICAgID0gZGVidWdfY29udHJvbC5vcHRpb25zLnRpbWVfc2NhbGUuPywKICAgICAgICAgICAgICAgIHNsb3QgICAgICAgICAgICA9IHVpX3Jlc2VydmVfc2xvdCgmbGF5b3V0LCBpdGVtX2hlaWdodCksCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kX2NvbG9yID0gZmFsc2UsCiAgICAgICAgICAgICk7IGNoYW5nZWQgewogICAgICAgICAgICAgICAgZGVidWdfY29udHJvbC5vcHRpb25zLnRpbWVfc2NhbGUgPSBuZXdfdmFsdWUKICAgICAgICAgICAgfQrHCQAAAAAAAMAMAAAAAAAAAAAAAMcJAAAAAAAAxwkAAAAAAAD5AgAAICAgICAgICAgICAgaWYgbmV3X3ZhbHVlLCBjaGFuZ2VkIDo9IHVpX3B1c2hfc3Bpbm5lcigKICAgICAgICAgICAgICAgIHVpICAgICAgICAgICAgICA9IHVpLAogICAgICAgICAgICAgICAgaWQgICAgICAgICAgICAgID0gImRlYnVnX21lbnU6dGltZV9zY2FsZSIsCiAgICAgICAgICAgICAgICB1cF9jb250cm9sX2lkICAgPSAiZGVidWdfbWVudTp0aW1lX3NjYWxlOnVwIiwKICAgICAgICAgICAgICAgIGRvd25fY29udHJvbF9pZCA9ICJkZWJ1Z19tZW51OnRpbWVfc2NhbGU6ZG93biIsCiAgICAgICAgICAgICAgICBsYWJlbCAgICAgICAgICAgPSAiVGltZSBTY2FsZSIsCiAgICAgICAgICAgICAgICBtaW5fdmFsICAgICAgICAgPSAwLAogICAgICAgICAgICAgICAgbWF4X3ZhbCAgICAgICAgID0gNSwKICAgICAgICAgICAgICAgIHN0ZXAgICAgICAgICAgICA9IC4xLAogICAgICAgICAgICAgICAgbGFiZWxfd2lkdGggICAgID0gMTYwLAogICAgICAgICAgICAgICAgdmFsdWUgICAgICAgICAgID0gZGVidWdfY29udHJvbC5vcHRpb25zLnRpbWVfc2NhbGUuPywKICAgICAgICAgICAgICAgIHNsb3QgICAgICAgICAgICA9IHVpX3Jlc2VydmVfc2xvdCgmbGF5b3V0LCBpdGVtX2hlaWdodCksCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kX2NvbG9yID0gZmFsc2UsCiAgICAgICAgICAgICk7IGNoYW5nZWQgewogICAgICAgICAgICAgICAgZGVidWdfY29udHJvbC5vcHRpb25zLnRpbWVfc2NhbGUgPSBuZXdfdmFsdWUKICAgICAgICAgICAgfQq5CQAAAAAAALIMAAAAAAAAAAAAALkJAAAAAAAAuQkAAAAAAAD5AgAAICAgICAgICAgICAgaWYgbmV3X3ZhbHVlLCBjaGFuZ2VkIDo9IHVpX3B1c2hfc3Bpbm5lcigKICAgICAgICAgICAgICAgIHVpICAgICAgICAgICAgICA9IHVpLAogICAgICAgICAgICAgICAgaWQgICAgICAgICAgICAgID0gImRlYnVnX21lbnU6dGltZV9zY2FsZSIsCiAgICAgICAgICAgICAgICB1cF9jb250cm9sX2lkICAgPSAiZGVidWdfbWVudTp0aW1lX3NjYWxlOnVwIiwKICAgICAgICAgICAgICAgIGRvd25fY29udHJvbF9pZCA9ICJkZWJ1Z19tZW51OnRpbWVfc2NhbGU6ZG93biIsCiAgICAgICAgICAgICAgICBsYWJlbCAgICAgICAgICAgPSAiVGltZSBTY2FsZSIsCiAgICAgICAgICAgICAgICBtaW5fdmFsICAgICAgICAgPSAwLAogICAgICAgICAgICAgICAgbWF4X3ZhbCAgICAgICAgID0gNSwKICAgICAgICAgICAgICAgIHN0ZXAgICAgICAgICAgICA9IC4xLAogICAgICAgICAgICAgICAgbGFiZWxfd2lkdGggICAgID0gMTYwLAogICAgICAgICAgICAgICAgdmFsdWUgICAgICAgICAgID0gZGVidWdfY29udHJvbC5vcHRpb25zLnRpbWVfc2NhbGUuPywKICAgICAgICAgICAgICAgIHNsb3QgICAgICAgICAgICA9IHVpX3Jlc2VydmVfc2xvdCgmbGF5b3V0LCBpdGVtX2hlaWdodCksCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kX2NvbG9yID0gZmFsc2UsCiAgICAgICAgICAgICk7IGNoYW5nZWQgewogICAgICAgICAgICAgICAgZGVidWdfY29udHJvbC5vcHRpb25zLnRpbWVfc2NhbGUgPSBuZXdfdmFsdWUKICAgICAgICAgICAgfQqoCQAAAAAAAKEMAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA1AkAAAAAAADADAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					177,
+					1,
+					"indent",
+					null,
+					"EAAAAKgJAAAAAAAArAkAAAAAAAAAAAAA4gkAAAAAAADmCQAAAAAAAAAAAAAMCgAAAAAAABAKAAAAAAAAAAAAAEsKAAAAAAAATwoAAAAAAAAAAAAAjQoAAAAAAACRCgAAAAAAAAAAAADRCgAAAAAAANUKAAAAAAAAAAAAAAULAAAAAAAACQsAAAAAAAAAAAAALgsAAAAAAAAyCwAAAAAAAAAAAABXCwAAAAAAAFsLAAAAAAAAAAAAAIELAAAAAAAAhQsAAAAAAAAAAAAArAsAAAAAAACwCwAAAAAAAAAAAAD2CwAAAAAAAPoLAAAAAAAAAAAAAEMMAAAAAAAARwwAAAAAAAAAAAAAcQwAAAAAAAB1DAAAAAAAAAAAAACODAAAAAAAAJIMAAAAAAAAAAAAAM8MAAAAAAAA0wwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtAkAAAAAAACgDAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					187,
+					1,
+					"cut",
+					null,
+					"AQAAAOEMAAAAAAAA4QwAAAAAAAARAAAAICAgICAgICAgICAgICAgIAo",
+					"AQAAAAAAAAABAAAA8QwAAAAAAADxDAAAAAAAAAAAAAAAwF1A"
+				],
+				[
+					192,
+					1,
+					"insert",
+					{
+						"characters": " !="
+					},
+					"AwAAAKUJAAAAAAAApgkAAAAAAAAAAAAApgkAAAAAAACnCQAAAAAAAAAAAACnCQAAAAAAAKgJAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAApQkAAAAAAAClCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					193,
+					1,
+					"insert",
+					{
+						"characters": " nil"
+					},
+					"BAAAAKgJAAAAAAAAqQkAAAAAAAAAAAAAqQkAAAAAAACqCQAAAAAAAAAAAACqCQAAAAAAAKsJAAAAAAAAAAAAAKsJAAAAAAAArAkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAqAkAAAAAAACoCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					203,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"BQAAAHQJAAAAAAAAdQkAAAAAAAAAAAAAdQkAAAAAAACBCQAAAAAAAAAAAACBCQAAAAAAAIIJAAAAAAAAAAAAAIIJAAAAAAAAjgkAAAAAAAAAAAAAdQkAAAAAAAB1CQAAAAAAAAwAAAAgICAgICAgICAgICA",
+					"AQAAAAAAAAABAAAAdAkAAAAAAAB0CQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					204,
+					1,
+					"paste",
+					null,
+					"AQAAAIIJAAAAAAAAxAoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAggkAAAAAAACCCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					211,
+					1,
+					"insert",
+					{
+						"characters": "tie"
+					},
+					"AwAAAD8KAAAAAAAAQAoAAAAAAAANAAAAYjNfZGVidWdfZHJhd0AKAAAAAAAAQQoAAAAAAAAAAAAAQQoAAAAAAABCCgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAPwoAAAAAAABMCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					212,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEEKAAAAAAAAQQoAAAAAAAABAAAAZQ",
+					"AQAAAAAAAAABAAAAQgoAAAAAAABCCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					213,
+					1,
+					"insert_completion",
+					{
+						"completion": "time_scale",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "time_scale"
+					},
+					"AgAAAD8KAAAAAAAAPwoAAAAAAAACAAAAdGk/CgAAAAAAAEkKAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQQoAAAAAAABBCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					219,
+					1,
+					"reindent",
+					null,
+					"AQAAAHUJAAAAAAAAgQkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAdQkAAAAAAAB1CQAAAAAAAAAAAAAA4GVA"
+				],
+				[
+					220,
+					1,
+					"insert",
+					{
+						"characters": "\ntime"
+					},
+					"BwAAAIEJAAAAAAAAggkAAAAAAAAAAAAAggkAAAAAAACOCQAAAAAAAAAAAAB1CQAAAAAAAHUJAAAAAAAADAAAACAgICAgICAgICAgIIIJAAAAAAAAgwkAAAAAAAAAAAAAgwkAAAAAAACECQAAAAAAAAAAAACECQAAAAAAAIUJAAAAAAAAAAAAAIUJAAAAAAAAhgkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAgQkAAAAAAACBCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					221,
+					1,
+					"insert_completion",
+					{
+						"completion": "time_scale",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "time_scale"
+					},
+					"AgAAAIIJAAAAAAAAggkAAAAAAAAEAAAAdGltZYIJAAAAAAAAjAkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAhgkAAAAAAACGCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					222,
+					1,
+					"insert",
+					{
+						"characters": "_in"
+					},
+					"AwAAAIwJAAAAAAAAjQkAAAAAAAAAAAAAjQkAAAAAAACOCQAAAAAAAAAAAACOCQAAAAAAAI8JAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjAkAAAAAAACMCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					223,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAI8JAAAAAAAAkAkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjwkAAAAAAACPCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					224,
+					3,
+					"left_delete",
+					null,
+					"AwAAAI8JAAAAAAAAjwkAAAAAAAABAAAAII4JAAAAAAAAjgkAAAAAAAABAAAAbo0JAAAAAAAAjQkAAAAAAAABAAAAaQ",
+					"AQAAAAAAAAABAAAAkAkAAAAAAACQCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					225,
+					1,
+					"insert",
+					{
+						"characters": "on"
+					},
+					"AgAAAI0JAAAAAAAAjgkAAAAAAAAAAAAAjgkAAAAAAACPCQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjQkAAAAAAACNCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					226,
+					1,
+					"insert",
+					{
+						"characters": " :="
+					},
+					"AwAAAI8JAAAAAAAAkAkAAAAAAAAAAAAAkAkAAAAAAACRCQAAAAAAAAAAAACRCQAAAAAAAJIJAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjwkAAAAAAACPCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					227,
+					1,
+					"insert",
+					{
+						"characters": " fa"
+					},
+					"AwAAAJIJAAAAAAAAkwkAAAAAAAAAAAAAkwkAAAAAAACUCQAAAAAAAAAAAACUCQAAAAAAAJUJAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAkgkAAAAAAACSCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					228,
+					1,
+					"insert_completion",
+					{
+						"completion": "false",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "false"
+					},
+					"AgAAAJMJAAAAAAAAkwkAAAAAAAACAAAAZmGTCQAAAAAAAJgJAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAlQkAAAAAAACVCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					241,
+					1,
+					"paste",
+					null,
+					"AQAAAJMJAAAAAAAAswkAAAAAAAAFAAAAZmFsc2U",
+					"AQAAAAAAAAABAAAAkwkAAAAAAACYCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					242,
+					1,
+					"insert",
+					{
+						"characters": ".?"
+					},
+					"AgAAALMJAAAAAAAAtAkAAAAAAAAAAAAAtAkAAAAAAAC1CQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAswkAAAAAAACzCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					243,
+					2,
+					"left_delete",
+					null,
+					"AgAAALQJAAAAAAAAtAkAAAAAAAABAAAAP7MJAAAAAAAAswkAAAAAAAABAAAALg",
+					"AQAAAAAAAAABAAAAtQkAAAAAAAC1CQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					244,
+					1,
+					"insert",
+					{
+						"characters": " !="
+					},
+					"AwAAALMJAAAAAAAAtAkAAAAAAAAAAAAAtAkAAAAAAAC1CQAAAAAAAAAAAAC1CQAAAAAAALYJAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAswkAAAAAAACzCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					245,
+					1,
+					"insert",
+					{
+						"characters": " nil"
+					},
+					"BAAAALYJAAAAAAAAtwkAAAAAAAAAAAAAtwkAAAAAAAC4CQAAAAAAAAAAAAC4CQAAAAAAALkJAAAAAAAAAAAAALkJAAAAAAAAugkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtgkAAAAAAAC2CQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					258,
+					1,
+					"paste",
+					null,
+					"AQAAAG4KAAAAAAAAewoAAAAAAAAgAAAAZGVidWdfY29udHJvbC5vcHRpb25zLnRpbWVfc2NhbGU",
+					"AQAAAAAAAAABAAAAbgoAAAAAAACOCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					290,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAPMKAAAAAAAA9AoAAAAAAAAAAAAA9AoAAAAAAAAACwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA8woAAAAAAADzCgAAAAAAAAAAAAAA4GVA"
+				],
+				[
+					291,
+					1,
+					"paste",
+					null,
+					"AQAAAAALAAAAAAAADQsAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAsAAAAAAAAACwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					305,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPMKAAAAAAAA8woAAAAAAAAbAAAACiAgICAgICAgICAgIHRpbWVfc2NhbGVfb24K",
+					"AQAAAAAAAAABAAAA8woAAAAAAAAOCwAAAAAAAAAAAAAAQFpA"
+				],
+				[
+					306,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAPMKAAAAAAAA9AoAAAAAAAAAAAAA9AoAAAAAAAAACwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA8woAAAAAAADzCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					317,
+					1,
+					"paste",
+					null,
+					"AQAAABALAAAAAAAAHQsAAAAAAAAnAAAAZGVidWdfY29udHJvbC5vcHRpb25zLnRpbWVfc2NhbGUgIT0gbmls",
+					"AQAAAAAAAAABAAAAEAsAAAAAAAA3CwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					326,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AwAAAB8LAAAAAAAAIAsAAAAAAAAAAAAAIAsAAAAAAAAwCwAAAAAAAAAAAAD0CgAAAAAAAPQKAAAAAAAADAAAACAgICAgICAgICAgIA",
+					"AQAAAAAAAAABAAAAHwsAAAAAAAAfCwAAAAAAAAAAAAAAoHBA"
+				],
+				[
+					327,
+					1,
+					"paste",
+					null,
+					"AQAAACQLAAAAAAAARAsAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAJAsAAAAAAAAkCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					328,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAAEQLAAAAAAAARQsAAAAAAAAAAAAARQsAAAAAAABGCwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARAsAAAAAAABECwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					329,
+					1,
+					"insert",
+					{
+						"characters": " 1"
+					},
+					"AgAAAEYLAAAAAAAARwsAAAAAAAAAAAAARwsAAAAAAABICwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARgsAAAAAAABGCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					330,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEcLAAAAAAAARwsAAAAAAAABAAAAMQ",
+					"AQAAAAAAAAABAAAASAsAAAAAAABICwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					331,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAEcLAAAAAAAASAsAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARwsAAAAAAABHCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					332,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEcLAAAAAAAARwsAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAASAsAAAAAAABICwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					337,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAEYLAAAAAAAARwsAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARgsAAAAAAABGCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					338,
+					1,
+					"paste",
+					null,
+					"AQAAAEcLAAAAAAAAZwsAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARwsAAAAAAABHCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					339,
+					1,
+					"insert",
+					{
+						"characters": ".?"
+					},
+					"AgAAAGcLAAAAAAAAaAsAAAAAAAAAAAAAaAsAAAAAAABpCwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAZwsAAAAAAABnCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					340,
+					1,
+					"insert",
+					{
+						"characters": " or"
+					},
+					"AwAAAGkLAAAAAAAAagsAAAAAAAAAAAAAagsAAAAAAABrCwAAAAAAAAAAAABrCwAAAAAAAGwLAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAaQsAAAAAAABpCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					341,
+					1,
+					"insert_completion",
+					{
+						"completion": "or_else",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "or_else"
+					},
+					"AgAAAGoLAAAAAAAAagsAAAAAAAACAAAAb3JqCwAAAAAAAHELAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbAsAAAAAAABsCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					342,
+					1,
+					"insert",
+					{
+						"characters": " 1"
+					},
+					"AgAAAHELAAAAAAAAcgsAAAAAAAAAAAAAcgsAAAAAAABzCwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcQsAAAAAAABxCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					345,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAHMLAAAAAAAAdAsAAAAAAAAAAAAAdAsAAAAAAACECwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcwsAAAAAAABzCwAAAAAAAAAAAAAAyIRA"
+				],
+				[
+					356,
+					1,
+					"insert",
+					{
+						"characters": "time"
+					},
+					"BQAAABkKAAAAAAAAGgoAAAAAAAANAAAAYjNfZGVidWdfZHJhd2gLAAAAAAAAaAsAAAAAAAARAAAAICAgICAgICAgICAgICAgICAaCgAAAAAAABsKAAAAAAAAAAAAABsKAAAAAAAAHAoAAAAAAAAAAAAAHAoAAAAAAAAdCgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAGQoAAAAAAAAmCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					357,
+					1,
+					"insert_completion",
+					{
+						"completion": "time_scale",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "time_scale"
+					},
+					"AgAAABkKAAAAAAAAGQoAAAAAAAAEAAAAdGltZRkKAAAAAAAAIwoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAHQoAAAAAAAAdCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					358,
+					1,
+					"insert",
+					{
+						"characters": "_on"
+					},
+					"AwAAACMKAAAAAAAAJAoAAAAAAAAAAAAAJAoAAAAAAAAlCgAAAAAAAAAAAAAlCgAAAAAAACYKAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAIwoAAAAAAAAjCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					363,
+					1,
+					"insert",
+					{
+						"characters": "Time"
+					},
+					"BAAAAEIKAAAAAAAAQwoAAAAAAAAQAAAAQm94M0QgRGVidWcgRHJhd0MKAAAAAAAARAoAAAAAAAAAAAAARAoAAAAAAABFCgAAAAAAAAAAAABFCgAAAAAAAEYKAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAUgoAAAAAAABCCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					364,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAEYKAAAAAAAARwoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARgoAAAAAAABGCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					365,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEYKAAAAAAAARgoAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAARwoAAAAAAABHCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					366,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAEYKAAAAAAAARwoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARgoAAAAAAABGCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					367,
+					1,
+					"insert_completion",
+					{
+						"completion": "Scale",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": true,
+						"trigger": "Scale"
+					},
+					"AQAAAEcKAAAAAAAATAoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARwoAAAAAAABHCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					368,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAEwKAAAAAAAATQoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATAoAAAAAAABMCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					369,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEwKAAAAAAAATAoAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAATQoAAAAAAABNCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					370,
+					1,
+					"insert",
+					{
+						"characters": "?"
+					},
+					"AQAAAEwKAAAAAAAATQoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATAoAAAAAAABMCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					371,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAE0KAAAAAAAATgoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAATQoAAAAAAABNCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					372,
+					1,
+					"left_delete",
+					null,
+					"AQAAAE0KAAAAAAAATQoAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAATgoAAAAAAABOCgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					378,
+					1,
+					"insert",
+					{
+						"characters": " else"
+					},
+					"BQAAALYOAAAAAAAAtw4AAAAAAAAAAAAAtw4AAAAAAAC4DgAAAAAAAAAAAAC4DgAAAAAAALkOAAAAAAAAAAAAALkOAAAAAAAAug4AAAAAAAAAAAAAug4AAAAAAAC7DgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAtg4AAAAAAAC2DgAAAAAAAAAAAAAAgG9A"
+				],
+				[
+					379,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAALsOAAAAAAAAvA4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuw4AAAAAAAC7DgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					380,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAALwOAAAAAAAAvg4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvA4AAAAAAAC8DgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					381,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"BgAAAL0OAAAAAAAAvg4AAAAAAAAAAAAAvg4AAAAAAADKDgAAAAAAAAAAAADKDgAAAAAAAMsOAAAAAAAAAAAAAMsOAAAAAAAA1w4AAAAAAAAAAAAAvg4AAAAAAAC+DgAAAAAAAAwAAAAgICAgICAgICAgICC+DgAAAAAAAM4OAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvQ4AAAAAAAC9DgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					383,
+					1,
+					"cut",
+					null,
+					"AQAAAN0OAAAAAAAA3Q4AAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAA3Q4AAAAAAADdDgAAAAAAAAAAAAAAAFxA"
+				],
+				[
+					392,
+					1,
+					"paste",
+					null,
+					"AQAAAM4OAAAAAAAA4w4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAzg4AAAAAAADODgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					393,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAOMOAAAAAAAA5A4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4w4AAAAAAADjDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					394,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOMOAAAAAAAA4w4AAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA5A4AAAAAAADkDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					395,
+					1,
+					"insert",
+					{
+						"characters": "."
+					},
+					"AQAAAOMOAAAAAAAA5A4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA4w4AAAAAAADjDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					396,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAOQOAAAAAAAA5Q4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5A4AAAAAAADkDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					397,
+					1,
+					"left_delete",
+					null,
+					"AQAAAOQOAAAAAAAA5A4AAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAA5Q4AAAAAAADlDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					398,
+					1,
+					"insert",
+					{
+						"characters": "time"
+					},
+					"BAAAAOQOAAAAAAAA5Q4AAAAAAAAAAAAA5Q4AAAAAAADmDgAAAAAAAAAAAADmDgAAAAAAAOcOAAAAAAAAAAAAAOcOAAAAAAAA6A4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA5A4AAAAAAADkDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					399,
+					1,
+					"insert_completion",
+					{
+						"completion": "time_scale",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "time_scale"
+					},
+					"AgAAAOQOAAAAAAAA5A4AAAAAAAAEAAAAdGltZeQOAAAAAAAA7g4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6A4AAAAAAADoDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					400,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAAO4OAAAAAAAA7w4AAAAAAAAAAAAA7w4AAAAAAADwDgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7g4AAAAAAADuDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					401,
+					1,
+					"insert",
+					{
+						"characters": " fal"
+					},
+					"BAAAAPAOAAAAAAAA8Q4AAAAAAAAAAAAA8Q4AAAAAAADyDgAAAAAAAAAAAADyDgAAAAAAAPMOAAAAAAAAAAAAAPMOAAAAAAAA9A4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA8A4AAAAAAADwDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					402,
+					1,
+					"insert_completion",
+					{
+						"completion": "false",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "false"
+					},
+					"AgAAAPEOAAAAAAAA8Q4AAAAAAAADAAAAZmFs8Q4AAAAAAAD2DgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9A4AAAAAAAD0DgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					407,
+					1,
+					"insert",
+					{
+						"characters": "nil"
+					},
+					"AwAAAPEOAAAAAAAA8g4AAAAAAAAFAAAAZmFsc2XyDgAAAAAAAPMOAAAAAAAAAAAAAPMOAAAAAAAA9A4AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9g4AAAAAAADxDgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					429,
+					1,
+					"insert",
+					{
+						"characters": "\n\t"
+					},
+					"AwAAACwAAAAAAAAALQAAAAAAAAAAAAAALQAAAAAAAAAxAAAAAAAAAAAAAAAxAAAAAAAAADUAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAALAAAAAAAAAAsAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					430,
+					1,
+					"left_delete",
+					null,
+					"AQAAADEAAAAAAAAAMQAAAAAAAAAEAAAAICAgIA",
+					"AQAAAAAAAAABAAAANQAAAAAAAAA1AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					431,
+					1,
+					"insert",
+					{
+						"characters": "//"
+					},
+					"AgAAADEAAAAAAAAAMgAAAAAAAAAAAAAAMgAAAAAAAAAzAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAMQAAAAAAAAAxAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					432,
+					1,
+					"insert",
+					{
+						"characters": " why"
+					},
+					"BAAAADMAAAAAAAAANAAAAAAAAAAAAAAANAAAAAAAAAA1AAAAAAAAAAAAAAA1AAAAAAAAADYAAAAAAAAAAAAAADYAAAAAAAAANwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAMwAAAAAAAAAzAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					433,
+					1,
+					"insert",
+					{
+						"characters": " am"
+					},
+					"AwAAADcAAAAAAAAAOAAAAAAAAAAAAAAAOAAAAAAAAAA5AAAAAAAAAAAAAAA5AAAAAAAAADoAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAANwAAAAAAAAA3AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					434,
+					1,
+					"insert",
+					{
+						"characters": " i"
+					},
+					"AgAAADoAAAAAAAAAOwAAAAAAAAAAAAAAOwAAAAAAAAA8AAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAOgAAAAAAAAA6AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					435,
+					1,
+					"insert",
+					{
+						"characters": " em"
+					},
+					"AwAAADwAAAAAAAAAPQAAAAAAAAAAAAAAPQAAAAAAAAA+AAAAAAAAAAAAAAA+AAAAAAAAAD8AAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAPAAAAAAAAAA8AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					436,
+					1,
+					"insert",
+					{
+						"characters": "mmmpt"
+					},
+					"BQAAAD8AAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAABBAAAAAAAAAAAAAABBAAAAAAAAAEIAAAAAAAAAAAAAAEIAAAAAAAAAQwAAAAAAAAAAAAAAQwAAAAAAAABEAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAPwAAAAAAAAA/AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					437,
+					5,
+					"left_delete",
+					null,
+					"BQAAAEMAAAAAAAAAQwAAAAAAAAABAAAAdEIAAAAAAAAAQgAAAAAAAAABAAAAcEEAAAAAAAAAQQAAAAAAAAABAAAAbUAAAAAAAAAAQAAAAAAAAAABAAAAbT8AAAAAAAAAPwAAAAAAAAABAAAAbQ",
+					"AQAAAAAAAAABAAAARAAAAAAAAABEAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					438,
+					1,
+					"insert",
+					{
+						"characters": "pty?"
+					},
+					"BAAAAD8AAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAABBAAAAAAAAAAAAAABBAAAAAAAAAEIAAAAAAAAAAAAAAEIAAAAAAAAAQwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAPwAAAAAAAAA/AAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					439,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAEMAAAAAAAAARAAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAQwAAAAAAAABDAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					466,
+					2,
+					"left_delete",
+					null,
+					"AgAAAHEFAAAAAAAAcQUAAAAAAAAUAAAAdGVtcF9zbG90IDogVWlfU2xvdAptBQAAAAAAAG0FAAAAAAAABAAAACAgICA",
+					"AQAAAAAAAAABAAAAcQUAAAAAAACFBQAAAAAAAAAAAAAAAFVA"
+				],
+				[
+					467,
+					1,
+					"cut",
+					null,
+					"AQAAAGUFAAAAAAAAZQUAAAAAAAAJAAAAICAgICAgICAK",
+					"AQAAAAAAAAABAAAAbQUAAAAAAABtBQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					491,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"BQAAAPkOAAAAAAAA+g4AAAAAAAAAAAAA+g4AAAAAAAAGDwAAAAAAAAAAAAAGDwAAAAAAAAcPAAAAAAAAAAAAAAcPAAAAAAAAEw8AAAAAAAAAAAAA+g4AAAAAAAD6DgAAAAAAAAwAAAAgICAgICAgICAgICA",
+					"AQAAAAAAAAABAAAA+Q4AAAAAAAD5DgAAAAAAAAAAAAAAwFZA"
+				],
+				[
+					492,
+					1,
+					"paste",
+					null,
+					"AQAAAAcPAAAAAAAASRAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABw8AAAAAAAAHDwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					501,
+					1,
+					"insert",
+					{
+						"characters": "show_f"
+					},
+					"BgAAAFkPAAAAAAAAWg8AAAAAAAANAAAAYjNfZGVidWdfZHJhd1oPAAAAAAAAWw8AAAAAAAAAAAAAWw8AAAAAAABcDwAAAAAAAAAAAABcDwAAAAAAAF0PAAAAAAAAAAAAAF0PAAAAAAAAXg8AAAAAAAAAAAAAXg8AAAAAAABfDwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAZg8AAAAAAABZDwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					502,
+					1,
+					"insert",
+					{
+						"characters": "ps"
+					},
+					"AgAAAF8PAAAAAAAAYA8AAAAAAAAAAAAAYA8AAAAAAABhDwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXw8AAAAAAABfDwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					507,
+					1,
+					"insert",
+					{
+						"characters": "Show"
+					},
+					"BAAAAH0PAAAAAAAAfg8AAAAAAAAQAAAAQm94M0QgRGVidWcgRHJhd34PAAAAAAAAfw8AAAAAAAAAAAAAfw8AAAAAAACADwAAAAAAAAAAAACADwAAAAAAAIEPAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjQ8AAAAAAAB9DwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					508,
+					1,
+					"insert",
+					{
+						"characters": " FPS"
+					},
+					"BAAAAIEPAAAAAAAAgg8AAAAAAAAAAAAAgg8AAAAAAACDDwAAAAAAAAAAAACDDwAAAAAAAIQPAAAAAAAAAAAAAIQPAAAAAAAAhQ8AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAgQ8AAAAAAACBDwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					513,
+					1,
+					"insert",
+					{
+						"characters": "sh"
+					},
+					"AgAAALcPAAAAAAAAuA8AAAAAAAANAAAAYjNfZGVidWdfZHJhd7gPAAAAAAAAuQ8AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAxA8AAAAAAAC3DwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					516,
+					1,
+					"insert",
+					{
+						"characters": "ow_fos"
+					},
+					"BgAAALkPAAAAAAAAug8AAAAAAAAAAAAAug8AAAAAAAC7DwAAAAAAAAAAAAC7DwAAAAAAALwPAAAAAAAAAAAAALwPAAAAAAAAvQ8AAAAAAAAAAAAAvQ8AAAAAAAC+DwAAAAAAAAAAAAC+DwAAAAAAAL8PAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAuQ8AAAAAAAC5DwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					517,
+					2,
+					"left_delete",
+					null,
+					"AgAAAL4PAAAAAAAAvg8AAAAAAAABAAAAc70PAAAAAAAAvQ8AAAAAAAABAAAAbw",
+					"AQAAAAAAAAABAAAAvw8AAAAAAAC/DwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					518,
+					1,
+					"insert",
+					{
+						"characters": "ps"
+					},
+					"AgAAAL0PAAAAAAAAvg8AAAAAAAAAAAAAvg8AAAAAAAC/DwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAvQ8AAAAAAAC9DwAAAAAAAAAAAAAAAPC/"
+				]
 			]
 		},
 		{
-			"contents": "Searching 118 files for \"collider_push_debug_definitions\" (case sensitive, whole word)\n\n0 matches",
+			"file": "debug_control.odin",
+			"file_size": 1358,
+			"file_write_time": 134428644510363799,
 			"settings":
 			{
-				"buffer_size": 97,
-				"line_ending": "Unix",
-				"name": "Find Results",
-				"scratch": true
-			}
+				"buffer_size": 1358,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					8,
+					1,
+					"insert",
+					{
+						"characters": "-"
+					},
+					"AQAAAMkDAAAAAAAAygMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAyQMAAAAAAADJAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					9,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAMoDAAAAAAAAywMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAygMAAAAAAADKAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					10,
+					1,
+					"left_delete",
+					null,
+					"AQAAAMoDAAAAAAAAygMAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAAywMAAAAAAADLAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					13,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AgAAAKsDAAAAAAAArAMAAAAAAAAAAAAAjAMAAAAAAACNAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAACAAAAjAMAAAAAAACMAwAAAAAAAAAAAAAAAGVAqwMAAAAAAACrAwAAAAAAAAAAAAAAAGVA"
+				],
+				[
+					19,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAPICAAAAAAAA8wIAAAAAAAAAAAAA8wIAAAAAAAD0AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA8gIAAAAAAADyAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					21,
+					1,
+					"insert",
+					{
+						"characters": "if"
+					},
+					"AgAAAPICAAAAAAAA8wIAAAAAAAAAAAAA8wIAAAAAAAD0AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA8gIAAAAAAADyAgAAAAAAAAAAAAAAADxA"
+				],
+				[
+					22,
+					1,
+					"insert",
+					{
+						"characters": " de"
+					},
+					"AwAAAPQCAAAAAAAA9QIAAAAAAAAAAAAA9QIAAAAAAAD2AgAAAAAAAAAAAAD2AgAAAAAAAPcCAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9AIAAAAAAAD0AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					23,
+					1,
+					"insert_completion",
+					{
+						"completion": "debug",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "debug"
+					},
+					"AgAAAPUCAAAAAAAA9QIAAAAAAAACAAAAZGX1AgAAAAAAAPoCAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9wIAAAAAAAD3AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					24,
+					1,
+					"insert",
+					{
+						"characters": ".a"
+					},
+					"AgAAAPoCAAAAAAAA+wIAAAAAAAAAAAAA+wIAAAAAAAD8AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+gIAAAAAAAD6AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					25,
+					1,
+					"insert_completion",
+					{
+						"completion": "active",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "active"
+					},
+					"AgAAAPsCAAAAAAAA+wIAAAAAAAABAAAAYfsCAAAAAAAAAQMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/AIAAAAAAAD8AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					26,
+					1,
+					"insert",
+					{
+						"characters": ".show"
+					},
+					"BQAAAAEDAAAAAAAAAgMAAAAAAAAAAAAAAgMAAAAAAAADAwAAAAAAAAAAAAADAwAAAAAAAAQDAAAAAAAAAAAAAAQDAAAAAAAABQMAAAAAAAAAAAAABQMAAAAAAAAGAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAQMAAAAAAAABAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					27,
+					1,
+					"insert_completion",
+					{
+						"completion": "show_fps",
+						"format": "text",
+						"keep_prefix": false,
+						"must_insert": false,
+						"trigger": "show_fps"
+					},
+					"AgAAAAIDAAAAAAAAAgMAAAAAAAAEAAAAc2hvdwIDAAAAAAAACgMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABgMAAAAAAAAGAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					28,
+					1,
+					"insert",
+					{
+						"characters": " P"
+					},
+					"AgAAAAoDAAAAAAAACwMAAAAAAAAAAAAACwMAAAAAAAAMAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACgMAAAAAAAAKAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					29,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAsDAAAAAAAACwMAAAAAAAABAAAAUA",
+					"AQAAAAAAAAABAAAADAMAAAAAAAAMAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					30,
+					1,
+					"insert_snippet",
+					{
+						"contents": "{$0}"
+					},
+					"AQAAAAsDAAAAAAAADQMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACwMAAAAAAAALAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					31,
+					1,
+					"run_macro_file",
+					{
+						"file": "res://Packages/Default/Add Line in Braces.sublime-macro"
+					},
+					"BgAAAAwDAAAAAAAADQMAAAAAAAAAAAAADQMAAAAAAAAOAwAAAAAAAAAAAAAOAwAAAAAAAA8DAAAAAAAAAAAAAA8DAAAAAAAAEAMAAAAAAAAAAAAADQMAAAAAAAANAwAAAAAAAAEAAAAJDQMAAAAAAAAPAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADAMAAAAAAAAMAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					38,
+					2,
+					"swap_line_up",
+					null,
+					"BAAAABMDAAAAAAAAEwMAAAAAAADyAAAACXVpX3B1c2hfdGV4dCgKICAgICAgICB1aSAgICAgPSBjdHgudWksCiAgICAgICAgdGV4dCAgID0gZm10LnRwcmludGYoIkZQUzogJSA0LmYiLCBjdHguZnJhbWVfdGltZS5hdmVyYWdlX2ZwcyksCiAgICAgICAgYW5jaG9yID0gewogICAgICAgICAgICBlbGVtZW50ID0geyAgMSwgMH0sCiAgICAgICAgICAgIHBhcmVudCAgPSB7ICAxLCAwfSwKICAgICAgICAgICAgb2Zmc2V0ID0gIHstMTYsIDB9CiAgICAgICAgfQogICAgKQoQAwAAAAAAAAIEAAAAAAAAAAAAABADAAAAAAAAEAMAAAAAAADyAAAACXVpX3B1c2hfdGV4dCgKICAgICAgICB1aSAgICAgPSBjdHgudWksCiAgICAgICAgdGV4dCAgID0gZm10LnRwcmludGYoIkZQUzogJSA0LmYiLCBjdHguZnJhbWVfdGltZS5hdmVyYWdlX2ZwcyksCiAgICAgICAgYW5jaG9yID0gewogICAgICAgICAgICBlbGVtZW50ID0geyAgMSwgMH0sCiAgICAgICAgICAgIHBhcmVudCAgPSB7ICAxLCAwfSwKICAgICAgICAgICAgb2Zmc2V0ID0gIHstMTYsIDB9CiAgICAgICAgfQogICAgKQoNAwAAAAAAAP8DAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFAMAAAAAAAAEBAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					39,
+					1,
+					"indent",
+					null,
+					"CQAAAA0DAAAAAAAADgMAAAAAAAAAAAAAHQMAAAAAAAAeAwAAAAAAAAAAAAA3AwAAAAAAADgDAAAAAAAAAAAAAIADAAAAAAAAgQMAAAAAAAAAAAAAlAMAAAAAAACVAwAAAAAAAAAAAAC1AwAAAAAAALYDAAAAAAAAAAAAANYDAAAAAAAA1wMAAAAAAAAAAAAA9gMAAAAAAAD3AwAAAAAAAAAAAAABBAAAAAAAAAIEAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADgMAAAAAAAD+AwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					41,
+					1,
+					"cut",
+					null,
+					"AQAAAAgEAAAAAAAACAQAAAAAAAADAAAACQkK",
+					"AQAAAAAAAAABAAAACgQAAAAAAAAKBAAAAAAAAAAAAAAAgE9A"
+				],
+				[
+					64,
+					1,
+					"left_delete",
+					null,
+					"AQAAAE4FAAAAAAAATgUAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAATwUAAAAAAABPBQAAAAAAAAAAAAAAABxA"
+				]
+			]
+		},
+		{
+			"file": "scene_editor.odin",
+			"file_size": 48060,
+			"file_write_time": 134427599723179527,
+			"settings":
+			{
+				"buffer_size": 48060,
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+			]
 		}
 	],
-	"build_system": "odin run debug",
+	"build_system": "odin run",
 	"build_system_choices":
 	[
 		[
@@ -909,7 +2839,7 @@
 				]
 			],
 			[
-				"odin run debug",
+				"odin run",
 				""
 			]
 		],
@@ -1070,6 +3000,26 @@
 		"selected_items":
 		[
 			[
+				"pack inst",
+				"Package Control: Install Package"
+			],
+			[
+				"term",
+				"Terminus: Open Default Shell in Tab (View)"
+			],
+			[
+				"Upper",
+				"Convert Case: Upper Case"
+			],
+			[
+				"sav",
+				"File: Save All"
+			],
+			[
+				"wra",
+				"Word Wrap: Toggle"
+			],
+			[
 				"remove ",
 				"Package Control: Remove Package"
 			],
@@ -1088,10 +3038,6 @@
 			[
 				"new file",
 				"File: New View into File"
-			],
-			[
-				"Upper",
-				"Convert Case: Upper Case"
 			],
 			[
 				"lower",
@@ -1136,14 +3082,6 @@
 			[
 				"build sha",
 				"Build With: build shaders"
-			],
-			[
-				"sav",
-				"File: Save All"
-			],
-			[
-				"term",
-				"Terminus: Open Default Shell in Tab (View)"
 			],
 			[
 				"low",
@@ -1420,49 +3358,63 @@
 	"expanded_folders":
 	[
 		"/mnt/fedora-extra/Personal/pistol_boost",
+		"/mnt/fedora-extra/Personal/pistol_boost/assets_src",
+		"/mnt/fedora-extra/Personal/pistol_boost/external",
 		"/home/hongphuc/odin-lang/odin/core",
 		"/home/hongphuc/odin-lang/odin/core/encoding",
 		"/home/hongphuc/odin-lang/odin/core/encoding/json"
 	],
 	"file_history":
 	[
-		"/mnt/fedora-extra/Personal/pistol_boost/debug_draw.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/tasks.todo",
-		"/mnt/fedora-extra/Personal/pistol_boost/turret_collider_defs",
-		"/mnt/fedora-extra/Personal/pistol_boost/enemy_turret.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene_preview_enemy.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/collider.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/debug_control.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/physics.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/effect.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene_gameplay.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/debug_draw_b3.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/time.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/game.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/camera.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/bullet.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/enemy_turret.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene_preview_particle.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/particle_system.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/scene_preview_enemy.odin",
+		"/home/hongphuc/odin-lang/odin/vendor/miniaudio/effects.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/main.bin.rdi",
+		"/mnt/fedora-extra/Personal/pistol_boost/renderer.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/.gitignore",
+		"/mnt/fedora-extra/Personal/pistol_boost/.gitattributes",
+		"/mnt/fedora-extra/Personal/pistol_boost/tasks.todo",
+		"/mnt/fedora-extra/Personal/pistol_boost/collider.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/player.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/color.odin",
+		"/home/hongphuc/odin-lang/odin/vendor/box3d/box3d_types.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/turret_hit_box_defs",
+		"/mnt/fedora-extra/Personal/pistol_boost/external/assets/fonts/LISCENCE",
+		"/mnt/fedora-extra/Personal/pistol_boost/turret_collider_defs",
+		"/home/hongphuc/odin-lang/odin/core/encoding/json/unmarshal.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/json_watch.odin",
+		"/mnt/fedora-extra/Personal/pistol_boost/debug_draw.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/c/sokol_app.h",
 		"/mnt/fedora-extra/Personal/pistol_boost/scene_editor.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/player.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/turret_collider_defs.json",
-		"/mnt/fedora-extra/Personal/pistol_boost/json_watch.odin",
 		"/home/hongphuc/odin-lang/odin/core/os/stat_js.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/map.pb_map",
 		"/home/hongphuc/odin-lang/odin/core/archive/common.odin",
 		"/home/hongphuc/odin-lang/odin/core/os/errors.odin",
 		"/home/hongphuc/odin-lang/odin/core/os/stat.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene_preview_particle.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/debug_control.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene_gameplay.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/bullet.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/main.bin.rdi",
 		"/mnt/fedora-extra/Personal/pistol_boost/pistol_boost.sublime-project",
 		"/mnt/fedora-extra/Personal/pistol_boost/AGENTS.md",
 		"/home/hongphuc/odin-lang/odin/core/sys/darwin/Foundation/NSConnection.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/physics.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/src/include/box3d/box3d.h",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/src/src/types.c",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/src/src/core.h",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/box3d.odin",
-		"/home/hongphuc/odin-lang/odin/vendor/box3d/box3d_types.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/main.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/src/include/box3d/types.h",
 		"/home/hongphuc/odin-lang/odin/vendor/box3d/box3d_collision.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/b3_debug.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/scene.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/temp.odin",
 		"/home/hongphuc/odin-lang/odin/core/math/linalg/general.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/utils.odin",
@@ -1472,8 +3424,6 @@
 		"/home/hongphuc/odin-lang/odin/core/fmt/fmt.odin",
 		"/home/hongphuc/odin-lang/odin/core/math/linalg/specific_euler_angles.odin",
 		"/home/hongphuc/odin-lang/odin/core/math/linalg/specific.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/game.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/renderer.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/skinned.glsl",
 		"/mnt/fedora-extra/Personal/pistol_boost/mesh.odin",
 		"/home/hongphuc/.config/sublime-text/Packages/User/todo.sublime-syntax",
@@ -1481,10 +3431,8 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/effects.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/menu.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/ui.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/particle_system.odin",
 		"/home/hongphuc/odin-lang/odin/vendor/box2d/types.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/shaders/particle_ab.glsl",
-		"/mnt/fedora-extra/Personal/pistol_boost/color.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/assets/sounds/ui_mouse_click.ogg",
 		"/mnt/fedora-extra/Personal/pistol_boost/brush.odin",
 		"/home/hongphuc/odin-lang/odin/core/math/math.odin",
@@ -1495,7 +3443,6 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/examples/instancing/main.odin",
 		"/home/hongphuc/odin-lang/odin/core/math/rand/rand.odin",
 		"/home/hongphuc/odin-lang/odin/core/slice/slice.odin",
-		"/mnt/fedora-extra/Personal/pistol_boost/time.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/thirdparty/sokol-odin/sokol/gfx/gfx.odin",
 		"/home/hongphuc/odin-lang/odin/base/runtime/core_builtin.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/mouse.odin",
@@ -1545,25 +3492,19 @@
 		"/mnt/fedora-extra/Personal/pistol_boost/audio.odin",
 		"/mnt/fedora-extra/Personal/pistol_boost/viewport.odin",
 		"/home/hongphuc/odin-lang/odin/core/encoding/json/tokenizer.odin",
-		"/home/hongphuc/odin-lang/odin/core/encoding/json/unmarshal.odin",
 		"/home/hongphuc/odin-lang/odin/core/reflect/reflect.odin",
-		"/home/hongphuc/odin-lang/odin/core/strings/builder.odin",
-		"/home/hongphuc/odin-lang/odin/core/encoding/cbor/cbor.odin",
-		"/home/hongphuc/odin-lang/odin/core/rexcode/ir/spirv/builder.odin",
-		"/home/hongphuc/odin-lang/odin/core/encoding/uuid/writing.odin",
-		"/home/hongphuc/odin-lang/odin/core/encoding/cbor/unmarshal.odin",
-		"/home/hongphuc/odin-lang/odin/core/reflect/types.odin",
-		"/home/hongphuc/odin-lang/odin/core/io/conv.odin"
+		"/home/hongphuc/odin-lang/odin/core/strings/builder.odin"
 	],
 	"find":
 	{
-		"height": 25.0
+		"height": 38.0
 	},
 	"find_in_files":
 	{
-		"height": 107.0,
+		"height": 110.0,
 		"where_history":
 		[
+			".",
 			"./thirdparty",
 			".",
 			"pistol_boost",
@@ -1594,6 +3535,39 @@
 		"case_sensitive": false,
 		"find_history":
 		[
+			"\t\t",
+			"\t\n",
+			"temp_slot",
+			"free_cam_enabled",
+			"debug_control",
+			"physics_draw_b3_debug_draw",
+			"physics_draw_debug_shapes",
+			"\n\t\t",
+			"game_context",
+			"game_contex",
+			"Game_Time",
+			"time",
+			"game_context_make",
+			"follow_camera_update_3d",
+			"speed",
+			"dt",
+			"Particle_Effect",
+			"effect_hit_dust",
+			"effects_",
+			"Hit_Dust",
+			"spread_angle",
+			"size_init",
+			"stretch_size",
+			"Bullet_Trail_Fade",
+			"bullets_update",
+			"color_ramp",
+			"6",
+			"max_bullet_length",
+			"turret_hit_box_hulls_watch",
+			"[",
+			"turret_hit_box_hulls_watch",
+			"turret_hit_box_defs",
+			"json_watch_poll",
 			"debug_draw_push_wire_sphere",
 			"push_wi",
 			"push_box",
@@ -1688,40 +3662,7 @@
 			"effects_muzzle",
 			"particle_",
 			"immediate_particles",
-			"Particle",
-			"immediate_particles",
-			"init",
-			"particle_system_push_immediate_particle",
-			"bullet_group_draw",
-			"bullet_group_draw_3d",
-			"debug_draw",
-			"&ps",
-			"scene.particle_system",
-			"size_ramp",
-			"time_scale",
-			"life_time",
-			"size",
-			"size_ramp",
-			".size_initial",
-			"particle_gpu",
-			"Ease_(In_Out|In|Out)_",
-			"scale",
-			"double (.+?) ",
-			"(abs|sin|cos)\\(",
-			"pow\\(",
-			"sqrt\\(",
-			"pow\\(",
-			"double ease_(in_out|in|out)+?_(\\w+)\\( double t \\)",
-			"double ease_(in_out|in|out)+?_(\\w+)\\(",
-			"double ease_(in_out|in|out)+?_(.)+?\\(",
-			"double ease_(in|out|in_out)+?_(.)+?\\(",
-			"easeOut",
-			"easeIn",
-			"easeInOut",
-			"Ease_In_Out",
-			"PI",
-			"EaseOut",
-			"EaseIn"
+			"Particle"
 		],
 		"highlight": true,
 		"in_selection": false,
@@ -1729,6 +3670,7 @@
 		"regex": false,
 		"replace_history":
 		[
+			"effect_",
 			"free_cam.",
 			"watch.",
 			"bullets_update",
@@ -1849,89 +3791,57 @@
 			[
 				{
 					"buffer": 0,
-					"file": "collider.odin",
+					"file": "scene_gameplay.odin",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1854,
+						"buffer_size": 7133,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								1683,
-								1683
+								4208,
+								4209
 							]
 						],
 						"settings":
 						{
-							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/collider.odin",
-							"syntax": "Packages/Odin/Odin.sublime-syntax",
-							"tab_size": 4,
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 780.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 1,
-					"stack_multiselect": false,
-					"type": "text"
-				},
-				{
-					"buffer": 1,
-					"file": "camera.odin",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 8872,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								7636,
-								7636
-							]
-						],
-						"settings":
-						{
-							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/camera.odin",
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/scene_gameplay.odin",
 							"syntax": "Packages/Odin/Odin.sublime-syntax",
 							"tab_size": 4,
 							"translate_tabs_to_spaces": true
 						},
 						"translation.x": 0.0,
-						"translation.y": 3600.0,
+						"translation.y": 1793.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 2,
+					"stack_index": 3,
 					"stack_multiselect": false,
 					"type": "text"
 				},
 				{
-					"buffer": 2,
-					"file": "bullet.odin",
+					"buffer": 1,
+					"file": "debug_control_menu.odin",
 					"selected": true,
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 4540,
+						"buffer_size": 4186,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								0,
-								0
+								423,
+								423
 							]
 						],
 						"settings":
 						{
-							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/bullet.odin",
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/debug_control_menu.odin",
 							"syntax": "Packages/Odin/Odin.sublime-syntax",
 							"tab_size": 4,
 							"translate_tabs_to_spaces": true
@@ -1945,49 +3855,66 @@
 					"type": "text"
 				},
 				{
-					"buffer": 3,
+					"buffer": 2,
+					"file": "debug_control.odin",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 97,
+						"buffer_size": 1358,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								0,
-								0
+								1358,
+								1358
 							]
 						],
 						"settings":
 						{
-							"auto_complete_triggers":
-							[
-								{
-									"characters": "<",
-									"selector": "text.html, text.xml"
-								},
-								{
-									"rhs_empty": true,
-									"selector": "punctuation.accessor"
-								}
-							],
-							"detect_indentation": false,
-							"line_numbers": false,
-							"lsp_uri": "buffer:250",
-							"output_tag": 1,
-							"result_base_dir": "",
-							"result_file_regex": "^([^ \t].*):$",
-							"result_line_regex": "^ +([0-9]+):",
-							"scroll_past_end": true,
-							"syntax": "Packages/Default/Find Results.hidden-tmLanguage"
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/debug_control.odin",
+							"syntax": "Packages/Odin/Odin.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 0.0,
+						"translation.y": 423.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 3,
+					"stack_index": 1,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "scene_editor.odin",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 48060,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								8805,
+								8805
+							]
+						],
+						"settings":
+						{
+							"lsp_uri": "file:///mnt/fedora-extra/Personal/pistol_boost/scene_editor.odin",
+							"syntax": "Packages/Odin/Odin.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 5013.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
 					"stack_multiselect": false,
 					"type": "text"
 				}
@@ -1996,7 +3923,7 @@
 	],
 	"incremental_find":
 	{
-		"height": 25.0
+		"height": 26.0
 	},
 	"input":
 	{
@@ -2120,7 +4047,7 @@
 	"project": "pistol_boost.sublime-project",
 	"replace":
 	{
-		"height": 46.0
+		"height": 48.0
 	},
 	"save_all_on_build": true,
 	"select_file":
@@ -2130,28 +4057,156 @@
 		"selected_items":
 		[
 			[
-				"bulelt ",
-				"pistol_boost/bullet.odin"
+				"debug c",
+				"pistol_boost/debug_control.odin"
+			],
+			[
+				"deb",
+				"pistol_boost/debug_control.odin"
+			],
+			[
+				"editor",
+				"pistol_boost/scene_editor.odin"
+			],
+			[
+				"",
+				"pistol_boost/debug_control.odin"
+			],
+			[
+				"debug cont",
+				"pistol_boost/debug_control.odin"
+			],
+			[
+				"phys",
+				"pistol_boost/physics.odin"
+			],
+			[
+				"scen",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"deb ",
+				"pistol_boost/debug_control_menu.odin"
+			],
+			[
+				"eff",
+				"pistol_boost/effect.odin"
+			],
+			[
+				"scene gam",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"gae",
+				"pistol_boost/game.odin"
+			],
+			[
+				"game",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"game ",
+				"pistol_boost/game.odin"
 			],
 			[
 				"came",
 				"pistol_boost/camera.odin"
 			],
 			[
-				"coll",
-				"pistol_boost/collider.odin"
+				"bu",
+				"pistol_boost/bullet.odin"
 			],
 			[
-				"deb",
-				"pistol_boost/debug_draw.odin"
+				"turr",
+				"pistol_boost/enemy_turret.odin"
+			],
+			[
+				"prev",
+				"pistol_boost/scene_preview_particle.odin"
+			],
+			[
+				"scene pre",
+				"pistol_boost/scene_preview_particle.odin"
+			],
+			[
+				"scene prev",
+				"pistol_boost/scene_preview_enemy.odin"
+			],
+			[
+				"part",
+				"pistol_boost/particle_system.odin"
+			],
+			[
+				"game pla",
+				"pistol_boost/scene_gameplay.odin"
+			],
+			[
+				"bull",
+				"pistol_boost/bullet.odin"
+			],
+			[
+				"part pre",
+				"pistol_boost/scene_preview_particle.odin"
+			],
+			[
+				"parti",
+				"pistol_boost/particle_system.odin"
+			],
+			[
+				"rend",
+				"pistol_boost/renderer.odin"
+			],
+			[
+				"git",
+				"pistol_boost/.gitignore"
 			],
 			[
 				"todo",
 				"pistol_boost/tasks.todo"
 			],
 			[
-				"turr",
+				"turr ene",
 				"pistol_boost/enemy_turret.odin"
+			],
+			[
+				"player",
+				"pistol_boost/player.odin"
+			],
+			[
+				"col",
+				"pistol_boost/color.odin"
+			],
+			[
+				"todo ",
+				"pistol_boost/tasks.todo"
+			],
+			[
+				"turr en",
+				"pistol_boost/enemy_turret.odin"
+			],
+			[
+				"colli",
+				"pistol_boost/collider.odin"
+			],
+			[
+				"enemy",
+				"pistol_boost/enemy_turret.odin"
+			],
+			[
+				"task",
+				"pistol_boost/tasks.todo"
+			],
+			[
+				"json",
+				"pistol_boost/json_watch.odin"
+			],
+			[
+				"bulelt ",
+				"pistol_boost/bullet.odin"
+			],
+			[
+				"coll",
+				"pistol_boost/collider.odin"
 			],
 			[
 				"debu",
@@ -2210,16 +4265,8 @@
 				"pistol_boost/map.pb_map"
 			],
 			[
-				"json",
-				"pistol_boost/json_watch.odin"
-			],
-			[
 				"turre",
 				"pistol_boost/enemy_turret.odin"
-			],
-			[
-				"prev",
-				"pistol_boost/scene_preview_enemy.odin"
 			],
 			[
 				"preve",
@@ -2246,10 +4293,6 @@
 				"pistol_boost/player.odin"
 			],
 			[
-				"player",
-				"pistol_boost/player.odin"
-			],
-			[
 				"turret ",
 				"pistol_boost/enemy_turret.odin"
 			],
@@ -2258,16 +4301,8 @@
 				"pistol_boost/main.odin"
 			],
 			[
-				"scene pre",
-				"pistol_boost/scene_preview_enemy.odin"
-			],
-			[
 				"pl",
 				"pistol_boost/player.odin"
-			],
-			[
-				"phys",
-				"pistol_boost/physics.odin"
 			],
 			[
 				"scene game",
@@ -2282,14 +4317,6 @@
 				"pistol_boost/debug_draw.odin"
 			],
 			[
-				"bu",
-				"pistol_boost/bullet.odin"
-			],
-			[
-				"bull",
-				"pistol_boost/bullet.odin"
-			],
-			[
 				"sce game",
 				"pistol_boost/scene_gameplay.odin"
 			],
@@ -2300,10 +4327,6 @@
 			[
 				"scene e",
 				"pistol_boost/scene_preview_enemy.odin"
-			],
-			[
-				"scene gam",
-				"pistol_boost/scene_gameplay.odin"
 			],
 			[
 				"math ease",
@@ -2334,10 +4357,6 @@
 				"pistol_boost/debug_draw.odin"
 			],
 			[
-				"game",
-				"pistol_boost/game.odin"
-			],
-			[
 				"sce",
 				"pistol_boost/scene.odin"
 			],
@@ -2346,16 +4365,8 @@
 				"pistol_boost/scene.odin"
 			],
 			[
-				"rend",
-				"pistol_boost/renderer.odin"
-			],
-			[
 				"mode",
 				"pistol_boost/model.odin"
-			],
-			[
-				"",
-				"pistol_boost/enemy_turret.odin"
 			],
 			[
 				"skin",
@@ -2402,10 +4413,6 @@
 				"pistol_boost/scene_gameplay.odin"
 			],
 			[
-				"eff",
-				"pistol_boost/effects.odin"
-			],
-			[
 				"men",
 				"pistol_boost/menu.odin"
 			],
@@ -2424,14 +4431,6 @@
 			[
 				"effect",
 				"/mnt/fedora-extra/Personal/pistol_boost/effects.odin"
-			],
-			[
-				"part pre",
-				"pistol_boost/scene_preview_particle.odin"
-			],
-			[
-				"part",
-				"pistol_boost/particle_system.odin"
 			],
 			[
 				"sce ga",
@@ -2496,14 +4495,6 @@
 			[
 				"instanc ",
 				"pistol_boost/thirdparty/sokol-odin/examples/instancing/main.odin"
-			],
-			[
-				"editor",
-				"pistol_boost/scene_editor.odin"
-			],
-			[
-				"parti",
-				"pistol_boost/shaders/particle_ab.glsl"
 			],
 			[
 				"parti ab",
@@ -2576,70 +4567,6 @@
 			[
 				"triangle example",
 				"pistol_boost/thirdparty/sokol-odin/examples/triangle/shader.glsl"
-			],
-			[
-				"example tria",
-				"pistol_boost/thirdparty/sokol-odin/examples/triangle/shader.glsl"
-			],
-			[
-				"unlit .s",
-				"pistol_boost/shaders/unlit.glsl"
-			],
-			[
-				"main men",
-				"pistol_boost/scene_main_menu.odin"
-			],
-			[
-				"particle",
-				"pistol_boost/scene_preview_particle.odin"
-			],
-			[
-				"scene ma",
-				"pistol_boost/scene_main_menu.odin"
-			],
-			[
-				"game pla",
-				"pistol_boost/scene_gameplay.odin"
-			],
-			[
-				"par",
-				"pistol_boost/particle_system.odin"
-			],
-			[
-				"bulll",
-				"pistol_boost/thirdparty/sokol-odin/sokol/build_clibs_linux.sh"
-			],
-			[
-				"game gp",
-				"pistol_boost/scene_gameplay.odin"
-			],
-			[
-				"setting men",
-				"pistol_boost/settings_menu.odin"
-			],
-			[
-				"setting",
-				"pistol_boost/settings.odin"
-			],
-			[
-				"bullet",
-				"pistol_boost/bullet.odin"
-			],
-			[
-				"arena",
-				"pistol_boost/arena.odin"
-			],
-			[
-				"pyhs",
-				"pistol_boost/physics.odin"
-			],
-			[
-				"pause",
-				"pistol_boost/pause_menu.odin"
-			],
-			[
-				"debug men",
-				"pistol_boost/debug_control_menu.odin"
 			]
 		],
 		"width": 0.0
@@ -2655,10 +4582,14 @@
 	},
 	"select_symbol":
 	{
-		"height": 186.0,
-		"last_filter": "phus",
+		"height": 279.0,
+		"last_filter": "game con",
 		"selected_items":
 		[
+			[
+				"game con",
+				"Game_Context"
+			],
 			[
 				"phus",
 				"Connection_rootProxyForConnectionWithRegisteredName_host_usingNameServer"
@@ -2786,8 +4717,8 @@
 	"show_minimap": true,
 	"show_open_files": false,
 	"show_tabs": true,
-	"side_bar_visible": false,
-	"side_bar_width": 300.0,
+	"side_bar_visible": true,
+	"side_bar_width": 302.0,
 	"status_bar_visible": true,
 	"template_settings":
 	{

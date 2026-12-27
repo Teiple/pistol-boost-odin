@@ -1,6 +1,7 @@
 package main
 
 Debug_Control_Menu :: struct {
+    // why am i empty? 
 }
 
 DEBUG_CONTROL_MENU_CALLBACKS : Menu_Callbacks(^Debug_Control_Menu) : {
@@ -41,8 +42,6 @@ DEBUG_CONTROL_MENU_CALLBACKS : Menu_Callbacks(^Debug_Control_Menu) : {
 
             item_height :: 42
 
-            temp_slot : Ui_Slot
-
             ui_push_checkbox(
                 ui    = ui,
                 id    = "debug_menu:enabled",
@@ -58,27 +57,61 @@ DEBUG_CONTROL_MENU_CALLBACKS : Menu_Callbacks(^Debug_Control_Menu) : {
                 ui    = ui,
                 id    = "debug_menu:free_cam",
                 text  = "Free Cam",
-                value = &debug_control.free_cam_enabled,
+                value = &debug_control.options.free_cam_enabled,
                 slot  = ui_reserve_slot(&layout, item_height),
                 background_color = false,
             )
 
-            if new_value, changed := ui_push_spinner(
-                ui              = ui,
-                id              = "debug_menu:time_scale",
-                up_control_id   = "debug_menu:time_scale:up",
-                down_control_id = "debug_menu:time_scale:down",
-                label           = "Time Scale",
-                min_val         = 0,
-                max_val         = 5,
-                step            = .1,
-                label_width     = 160,
-                value           = debug_control.time_scale,
-                slot            = ui_reserve_slot(&layout, item_height),
+            ui_push_checkbox(
+                ui    = ui,
+                id    = "debug_menu:b3_debug_draw",
+                text  = "Box3D Debug Draw",
+                value = &debug_control.options.b3_debug_draw,
+                slot  = ui_reserve_slot(&layout, item_height),
                 background_color = false,
-            ); changed {
-                debug_control.time_scale = new_value
+            )
+
+            time_scale_on := debug_control.options.time_scale != nil
+            ui_push_checkbox(
+                ui    = ui,
+                id    = "debug_menu:time_scale_on",
+                text  = "Time Scale?",
+                value = &time_scale_on,
+                slot  = ui_reserve_slot(&layout, item_height),
+                background_color = false,
+            )
+
+            if time_scale_on {
+                debug_control.options.time_scale = debug_control.options.time_scale.? or_else 1
+
+                if new_value, changed := ui_push_spinner(
+                    ui              = ui,
+                    id              = "debug_menu:time_scale",
+                    up_control_id   = "debug_menu:time_scale:up",
+                    down_control_id = "debug_menu:time_scale:down",
+                    label           = "Time Scale",
+                    min_val         = 0,
+                    max_val         = 5,
+                    step            = .1,
+                    label_width     = 160,
+                    value           = debug_control.options.time_scale.?,
+                    slot            = ui_reserve_slot(&layout, item_height),
+                    background_color = false,
+                ); changed {
+                    debug_control.options.time_scale = new_value
+                }
+            } else {
+                debug_control.options.time_scale = nil
             }
+
+            ui_push_checkbox(
+                ui    = ui,
+                id    = "debug_menu:show_fps",
+                text  = "Show FPS",
+                value = &debug_control.options.show_fps,
+                slot  = ui_reserve_slot(&layout, item_height),
+                background_color = false,
+            )
         }
 
         return

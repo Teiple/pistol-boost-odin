@@ -80,6 +80,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         delete(scene.bullets)
     },
     update_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
+        debug_control_update_ui(&scene.debug_control, ctx)
+
         if menu_stack_active(&scene.menu_stack) do ui_capture_input(ctx.ui)
         menu_stack_update_ui(&scene.menu_stack, ctx)
     },
@@ -99,7 +101,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                     primary   = ctx.mouse.state[.Left],
                     secondary = ctx.mouse.state[.Right],
                 },
-                locked = scene.debug_control.free_cam_enabled || ui_input_captured(ctx.ui) ,
+                locked = scene.debug_control.active.free_cam_enabled || ui_input_captured(ctx.ui) ,
             },
             dt  = dt,
         )
@@ -169,7 +171,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         particle_system_update(&scene.particle_system, dt)
 
         // Debug
-        debug_control_update(&scene.debug_control, ctx, dt)
+        debug_control_update_3d(&scene.debug_control, ctx, ctx.time.unscaled_dt)
     },
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
@@ -177,7 +179,10 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         // bullets_draw(scene.bullets[:], &scene.particle_system)
         particle_system_draw(&scene.particle_system, renderer)
         turret_draw(&scene.test_turret, renderer)
-        physics_draw_debug_shapes(&scene.physics)
+            
+        if ctx.scene_vars.debug_control.active.b3_debug_draw {
+            physics_draw_b3_debug_draw(&scene.physics)
+        }
     },
     input_ui = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
         // Open pause menu
@@ -191,6 +196,6 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         }
     },
     input_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, ev : sapp.Event) {
-        debug_control_input(&scene.debug_control, ev)
+        debug_control_input_3d(&scene.debug_control, ev)
     },
 }

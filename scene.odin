@@ -13,7 +13,7 @@ Scene :: union #no_nil {
 	// more scenes will be registered here 
 }
 
-Game_Context :: struct {
+Game_Context :: struct {	 
 	camera     : ^Camera,
 	viewport   : ^Viewport,
 	mouse      : ^Mouse_Input,
@@ -29,7 +29,7 @@ Game_Context :: struct {
 		debug_control   : ^Debug_Control,
 		bullets         : ^Bullets,
 		particle_system : ^Particle_System,
-	}
+	},
 }
 
 // actually this could just be Scene_Callbacks(rawptr)

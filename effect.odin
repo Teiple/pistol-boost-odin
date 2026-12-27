@@ -52,13 +52,14 @@ effect_muzzle :: proc(ps : ^Particle_System) -> Particle_Effect {
             }}, {
             config = {
                 color_initial = particle_system_push_gradient(ps,
-                    { 0,   hsv(45, s = .5, a = .5) },
-                    { 1.0, hsv(55, s = .5, a = .5) }
+                    { 0,   hsv(45, s = .8) },
+                    { 1.0, hsv(55, s = .9) }
                 ),
                 burst_rate   = 1,
-                size_initial = {.2, .3},
-                life_time    = {.05, .1},
+                size_initial = {.3, .5},
+                life_time    = {.1, .15},
                 texture      = .Glow,
+                size_ramp    = .Reversed_Out_Cubic,
             }},
         )
     }
@@ -112,46 +113,28 @@ effect_hit_energy :: proc(ps : ^Particle_System) -> Particle_Effect {
     return {
         emitters = particle_system_push_emitters(ps, {
             config = {
-                direction     = { 0, 1, 0 },
                 color_initial = particle_system_push_gradient(ps,
-                    { 0,   hsv(156, s = .5, v = 0.5, a = .5) },
-                    { 1.0, hsv(156, s =  1, v = 0.8, a = .8) }
-                ),
-                burst_rate   = 4,
-                size_initial = {.1, .3},
-                size_ramp    = .Out_Sine,
-                life_time    = {.1, .15},
-                speed        = 0.001,
-                spread_angle = { 0, 50 }, 
-                pivot_offset = { 0, .5 },
-                stretch_size = { 3, 6},
-                texture      = .Spike,
-            }}, {
-            config = {
-                direction     = { 0, 1, 0 },
-                color_initial = particle_system_push_gradient(ps,
-                    { 0,   hsv(156, s = .7, v = 0.5, a = .5) },
-                    { 1.0, hsv(156, s = .6, v = 0.8, a = .5) }
+                    { 0,   hsv(156, s = .6, a = .6) },
+                    { 1.0, hsv(156, s = .8, a = .6) }
                 ),
                 burst_rate   = 1,
-                speed        = 2,
-                size_initial = {.35, .5},
-                life_time    = {.1, .15},
+                size_initial = {.3,  .4},
+                life_time    = {.15, .2},
                 texture      = .Glow,
+                size_ramp    = .Reversed_Out_Cubic,
             }}, {
             config = {
                 direction     = { 0, 1, 0 },
                 spread_angle  = { 0, 30 },
-                speed         = { 1, 5 },
-                gravity       = 6,
                 color_initial = particle_system_push_gradient(ps,
-                    { 0,   hsv(156, s = .7, v = 0.5) },
-                    { 1.0, hsv(156, s = .5, v = 0.8) }
+                    { 0,   hsv(156, s = .8) },
+                    { 1.0, hsv(156, s = .9) }
                 ),
-                burst_rate   = 4,
-                size_initial = {.05, .1},
-                life_time    = {.3,  .5},
+                burst_rate   = 1,
+                size_initial = {.2, .3},
+                life_time    = {.1, .15},
                 texture      = .Circle_01,
+                size_ramp    = .Reversed_Out_Cubic,
             }},
         )
     }
