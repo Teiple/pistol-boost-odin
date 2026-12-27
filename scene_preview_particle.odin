@@ -16,7 +16,7 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
         particle_system_init(&scene.particle_system)
         
         // Set effect to be preview here
-        scene.effect = .Hit_Energy
+        scene.effect = .Muzzle
     },
     destroy = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
         particle_system_destroy(&scene.particle_system)

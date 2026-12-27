@@ -208,7 +208,7 @@ player_update_aim :: proc(
 	b3.Body_SetAngularVelocity(player.body, target_angular_velocity)
 }
 
-player_draw_3d :: proc(player: ^Player, physics : ^Physics, renderer : ^Renderer) {
+player_draw :: proc(player: ^Player, physics : ^Physics, renderer : ^Renderer) {
 	apply_position, apply_rotation := physics_get_interpolated_transform(
 		physics,
 		player.visual_interpolation_index
@@ -218,7 +218,8 @@ player_draw_3d :: proc(player: ^Player, physics : ^Physics, renderer : ^Renderer
 	visual_mat := linalg.matrix4_translate_f32(player.visual_offset.position) * linalg.matrix4_from_quaternion(player.visual_offset.rotation)
 	final_mat  := body_mat * visual_mat
 
-    renderer_draw_model(renderer, player.model, final_mat)
+    renderer_draw_model(renderer, player.model, final_mat, tint = .8)
+    renderer_draw_model(renderer, player.model, final_mat, wireframe = true, tint = .5)
 
     /*pos, right := player_get_fire_point(player)
     debug_draw_push_marker(draw = debug_draw_current(), position = pos, color = hsv(120))

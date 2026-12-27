@@ -22,7 +22,7 @@ narrate_update :: proc(nar : ^Narrate, ctx : Game_Context, dt : f32) {
 
 	ui := ctx.ui
 
-	nar.current_max_char_count += 50 * dt
+	nar.current_max_char_count += 100 * ctx.time.unscaled_dt
 	max_char_count : int = min(
 		len(nar.script[nar.current_sentence_index]),
 		cast(int)nar.current_max_char_count,
@@ -36,7 +36,7 @@ narrate_update :: proc(nar : ^Narrate, ctx : Game_Context, dt : f32) {
 			parent  = { 1, 1 },
 			offset  = { 0, math.lerp(100, f32(0), math.clamp((ctx.time.unscaled_time - nar.last_show_time) / .1, 0, 1))}
 		},
-		color = hsv(0, v = .1, a = .8),
+		color = hsv(0, v = .1, a = .96),
 	)
 
 	ui_push_container(ui, rect)
@@ -69,23 +69,23 @@ narrate_update :: proc(nar : ^Narrate, ctx : Game_Context, dt : f32) {
 }
 
 narrate_input :: proc(nar : ^Narrate, ctx : Game_Context, ev : sapp.Event) {
-	if ev.type == .KEY_DOWN {
+	if ev.modifiers & sapp.MODIFIER_CTRL == 0 && ev.type == .KEY_DOWN {
 		#partial switch ev.key_code {
-		case .COMMA:
+		case .Z:
 			nar.showing = true 
 			if nar.current_sentence_index > 0 {
 				nar.current_sentence_index -= 1
 				nar.last_show_time = ctx.time.unscaled_time
 				nar.current_max_char_count = 0
 			}
-		case .PERIOD:
+		case .C:
 			nar.showing = true
 			if nar.current_sentence_index < len(nar.script) - 1 {
 				nar.current_sentence_index += 1
 				nar.last_show_time = ctx.time.unscaled_time
 				nar.current_max_char_count = 0
 			}
-		case .SLASH:
+		case .X:
 			nar.showing = !nar.showing
 			nar.last_show_time = ctx.time.unscaled_time
 			nar.current_max_char_count = 0

@@ -175,7 +175,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     },
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
-        player_draw_3d(&scene.player, &scene.physics, renderer)
+        player_draw(&scene.player, &scene.physics, renderer)
         // bullets_draw(scene.bullets[:], &scene.particle_system)
         particle_system_draw(&scene.particle_system, renderer)
         turret_draw(&scene.test_turret, renderer)
