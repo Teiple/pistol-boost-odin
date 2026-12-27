@@ -33,6 +33,7 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
     destroy = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context) {
         turret_destroy(&scene.turret)
         delete(scene.turret_hulls)
+        delete(scene.turret_hit_box_hulls)
     },
     update_ui = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context) {
         ui_push_text(

@@ -96,7 +96,7 @@ turret_init :: proc(
 	collider_attach_to_body(turret.body, hitbox_hulls[:], physics_filter_create(
 		collision_layer = { .Enemy_Hitbox },
 		collision_mask  = { .Bullet },
-	))
+	), is_hitbox = true)
 }
 
 turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
@@ -130,7 +130,15 @@ turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
 		        bullets   = ctx.scene_vars.bullets,
 		        position  = muzzle_position,
 		        direction = linalg.mul(muzzle_rotation, [3]f32 {0, 1, 0}),
-		        speed     = 30,
+		        config    = {
+		        	speed     = 8,
+                    life_time = 5,
+		        	visual = {
+			        	length  = .4,
+			        	width   = .08,
+			        	texture = .Bullet_01,
+		        	},
+		        }
 		    )
 
 		    turret.last_fire_time = ctx.time.scaled_time

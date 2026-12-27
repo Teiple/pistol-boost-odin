@@ -22,8 +22,8 @@ effects_muzzle :: proc(ps : ^Particle_System) -> int {
             config = {
                 direction     = { 1, 0, 0 },
                 color_initial = particle_system_push_gradient(ps,
-                    { 0,   hsv(30, a = .5) },
-                    { 1.0, hsv(40, a = .8) }
+                    { 0,   hsv(45, a = .5) },
+                    { 1.0, hsv(55, a = .8) }
                 ),
                 burst_rate   = 10,
                 size_initial = {.1, .15},
@@ -37,8 +37,8 @@ effects_muzzle :: proc(ps : ^Particle_System) -> int {
             }}, {
             config = {
                 color_initial = particle_system_push_gradient(ps,
-                    { 0,   hsv(30, s = .5, a = .5) },
-                    { 1.0, hsv(40, s = .5, a = .5) }
+                    { 0,   hsv(45, s = .5, a = .5) },
+                    { 1.0, hsv(55, s = .5, a = .5) }
                 ),
                 burst_rate   = 1,
                 size_initial = {.2, .3},

@@ -12,10 +12,13 @@
 = Add bullet trails and basic impact effects
 
 [Enemies]
-% Trooper : hummanoid robot walks between edges
+% Turret  : static robot that shoots straight
 	= Basic aiming rotation
 	= Add colliders to turret
 	= Add hit boxes to turret
+	= Make a different bullet visual for turret
+	- Add muzzle effect
+	- Add hit impact effect for bullet
 	- Basic predictive aiming
 	- Memory for player position
-- Turret  : static robot that shoots straight
+- Trooper : hummanoid robot walks between edges

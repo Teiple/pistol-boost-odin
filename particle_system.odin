@@ -19,13 +19,15 @@ Particle_System_Range :: struct($T: typeid) {
 Particle_Texture_Id :: enum u8 {
 	Glow,
 	Bullet,
+	Bullet_01,
 	Spike,
 }
 
 @(rodata)
 particle_texture_ids := [Particle_Texture_Id]Texture_Id {
 	.Glow   = .Glow,
-	.Bullet = .Bullet, 
+	.Bullet = .Bullet,
+	.Bullet_01 = .Bullet_01,
 	.Spike  = .Spike,
 }
 

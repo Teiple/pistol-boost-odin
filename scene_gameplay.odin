@@ -140,8 +140,16 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                     bullets   = &scene.bullets,
                     position  = fire_position,
                     direction = fire_direction,
-                    speed     = speed,
-                    hit_res   = muzzle_hit_res,
+                    config    = {
+                        visual = {
+                            length  = 2,
+                            width   = .05,
+                            texture = .Bullet, 
+                        },
+                        speed     = speed,
+                        life_time = 5,
+                    },
+                    hit   = muzzle_hit_res,
                 )
             } 
             particle_system_effect_play(

@@ -1,2 +1,5 @@
 AGENTS.md
 *.bin
+.vscode
+*.kra-autosave.kra
+*.*~

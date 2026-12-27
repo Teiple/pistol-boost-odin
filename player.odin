@@ -48,10 +48,8 @@ player_init :: proc(
 
 	player.body = b3.CreateBody(physics.world, body_def)
 
-	@(static)
-	player_collision_hulls : [2]Collider_Hull_Def
-
-	player_collision_hulls = {
+	@(static, rodata)
+	collision_hulls := [?]Collider_Hull_Def {
 		Collider_Box_Def {
 			size     = {0.191, 0.060, 0.034},
 			center   = {0.033, 0.001, 0},
@@ -64,10 +62,29 @@ player_init :: proc(
 		},
 	}
 
-	collider_attach_to_body(player.body, player_collision_hulls[:], physics_filter_create(
+	@(static, rodata) // NOTE: the same as collision hulls
+	hitbox_hulls := [?]Collider_Hull_Def {
+		Collider_Box_Def {
+			size     = {0.191, 0.060, 0.034},
+			center   = {0.033, 0.001, 0},
+			rotation = {0, 0, 0},
+		},
+		Collider_Box_Def {
+			size     = {0.065, 0.106, 0.032},
+			center   = {-0.024, -0.070, 0},
+			rotation = {0, 0, -12.086},
+		},
+	}
+
+	collider_attach_to_body(player.body, collision_hulls[:], physics_filter_create(
 		collision_layer = { .Player_Physics },
 		collision_mask  = { .Enemy_Physics, .Static_World },
 	))
+
+	collider_attach_to_body(player.body, hitbox_hulls[:], physics_filter_create(
+		collision_layer = { .Player_Hitbox },
+		collision_mask  = { .Bullet },
+	), is_hitbox = true)
 
 	player.visual_interpolation_index = physics_add_interpolatable_body(
 		physics, player.body

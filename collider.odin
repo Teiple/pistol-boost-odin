@@ -18,11 +18,12 @@ Collider_Sphere_Def :: struct {
 	radius   : f32,
 }
 
-collider_attach_to_body :: proc(body : b3.BodyId, hulls : []Collider_Hull_Def, filter : b3.Filter) {
+collider_attach_to_body :: proc(body : b3.BodyId, hulls : []Collider_Hull_Def, filter : b3.Filter, is_hitbox := false) {
 	for hull in hulls {
 		shape_def                       := b3.DefaultShapeDef()
 		shape_def.baseMaterial.friction  = 0.5
-		shape_def.density                = 1100
+		shape_def.isSensor               = is_hitbox
+		shape_def.density                = is_hitbox ? 0 : 1100 // sensors also contribute to the mass for some reasons
 		shape_def.filter                 = filter
 
 		switch variant in hull {
