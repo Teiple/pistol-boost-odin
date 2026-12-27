@@ -7,10 +7,10 @@ Language_Menu :: struct {
 
 @(rodata)
 language_menu_items := [Language]Menu_Item{
-    .English           = { id = "lang_menu:en", term = { LANGUAGE_SELECTIONS[.English],           .English }},
-    .Vietnamese        = { id = "lang_menu:vi", term = { LANGUAGE_SELECTIONS[.Vietnamese],        .Vietnamese }},
+    .English            = { id = "lang_menu:en", term = { LANGUAGE_SELECTIONS[.English],            .English }},
+    .Vietnamese         = { id = "lang_menu:vi", term = { LANGUAGE_SELECTIONS[.Vietnamese],         .Vietnamese }},
     .Simplified_Chinese = { id = "lang_menu:sc", term = { LANGUAGE_SELECTIONS[.Simplified_Chinese], .Simplified_Chinese }},
-    .Japanese          = { id = "lang_menu:jp", term = { LANGUAGE_SELECTIONS[.Japanese],          .Japanese }},
+    .Japanese           = { id = "lang_menu:jp", term = { LANGUAGE_SELECTIONS[.Japanese],           .Japanese }},
 }
 
 LANGUAGE_MENU_CALLBACKS : Menu_Callbacks(^Language_Menu) : {
@@ -25,11 +25,14 @@ LANGUAGE_MENU_CALLBACKS : Menu_Callbacks(^Language_Menu) : {
             ctx.settings.language = selected_opt
         }
 
-        res.close = menu_helper_back_button(
+        if menu_helper_back_button(
             ui    = ctx.ui,
             label = .Back,
             id    = "lang_menu:back",
-        ) || ui_cancel_pressed(ctx.ui)
+        ) || ui_cancel_pressed(ctx.ui) {
+            res.close = true
+            game_save_settings()
+        }
 
         return
     },

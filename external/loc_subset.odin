@@ -7,14 +7,14 @@ import "core:os"
 
 
 Seperated_Lang :: enum u8 {
-    Simplified_Chinese = cast(int)main.Language.Simplified_Chinese,
-    Japanese          = cast(int)main.Language.Japanese,
+    Simplified_Chinese = main.Language.Simplified_Chinese,
+    Japanese           = main.Language.Japanese,
 }
 
 @(rodata)
 lang_exports := [Seperated_Lang]string {
     .Simplified_Chinese = #directory + "/loc_subset_sc.txt",
-    .Japanese          = #directory + "/loc_subset_jp.txt",
+    .Japanese           = #directory + "/loc_subset_jp.txt",
 }
 
 main :: proc() {

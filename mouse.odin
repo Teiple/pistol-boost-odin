@@ -23,18 +23,32 @@ Mouse_Input :: struct {
     sensitivity  : [2]f32,
     scroll       : [2]f32,
     invert_y     : bool,
+    mouse_locked : bool,
 }
 
 mouse_init :: proc(mouse : ^Mouse_Input) {
     // we implement our virtual mouse since sokol does not ultilize
     // platform specific window manager's mouse constraints to make confined
     // mouse mode as oppose to, for example, Godot
-    when !ODIN_DEBUG { // Usually when debug I want to use raddbg, which for some reason didn't break the mouse capture for some reason so I couldn't click anything on the raddgb
-        sapp.lock_mouse(true)
-    }
+    sapp.lock_mouse(true)
+    mouse.mouse_locked = true
 }
 
-mouse_input :: proc(mouse : ^Mouse_Input, vp : ^Viewport, ev : sapp.Event) {
+mouse_input :: proc(mouse : ^Mouse_Input, vp : ^Viewport, ev : sapp.Event) {    
+    //HOTFIX: Press Ctrl + Space to escape cursor lock 
+    if ev.type == .KEY_DOWN && ev.key_code == .M {
+        mouse.mouse_locked = !mouse.mouse_locked
+        sapp.lock_mouse(mouse.mouse_locked)
+    }
+
+    if ev.type == .FOCUSED {
+        mouse.mouse_locked = true
+        sapp.lock_mouse(true)
+        return
+    }
+
+    if !mouse.mouse_locked do return
+
     if ev.type == .MOUSE_MOVE {
         // Accumlate not replace the mouse.delta here, since there may be more than 1 input 
         // call for one frame 

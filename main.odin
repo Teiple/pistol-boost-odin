@@ -14,7 +14,8 @@ main :: proc() {
 	track : mem.Tracking_Allocator
 	mem.tracking_allocator_init(&track, odin_ctx.allocator)
 	odin_ctx.allocator = mem.tracking_allocator(&track)
-	
+	defer odin_ctx.allocator = {}
+
 	context = odin_ctx
 
 	sapp.run({

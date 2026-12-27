@@ -54,6 +54,7 @@ LANGUAGE_SELECTIONS : [Language]string : {
 
 UNDEFINED_TERM :: "<UNDEFINED!>"
 
+// TODO: Remove #partial for terms when working on localization again
 @(rodata)
 loc_map : [Language][Loc_Term]string = {
     .English = {

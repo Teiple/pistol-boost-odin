@@ -56,6 +56,12 @@
 			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
 		},
 		{
+			"name": "build loc subset",
+			"cmd": ["./loc_subset.sh"],
+			"working_dir": "$project_path/external",
+			"file_regex": "^(.*?)\\(([0-9]+):([0-9]+)\\) (.+)$",
+		},
+		{
 			"name": "odin debug with raddbg",
 			"shell_cmd": "odin build \"$project_path\" -out:main.bin -o:none -debug -thread-count:3 -linker:mold -show-timings && raddbg main.bin",
 			"working_dir": "$project_path",

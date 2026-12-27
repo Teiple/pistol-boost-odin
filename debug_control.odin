@@ -29,15 +29,32 @@ debug_control_input_3d :: proc(debug : ^Debug_Control, ev : sapp.Event) {
 
 debug_control_update_ui :: proc(debug : ^Debug_Control, ctx : Game_Context) {
 	if debug.active.show_fps {
-		ui_push_text(
-	        ui     = ctx.ui,
-	        text   = fmt.tprintf("FPS: % 4.f", ctx.frame_time.average_fps),
-	        anchor = {
+		rect, _ := ui_push_rect(
+			ui     = ctx.ui,
+			sizing = { 200, 48 },
+			anchor = {
 	            element = {  1, 0},
 	            parent  = {  1, 0},
-	            offset =  {-16, 0}
-	        }
-	    )
+	        },
+	        color  = hsv(0, s = 0, v = 0, a = .7)
+		)
+
+		ui_push_container(
+			ui   = ctx.ui,
+			rect = rect,
+		)
+		{
+			defer ui_pop_container(ctx.ui)
+			
+			ui_push_text(
+		        ui     = ctx.ui,
+		        text   = fmt.tprintf("FPS: % 4.f", ctx.frame_time.average_fps),
+		        anchor = {
+		        	element = { .5, .5 },
+		        	parent  = { .5, .5 },
+		        }
+		    )
+		}
 	}
 }
 

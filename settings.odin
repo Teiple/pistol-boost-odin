@@ -36,6 +36,7 @@ Resolution :: enum u8 {
     Resolution_480x270,
     Resolution_640x360,
     Resolution_960x540,
+    Resolution_960x960,
     Resolution_1280x720,
     Resolution_1366x768,
 }
@@ -51,6 +52,7 @@ resolution_map : [Resolution][2]f32 = {
     .Resolution_480x270  = {480, 270},
     .Resolution_640x360  = {640, 360},
     .Resolution_960x540  = {960, 540},
+    .Resolution_960x960  = {960, 960},
     .Resolution_1280x720 = {1280, 720},
     .Resolution_1366x768 = {1366, 768},
 }
