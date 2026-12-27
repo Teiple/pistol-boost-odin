@@ -4,17 +4,19 @@ import sapp "thirdparty/sokol-odin/sokol/app"
 import "core:fmt"
 
 Scene_Preview_Particle :: struct {
-    free_cam        : Free_Camera,
-    particle_system : Particle_System,
-    particle_effect : int,
+    free_cam : Free_Camera,
+    effect   : Effect_Id,
+
+    particle_system : Particle_System, 
 }
 
 SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
     init = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
         free_camera_init_default(&scene.free_cam, ctx.viewport, {0, 1, 2})
         particle_system_init(&scene.particle_system)
-
-        scene.particle_effect = effects_muzzle(&scene.particle_system)
+        
+        // Set effect to be preview here
+        scene.effect = .Hit_Energy
     },
     destroy = proc(scene : ^Scene_Preview_Particle, ctx : Game_Context) {
         particle_system_destroy(&scene.particle_system)
@@ -41,7 +43,7 @@ SCENE_PREVIEW_PARTICLE_CALLBACKS : Scene_Callbacks(^Scene_Preview_Particle) : {
         )
         free_camera_update(&scene.free_cam, ctx, dt)
         if ctx.mouse.state[.Left] == .Pressed {
-            particle_system_effect_play(&scene.particle_system, scene.particle_effect, {0, 0, 0})
+            particle_system_effect_play(&scene.particle_system, scene.effect, {0, 0, 0})
         }
         particle_system_update(&scene.particle_system, dt)
     },

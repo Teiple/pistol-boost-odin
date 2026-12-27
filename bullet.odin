@@ -21,9 +21,10 @@ Bullet_Config :: struct {
     max_distance : f32,
     life_time    : f32,
     visual : struct {
-        width   : f32,
-        length  : f32,
-        texture : Particle_Texture_Id,
+        width      : f32,
+        length     : f32,
+        texture    : Particle_Texture_Id,
+        hit_effect : Effect_Id, 
     }
 }
 
@@ -55,18 +56,8 @@ bullet_get_hit_query_filter :: proc() -> b3.QueryFilter {
 
 bullets_update :: proc(
     bullets : ^Bullets,
-    physics : ^Physics,
-
-    effects : struct {
-        particle_system : ^Particle_System,
-        fade_effect : struct {
-            effect_index  : int,
-            emitter_index : int,
-        },
-        hit_effect_index : int,
-    },
-
-    dt : f32,
+    ctx     : Game_Context,
+    dt      : f32,
 ) {
     query_filter := bullet_get_hit_query_filter()
 
@@ -82,7 +73,7 @@ bullets_update :: proc(
         }
 
         if res : b3.RayResult = b3.World_CastRayClosest(
-            worldId     = physics.world,
+            worldId     = ctx.scene_vars.physics.world,
             origin      = prev_position,
             translation = bullet.position - prev_position,
             filter      = query_filter,
@@ -90,9 +81,9 @@ bullets_update :: proc(
             bullet.traveled_distance -= (1 - res.fraction) * bullet.config.speed * dt
 
             particle_system_effect_emit_particle(
-                ps            = effects.particle_system,
-                effect_index  = effects.fade_effect.effect_index, 
-                emitter_index = effects.fade_effect.emitter_index, 
+                ps            = ctx.scene_vars.particle_system,
+                effect        = .Bullet_Trail_Fade, 
+                emitter_index = 0, 
                 particle      = Particle {
                     color_initial = WHITE,
                     stretch_size  = min(bullet.traveled_distance, bullet.config.visual.length) / bullet.config.visual.width,
@@ -107,13 +98,13 @@ bullets_update :: proc(
                 },
             )
 
-            particle_system_effect_play(effects.particle_system, effects.hit_effect_index, position = res.point, direction = res.normal)
+            particle_system_effect_play(ctx.scene_vars.particle_system, bullet.config.visual.hit_effect, position = res.point, direction = res.normal)
 
             unordered_remove(bullets, i)
             continue
         }
 
-        particle_system_push_immediate_particle(effects.particle_system, Particle {
+        particle_system_push_immediate_particle(ctx.scene_vars.particle_system, Particle {
             color         = WHITE,
             velocity      = bullet.direction * bullet.config.speed,
             stretch_size  = min(bullet.traveled_distance, bullet.config.visual.length) / bullet.config.visual.width,

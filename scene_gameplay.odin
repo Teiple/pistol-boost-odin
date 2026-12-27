@@ -5,11 +5,6 @@ import "core:math"
 import "core:math/rand"
 import "core:fmt"
 
-Gameplay_Particle_Effect :: enum {
-    Muzzle,
-    Bullet_Trail_Fade,
-    Hit_Dust,
-}
 
 Scene_Init :: struct {
     selected_level : int,
@@ -26,17 +21,17 @@ Scene_Gameplay :: struct {
     bullets         : Bullets,
     debug_control   : Debug_Control,
     particle_system : Particle_System,
-    effects         : [Gameplay_Particle_Effect]int,
     test_turret     : Turret,
 }
 
 SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     enrich_context = proc(scene : ^Scene_Gameplay, ctx : Game_Context) -> Game_Context {
         ctx := ctx
-        ctx.scene_vars.player        = &scene.player
-        ctx.scene_vars.physics       = &scene.physics
-        ctx.scene_vars.debug_control = &scene.debug_control
-        ctx.scene_vars.bullets       = &scene.bullets
+        ctx.scene_vars.player          = &scene.player
+        ctx.scene_vars.physics         = &scene.physics
+        ctx.scene_vars.debug_control   = &scene.debug_control
+        ctx.scene_vars.bullets         = &scene.bullets
+        ctx.scene_vars.particle_system = &scene.particle_system
         return ctx
     },
 	init = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
@@ -59,12 +54,6 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         debug_control_init(&scene.debug_control, ctx)
     
         particle_system_init(&scene.particle_system)
-    
-        scene.effects = {
-            .Muzzle            = effects_muzzle(&scene.particle_system),
-            .Bullet_Trail_Fade = effects_bullet_trail_fade(&scene.particle_system),
-            .Hit_Dust          = effects_hit_dust(&scene.particle_system)
-        }
 
         turret_init(&scene.test_turret, &scene.physics, {.5, 1, 0})
 
@@ -122,7 +111,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
             pos, rot, _ := player_get_interpolated_fire_point(&scene.player, &scene.physics)
             particle_system_effect_update_transform(
                 ps        = &scene.particle_system,
-                index     = scene.effects[.Muzzle],
+                effect    = .Muzzle,
                 position  = pos,
                 rotation  = rot,
             )
@@ -142,9 +131,10 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                     direction = fire_direction,
                     config    = {
                         visual = {
-                            length  = 2,
-                            width   = .05,
-                            texture = .Bullet, 
+                            length     = 2,
+                            width      = .05,
+                            texture    = .Bullet,
+                            hit_effect = .Hit_Dust,  
                         },
                         speed     = speed,
                         life_time = 5,
@@ -153,8 +143,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
                 )
             } 
             particle_system_effect_play(
-                ps    = &scene.particle_system,
-                index = scene.effects[.Muzzle],
+                ps     = &scene.particle_system,
+                effect = .Muzzle,
             )
         }
 
@@ -171,16 +161,8 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         // Bullets
         bullets_update(
             bullets = &scene.bullets,
-            physics = &scene.physics,
-            effects = {
-                particle_system = &scene.particle_system,
-                fade_effect     = {
-                    effect_index  = scene.effects[.Bullet_Trail_Fade],
-                    emitter_index = 0, 
-                },
-                hit_effect_index  = scene.effects[.Hit_Dust],
-            },
-            dt = dt
+            ctx     = ctx,
+            dt      = dt,
         )
         
         // Particle

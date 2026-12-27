@@ -133,10 +133,11 @@ turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
 		        config    = {
 		        	speed     = 8,
                     life_time = 5,
-		        	visual = {
-			        	length  = .4,
-			        	width   = .08,
-			        	texture = .Bullet_01,
+		        	visual    = {
+			        	length     = .4,
+			        	width      = .08,
+			        	texture    = .Bullet_01,
+		        		hit_effect = .Hit_Energy, 
 		        	},
 		        }
 		    )

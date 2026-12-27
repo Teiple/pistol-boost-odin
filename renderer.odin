@@ -29,17 +29,18 @@ Pipeline_Resource :: struct {
 Texture_Id :: enum u8 {
     Bullet,
     Bullet_01,
+    Circle_01,
     Glow,
     Spike,
 }
 
 @(rodata)
 texture_files : [Texture_Id][]byte = {
-    .Bullet = #load("assets/textures/bullet.png"),
+    .Bullet    = #load("assets/textures/bullet.png"),
     .Bullet_01 = #load("assets/textures/bullet_01.png"),
-    
-    .Glow   = #load("assets/textures/glow.png"),
-    .Spike  = #load("assets/textures/spike.png"),
+    .Circle_01 = #load("assets/textures/circle_01.png"),
+    .Glow      = #load("assets/textures/glow.png"),
+    .Spike     = #load("assets/textures/spike.png"),
 }
 
 Renderer :: struct {

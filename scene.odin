@@ -24,11 +24,12 @@ Game_Context :: struct {
 	frame_time : ^Frame_Time, 
 
 	scene_vars : struct {
-		player        : ^Player,
-		physics       : ^Physics,
-		debug_control : ^Debug_Control,
-		bullets       : ^Bullets,
-	} 
+		player          : ^Player,
+		physics         : ^Physics,
+		debug_control   : ^Debug_Control,
+		bullets         : ^Bullets,
+		particle_system : ^Particle_System,
+	}
 }
 
 // actually this could just be Scene_Callbacks(rawptr)

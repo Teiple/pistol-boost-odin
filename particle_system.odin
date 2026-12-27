@@ -20,15 +20,17 @@ Particle_Texture_Id :: enum u8 {
 	Glow,
 	Bullet,
 	Bullet_01,
+	Circle_01,
 	Spike,
 }
 
 @(rodata)
 particle_texture_ids := [Particle_Texture_Id]Texture_Id {
-	.Glow   = .Glow,
-	.Bullet = .Bullet,
+	.Glow      = .Glow,
+	.Bullet    = .Bullet,
 	.Bullet_01 = .Bullet_01,
-	.Spike  = .Spike,
+	.Circle_01 = .Circle_01,
+	.Spike     = .Spike,
 }
 
 Keyframe :: struct($T: typeid) {
@@ -40,8 +42,8 @@ Gradient_Keyframe :: Keyframe([4]f32)
 
 Particle_System :: struct {
 	pool : struct {
+		effects   : [Effect_Id]Particle_Effect,
 		emitters  : [dynamic]Particle_Emitter,
-		effects   : [dynamic]Particle_Effect,
 		gradients : [dynamic]Gradient_Keyframe,
 
 		immediate_particles : [dynamic]Particle,
@@ -87,7 +89,7 @@ Particle_Emitter :: struct {
 		life_time      : [2]f32,
 		spread_angle   : [2]f32,
 		gravity        : f32,
-		stretch_size   : f32,
+		stretch_size   : [2]f32,
 		pivot_offset   : [2]f32,
 		time_scale     : Maybe(f32),
 		duration       : f32,
@@ -139,8 +141,8 @@ particle_system_rand_range_int :: proc(range: [2]i32) -> i32 {
 	return rand.int32_range(range.x, range.y + 1)
 }
 
-particle_system_effect_play :: proc(ps : ^Particle_System, index : int, position : [3]f32 = 0, direction : [3]f32 = 0) {
-	effect := &ps.pool.effects[index]
+particle_system_effect_play :: proc(ps : ^Particle_System, effect : Effect_Id, position : [3]f32 = 0, direction : [3]f32 = 0) {
+	effect := &ps.pool.effects[effect]
 	for &emitter in ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length] {
 		if direction != 0 {
 			emitter.config.direction = direction
@@ -181,7 +183,7 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_
 	cos_max := math.cos(math.to_radians(emitter.config.spread_angle.y))
 
 	for i in 0..<particle_system_rand_range_int(emitter.config.burst_rate) {
-	    cos_theta := cos_max == cos_min ? rand.float32_range(cos_max, cos_min) : cos_min
+	    cos_theta := cos_max == cos_min ? cos_min : rand.float32_range(cos_max, cos_min)
 	    sin_theta := math.sqrt(1.0 - cos_theta * cos_theta)
 	    phi       := rand.float32_range(0, math.TAU)
 
@@ -202,6 +204,7 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_
 
 		size_initial      := particle_system_rand_range_float(emitter.config.size_initial)
 		life_time_initial := particle_system_rand_range_float(emitter.config.life_time)
+		stretch_size      := particle_system_rand_range_float(emitter.config.stretch_size)
 
 		append(&emitter.particles, Particle {
 			velocity          = spread_direction * particle_system_rand_range_float(emitter.config.speed), 
@@ -212,7 +215,7 @@ particle_system_emitter_play :: proc(ps : ^Particle_System, emitter : ^Particle_
 			life_time_initial = life_time_initial,
 			life_time         = life_time_initial,
 			texture           = emitter.config.texture,
-			stretch_size      = emitter.config.stretch_size,
+			stretch_size      = stretch_size,
 			pivot_offset      = emitter.config.pivot_offset,
 		})
 	}
@@ -233,17 +236,15 @@ particle_system_push_gradient :: proc(ps : ^Particle_System, gradient : ..Gradie
 	return range
 }
 
-particle_system_push_effect :: proc(ps : ^Particle_System, effect : Particle_Effect) -> int {
-	append(&ps.pool.effects, effect)
-	return len(ps.pool.effects) - 1
-}
-
 particle_system_init :: proc(ps : ^Particle_System) {
-	ps.pool.effects   = make([dynamic]Particle_Effect,   len = 0, cap = 20)
 	ps.pool.emitters  = make([dynamic]Particle_Emitter,  len = 0, cap = 50)
 	ps.pool.gradients = make([dynamic]Gradient_Keyframe, len = 0, cap = 20)
 	
 	ps.pool.immediate_particles = make([dynamic]Particle, len = 0, cap = 20)
+
+	for effect_intializer, id in effect_intializers {
+		ps.pool.effects[id] = effect_intializer(ps)
+	}
 
 	// a fixed 4 vertices at unit size
 	quad_vertices := [4][2]f32 {
@@ -283,7 +284,6 @@ particle_system_init :: proc(ps : ^Particle_System) {
 }
 
 particle_system_destroy :: proc(ps : ^Particle_System) {
-	delete(ps.pool.effects)
 	for &emitter in ps.pool.emitters {
 		delete(emitter.particles)	
 	}
@@ -292,8 +292,13 @@ particle_system_destroy :: proc(ps : ^Particle_System) {
 	delete(ps.pool.immediate_particles)
 }
 
-particle_system_effect_update_transform :: proc(ps : ^Particle_System, index: int, position : [3]f32, rotation : quaternion128) {
-	effect := &ps.pool.effects[index]
+particle_system_effect_update_transform :: proc(
+	ps       : ^Particle_System,
+	effect   : Effect_Id,
+	position : [3]f32,
+	rotation : quaternion128
+) {
+	effect := &ps.pool.effects[effect]
 	for &emitter in ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length] {
 		emitter.config.transform = { position, rotation }
 	}
@@ -301,7 +306,7 @@ particle_system_effect_update_transform :: proc(ps : ^Particle_System, index: in
 
 particle_system_effect_emit_particle :: proc(
 	ps            : ^Particle_System,
-	effect_index  : int,
+	effect        : Effect_Id,
 	emitter_index : int,
 	particle      : Particle,
 	opts : struct {
@@ -309,7 +314,7 @@ particle_system_effect_emit_particle :: proc(
 	}
 ) {
 	particle := particle
-	emitter  := &particle_system_effect_get_emitters(ps, effect_index)[emitter_index]
+	emitter  := &particle_system_effect_get_emitters(ps, effect)[emitter_index]
 	
 	if opts != {} {
 		particle.life_time_initial = particle_system_rand_range_float(emitter.config.life_time)
@@ -319,8 +324,8 @@ particle_system_effect_emit_particle :: proc(
 	append(&emitter.particles, particle)
 }
 
-particle_system_effect_get_emitters :: proc(ps : ^Particle_System, index: int) -> []Particle_Emitter {
-	effect := &ps.pool.effects[index]
+particle_system_effect_get_emitters :: proc(ps : ^Particle_System, effect: Effect_Id) -> []Particle_Emitter {
+	effect := &ps.pool.effects[effect]
 	return ps.pool.emitters[effect.emitters.offset:][:effect.emitters.length]
 }
 
