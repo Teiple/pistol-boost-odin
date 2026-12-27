@@ -52,7 +52,7 @@ collider_attach_to_body :: proc(body : b3.BodyId, hulls : []Collider_Hull_Def, f
 	}
 }
 
-collider_push_debug_definitions :: proc(hulls : []Collider_Hull_Def, overlay := false) {
+collider_push_debug_definitions :: proc(hulls : []Collider_Hull_Def, color : [4]f32, overlay := false) {
 	for hull in hulls {
 		switch variant in hull {
 		case Collider_Box_Def:
@@ -61,7 +61,7 @@ collider_push_debug_definitions :: proc(hulls : []Collider_Hull_Def, overlay := 
 				half_size = variant.size * .5, 
 				position  = variant.center,
 				rotation  = euler_degrees_to_quat(variant.rotation), 
-				color     = hsv(54),
+				color     = color,
 				overlay   = overlay,
 			)
 		case Collider_Sphere_Def:
@@ -69,8 +69,8 @@ collider_push_debug_definitions :: proc(hulls : []Collider_Hull_Def, overlay := 
 				draw     = debug_draw_current(),
 				position = variant.center,
 				radius   = variant.radius, 
-				color    = hsv(54),
-				overlay   = overlay,
+				color    = color,
+				overlay  = overlay,
 			)
 		}
 	}

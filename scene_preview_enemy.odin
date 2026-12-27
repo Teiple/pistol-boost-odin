@@ -8,8 +8,11 @@ Scene_Preview_Enemy :: struct {
     free_cam     : Free_Camera,
     turret       : Turret,
     
-    turret_hulls       : []Collider_Hull_Def,
-    turret_hulls_watch : Json_Watch([]Collider_Hull_Def),
+    turret_hulls         : []Collider_Hull_Def,
+    turret_hit_box_hulls : []Collider_Hull_Def,
+    
+    turret_hulls_watch         : Json_Watch([]Collider_Hull_Def),
+    turret_hit_box_hulls_watch : Json_Watch([]Collider_Hull_Def),
 }
 
 SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
@@ -20,7 +23,8 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
 
         turret_init(&scene.turret, nil, initial_position = {0,0,0}, preview = true)
 
-        scene.turret_hulls_watch.path = "./turret_collider_defs"
+        scene.turret_hulls_watch.path         = "./turret_collider_defs"
+        scene.turret_hit_box_hulls_watch.path = "./turret_hit_box_defs"
 
         for &bone in scene.turret.model.bones {
             fmt.println(bone.name)
@@ -28,6 +32,7 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
     },
     destroy = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context) {
         turret_destroy(&scene.turret)
+        delete(scene.turret_hulls)
     },
     update_ui = proc(scene : ^Scene_Preview_Enemy, ctx : Game_Context) {
         ui_push_text(
@@ -46,7 +51,14 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
             scene.turret_hulls = new_value
         }
 
-        collider_push_debug_definitions(scene.turret_hulls, overlay = true)
+        collider_push_debug_definitions(scene.turret_hulls, color = hsv(200, v = .3), overlay = true)
+
+        if new_value, changed := json_watch_poll(&scene.turret_hit_box_hulls_watch, dt, allocator = context.allocator); changed {
+            delete(scene.turret_hit_box_hulls, allocator = context.allocator)
+            scene.turret_hit_box_hulls = new_value
+        }
+
+        collider_push_debug_definitions(scene.turret_hit_box_hulls, color = hsv(54), overlay = true)
 
         debug_draw_push_grid(
             draw       = debug_draw_current(),

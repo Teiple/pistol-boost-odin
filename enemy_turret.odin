@@ -57,9 +57,8 @@ turret_init :: proc(
 	turret.body = b3.CreateBody(physics.world, body_def)
 
 	// Add colliders
-	@(static)
-	turret_hulls : [2]Collider_Hull_Def
-	turret_hulls = {
+	@(static, rodata)
+	collision_hulls := [?]Collider_Hull_Def {
 		{
 			center   = {0, 0.7, 0},
 			radius   = .3,
@@ -71,11 +70,33 @@ turret_init :: proc(
 		},
 	}
 
-	collider_attach_to_body(turret.body, turret_hulls[:], physics_filter_create(
+	@(static, rodata)
+	hitbox_hulls := [?]Collider_Hull_Def {
+		{
+			center   = {0, 0.7, 0},
+			radius   = .35,
+		},
+		{
+			center   = {0, 0.42, 0},
+			rotation = {0, 0, 0},
+			size     = {.58, .2, .58}
+		},
+		{
+			center   = {0, .165, 0},
+			rotation = {0,  0, 0},
+			size     = {.63, .33, .63},
+		}
+	}
+
+	collider_attach_to_body(turret.body, collision_hulls[:], physics_filter_create(
 		collision_layer = { .Enemy_Physics },
-		collision_mask  = { .Player_Physics, .Static_World }
+		collision_mask  = { .Player_Physics, .Static_World },
 	))
 
+	collider_attach_to_body(turret.body, hitbox_hulls[:], physics_filter_create(
+		collision_layer = { .Enemy_Hitbox },
+		collision_mask  = { .Bullet },
+	))
 }
 
 turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {

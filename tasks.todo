@@ -15,7 +15,7 @@
 % Trooper : hummanoid robot walks between edges
 	= Basic aiming rotation
 	= Add colliders to turret
-	% Add hit boxes to turret
+	= Add hit boxes to turret
 	- Basic predictive aiming
 	- Memory for player position
 - Turret  : static robot that shoots straight
