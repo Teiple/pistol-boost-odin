@@ -15,6 +15,14 @@ GAME_STARTUP_SCENE   ::
 	// Scene_Gameplay{}
 	// Scene_Preview_Particle{}
 
+@(rodata)
+narrate_script : []string = {
+"Hello",
+"This is a short progress report on current Pistol Boost re-implementation",
+"For the fast few months I have been developing the game using the Odin programing language and the Sokol library",
+"Using my previous Godot project as a reference",
+}
+
 Game :: struct {
 	viewport   : Viewport,
 	frame_time : Frame_Time,
@@ -34,6 +42,8 @@ Game :: struct {
 	pending_scene : Maybe(Scene),
 
 	settings : Game_Settings,
+
+	narrate  : Narrate,
 }
 
 game : Game 
@@ -103,6 +113,8 @@ game_init :: proc() {
 	debug_draw_init(&game.debug_draw)
 
 	brush_marshalers_init()
+
+	narrate_init(&game.narrate, narrate_script)
 }
 
 game_update :: proc(unscaled_dt : f32) {
@@ -118,6 +130,7 @@ game_update :: proc(unscaled_dt : f32) {
 	ui_begin(&game.ui, &game.viewport, ctx.mouse, game.settings.language)
 	
 	if cbs.update_ui != nil do cbs.update_ui(&game.scene, ctx)
+	narrate_update(&game.narrate, ctx, dt)
 	ui_push_cursor(&game.ui, position = game.mouse.position)
 	
 	if cbs.update_3d != nil do cbs.update_3d(&game.scene, ctx, dt)
@@ -166,6 +179,7 @@ game_input :: proc(ev : ^sapp.Event) {
 	cbs := game.scene_callbacks
 
 	if cbs.input_ui != nil do cbs.input_ui(&game.scene, ctx, ev^)
+	narrate_input(&game.narrate, ctx, ev^)
 
 	if !ui_input_captured(&game.ui) && cbs.input_3d != nil {
 		cbs.input_3d(&game.scene, ctx, ev^)

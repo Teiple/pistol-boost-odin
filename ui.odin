@@ -141,7 +141,6 @@ Font :: struct {
     atlas_size    : [2]i32,
     base_size     : f32,
     font_spacing  : f32,
-    line_spacing  : f32,
     ascent        : f32,
     font_img      : sg.Image,
     font_view     : sg.View,
@@ -825,6 +824,7 @@ ui_push_text :: proc(
     text_alignment : f32     = .5,
     padding        : [4]f32  = 0,
     wrap_enabled   : bool    = true,
+    max_visible_characters : int = -1,
 ) -> (ele_rect : [4]f32) {
     // use address here since font struct is quite big
     font := &ui.lang_fonts[ui.language][font_id]
@@ -834,7 +834,8 @@ ui_push_text :: proc(
     scale        := font_size / font.base_size
     line_height  := font.ascent * scale
     pen          := [2]f32{0, line_height}
-    line_spacing :: 4
+    // TODO: make it a font config instead
+    line_spacing :: 8
 
     ele_rect.w  = font_size
 
@@ -846,7 +847,7 @@ ui_push_text :: proc(
 
     wrapped_lines := ui_wrap_text(
         font, text, font_size,
-        max_width = wrap_enabled ? ui_top_container(ui).z : math.INF_F32
+        max_width = wrap_enabled ? ui_top_container(ui).z - padding.x - padding.z : math.INF_F32
     )
 
     widest_line_width := wrapped_lines[0].width
@@ -856,6 +857,7 @@ ui_push_text :: proc(
         }
     }
 
+    character_count := 0
     for wrapped_line, index in wrapped_lines {
         // Move the pen down each line and reset horizontal offset
         // (except the last line)
@@ -910,11 +912,15 @@ ui_push_text :: proc(
 
             base_index  += len(v)
 
-            append(&ui.vertices, ..v[:])
-            append(&ui.indices,  ..i[:])
+            if max_visible_characters < 0 || character_count < max_visible_characters {
+                append(&ui.vertices, ..v[:])
+                append(&ui.indices,  ..i[:])
+            }
 
             delta_x := pchar.xadvance * scale
             pen.x   += delta_x
+
+            character_count += 1
         }
     }
 
