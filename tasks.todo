@@ -10,6 +10,7 @@
 [Player]
 = Implement basic bullets for player
 = Add bullet trails and basic impact effects
+- Add health and descrease health on enemy hit
 
 [Enemies]
 % Turret  : static robot that shoots straight
@@ -17,8 +18,9 @@
 	= Add colliders to turret
 	= Add hit boxes to turret
 	= Make a different bullet visual for turret
+	= Add hit impact effect for bullet
 	- Add muzzle effect
-	- Add hit impact effect for bullet
 	- Basic predictive aiming
-	- Memory for player position
+	- Implement line of sight to player and fire on sight
 - Trooper : hummanoid robot walks between edges
+	- Implemented model animation blending for trooper's 360 degrees aiming 
