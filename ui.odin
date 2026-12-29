@@ -297,7 +297,7 @@ ui_init :: proc(
         ui_init_lang_font(&ui.lang_fonts[font_cfg.language][.Normal], font_cfg)
     } 
 
-    ui.cur_ibuf_cap = 1024 * 2
+    ui.cur_ibuf_cap = 1024 * 3
     ui.cur_vbuf_cap = 1024 * 2
 
     ui.vertices = make([dynamic]Vertex, 0, ui.cur_vbuf_cap)
@@ -1075,8 +1075,9 @@ ui_push_cursor :: proc(
 
 @(private = "file")
 ui_draw :: proc(ui : ^Ui, viewport : ^Viewport) {
-    assert(len(ui.indices)  <= int(ui.cur_ibuf_cap), "Exceeded ibuf cap!")
-    assert(len(ui.vertices) <= int(ui.cur_vbuf_cap), "Exceeded vbuf cap!")
+    // TODO: Recheck this, got exceed something on main menu
+    fmt.assertf(len(ui.indices)  <= int(ui.cur_ibuf_cap), "Exceeded ibuf cap! %v vs. %v", len(ui.indices), int(ui.cur_ibuf_cap))
+    fmt.assertf(len(ui.vertices) <= int(ui.cur_vbuf_cap), "Exceeded vbuf cap! %v vs. %v", len(ui.indices), int(ui.cur_ibuf_cap))
 
     sg.write_buffer_transient({
         dst = {

@@ -134,7 +134,8 @@ player_update_3d :: proc(
 		recoil_dir   := b3.Body_GetWorldVector(player.body, {-1, 0, 0})
 		b3.Body_ApplyLinearImpulse(player.body, recoil_dir * 1.5, recoil_point, true)
 
-		audio_play_sound(ctx.audio, .Fire_Primary)
+		// Try not to spook the audience
+		// audio_play_sound(ctx.audio, .Fire_Primary)
 		model_play_animation(&player.model, &player.animation_play, "fire", .Once) 
 
 		return true, .Primary
@@ -143,7 +144,8 @@ player_update_3d :: proc(
 		recoil_dir   := b3.Body_GetWorldVector(player.body, {-1, 0, 0})
 		b3.Body_ApplyLinearImpulse(player.body, recoil_dir * 2.3, recoil_point, true)
 
-		audio_play_sound(ctx.audio, .Fire_Secondary)
+		// Try not to spook the audience
+		// audio_play_sound(ctx.audio, .Fire_Secondary)
 		model_play_animation(&player.model, &player.animation_play, "fire", .Once)
 
 		return true, .Secondary
