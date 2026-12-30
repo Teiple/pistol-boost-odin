@@ -22,8 +22,8 @@ Physics_Mask :: bit_set[Physics_Layer; u64]
 ALL_PHYSICS_LAYERS :: ~Physics_Mask{}
 
 physics_query_filter_create :: proc(
-	collision_layer: Physics_Mask = ALL_PHYSICS_LAYERS,
-	collision_mask: Physics_Mask = ALL_PHYSICS_LAYERS,
+	collision_layer : Physics_Mask = ALL_PHYSICS_LAYERS,
+	collision_mask  : Physics_Mask = ALL_PHYSICS_LAYERS,
 ) -> b3.QueryFilter {
 	return {
 		categoryBits = transmute(u64)collision_layer,
@@ -32,8 +32,8 @@ physics_query_filter_create :: proc(
 }
 
 physics_filter_create :: proc(
-	collision_layer: Physics_Mask = ALL_PHYSICS_LAYERS,
-	collision_mask: Physics_Mask = ALL_PHYSICS_LAYERS,
+	collision_layer : Physics_Mask = ALL_PHYSICS_LAYERS,
+	collision_mask  : Physics_Mask = ALL_PHYSICS_LAYERS,
 	group_index: i32 = 0,
 ) -> b3.Filter {
 	return {
@@ -112,6 +112,34 @@ physics_update_3d :: proc(physics: ^Physics, dt: f32) {
     // which in turn causes a bunch of physics ticks to simulate
     // which cause more lag
     physics.accumulator  = min(physics.accumulator, PHYSICS_MAX_ACC_TICKS * PHYSICS_DT)
+
+    handle_contact :: proc(body : b3.BodyId) {
+     	contact_buffer : [8]b3.ContactData
+    	contact_count  := b3.Body_GetContactData(body, raw_data(contact_buffer[:]), len(contact_buffer))
+    	
+    	if contact_count == 0 do return
+
+    	contacts := contact_buffer[:contact_count]
+    	for &contact in contacts {
+    		body_a := b3.Shape_GetBody(contact.shapeIdA)
+    		body_b := b3.Shape_GetBody(contact.shapeIdB)
+    		
+    		player_is_a  := body_a == player.body
+    		other_filter := transmute(Physics_Mask)b3.Shape_GetFilter(player_is_a ? body_b : body_a)
+
+    		if .Static_World not_in other_filter do continue
+
+    		// manifold from body_a -> body_b 
+    		for &manifold in contact.manifolds[:contact.manifolds] {
+    			if linalg.dot(manifold.normal, {0, 1, 0}) > 0 {
+    				
+    			}
+
+    			for &point in manifold.points[:manifold.pointCount]
+    			b3.Manifold
+    		}
+    	}
+    }
 
     // Simulate passed ticks
 	for physics.accumulator - PHYSICS_DT >= PHYSICS_DT {

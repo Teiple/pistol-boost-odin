@@ -100,29 +100,54 @@ turret_init :: proc(
 }
 
 turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
-	lookat_position : [3]f32
 	
-	if turret.preview {
-		lookat_position = {10, 10, 10}
-	} else {
-		lookat_position = player_get_position(ctx.scene_vars.player, ctx.scene_vars.physics)
+	head_position, _ := model_get_bone_global_transform(turret.model, "head", turret_get_world_matrix(turret))
+	target_pitch : f32 
+	target_yaw   : f32 
+	has_los      : bool
+
+	aiming : {
+		lookat_position : [3]f32
+
+		if turret.preview {
+			lookat_position = {10, 10, 10}
+		} else {
+			lookat_position = player_get_position(ctx.scene_vars.player, ctx.scene_vars.physics)
+		}
+
+		
+		to_lookat    := lookat_position - head_position
+		target_pitch = clamp(math.atan2(linalg.length(to_lookat.xz), to_lookat.y), 0, math.to_radians_f32(120))
+		target_yaw   = math.atan2(-to_lookat.z, to_lookat.x)
+
+		turret.aim.pitch = rotate_toward_angle(turret.aim.pitch, target_pitch, 5 * dt)
+		turret.aim.yaw   = rotate_toward_angle(turret.aim.yaw  , target_yaw  , 4 * dt)		
 	}
 
-	head_position, _ := model_get_bone_global_transform(turret.model, "head", turret_get_world_matrix(turret))
-	to_lookat  := lookat_position - head_position
-	
-	target_pitch := clamp(math.atan2(linalg.length(to_lookat.xz), to_lookat.y), 0, math.to_radians_f32(120))
-	target_yaw   := math.atan2(-to_lookat.z, to_lookat.x)
+	sight_check : {
+		if turret.preview do break sight_check
 
-	turret.aim.pitch = rotate_toward_angle(turret.aim.pitch, target_pitch, 5 * dt)
-	turret.aim.yaw   = rotate_toward_angle(turret.aim.yaw  , target_yaw  , 4 * dt)
+		to_player := player_get_position(ctx.scene_vars.player, ctx.scene_vars.physics) - head_position
+
+		res := b3.World_CastRayClosest(
+			worldId     = ctx.scene_vars.physics.world,
+			origin      = head_position,
+			translation = to_player,
+			filter      = physics_query_filter_create(
+				collision_mask  = { .Static_World },
+			),
+		)
+
+		has_los = !res.hit
+	}
 
 	firing : {
 		if turret.preview do break firing
+		if !has_los       do break firing
 
 		if ctx.time.scaled_time > turret.last_fire_time + 1 / turret.config.fire_rate &&
 			abs(math.angle_diff(turret.aim.pitch, target_pitch)) < math.to_radians(turret.config.fire_angle_degrees) &&
-			abs(math.angle_diff(turret.aim.yaw, target_yaw)) < math.to_radians(turret.config.fire_angle_degrees) {
+			abs(math.angle_diff(turret.aim.yaw, target_yaw))     < math.to_radians(turret.config.fire_angle_degrees) {
 			
 			muzzle_position, muzzle_rotation := model_get_bone_global_transform(turret.model, "tip", turret_get_world_matrix(turret))
 
