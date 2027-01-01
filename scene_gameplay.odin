@@ -86,10 +86,22 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         menu_stack_update_ui(&scene.menu_stack, ctx)
     },
     update_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, dt : f32) {        
-        physics_update_3d(&scene.physics, dt)
+        // physics update here, since physics tick can run occur multiple times per frame
+        for it := physics_update_iter(&scene.physics, dt); physics_dt in physics_update_next(&it) {
+            player_physics_update(
+                player  = &scene.player,
+                physics = &scene.physics,
+                dt      = physics_dt,
+            )
+            bullets_physics_update(
+                bullets = &scene.bullets,
+                ctx     = ctx,
+                dt      = physics_dt,
+            )
+        }
 
         // Player
-        fired, fire_mode := player_update_3d(
+        fired, fire_mode := player_update(
             &scene.player,
             ctx = {
                 camera   = ctx.camera,
@@ -153,19 +165,15 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
         turret_update(&scene.test_turret, ctx, dt)
 
         // Camera
-        follow_camera_update_3d(
+        follow_camera_update(
             follow_cam = &scene.follow_camera,
             camera     = ctx.camera,
             target_pos = player_get_interpolated_position(&scene.player, &scene.physics),
             dt         = dt,
         )
 
-        // Bullets
-        bullets_update(
-            bullets = &scene.bullets,
-            ctx     = ctx,
-            dt      = dt,
-        )
+        // Bullets: This one pushes draw commands to particle systems, so it must be placed before ps 
+        bullets_update(&scene.bullets, ctx, dt)
         
         // Particle
         particle_system_update(&scene.particle_system, dt)
@@ -176,7 +184,6 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     draw_3d = proc(scene : ^Scene_Gameplay, ctx : Game_Context, renderer : ^Renderer) {
         arena_draw_3d(&scene.arena, renderer)
         player_draw(&scene.player, &scene.physics, renderer)
-        // bullets_draw(scene.bullets[:], &scene.particle_system)
         particle_system_draw(&scene.particle_system, renderer)
         turret_draw(&scene.test_turret, renderer)
             

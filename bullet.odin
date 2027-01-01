@@ -54,7 +54,7 @@ bullet_get_hit_query_filter :: proc() -> b3.QueryFilter {
     )
 }
 
-bullets_update :: proc(
+bullets_physics_update :: proc(
     bullets : ^Bullets,
     ctx     : Game_Context,
     dt      : f32,
@@ -80,6 +80,8 @@ bullets_update :: proc(
         ); res.hit {
             bullet.traveled_distance -= (1 - res.fraction) * bullet.config.speed * dt
 
+            // it's safe to put visual command here, since it will be execute on whatever frame it happens
+
             particle_system_effect_emit_particle(
                 ps            = ctx.scene_vars.particle_system,
                 effect        = .Bullet_Trail_Fade, 
@@ -102,8 +104,13 @@ bullets_update :: proc(
 
             unordered_remove(bullets, i)
             continue
-        }
+        }        
+    }
+}
 
+// This can be put directly into physics_update since physics can have no ticks at some frames
+bullets_update :: proc(bullets : ^Bullets, ctx : Game_Context, dt : f32) {
+    for &bullet in bullets  {
         particle_system_push_immediate_particle(ctx.scene_vars.particle_system, Particle {
             color         = WHITE,
             velocity      = bullet.direction * bullet.config.speed,

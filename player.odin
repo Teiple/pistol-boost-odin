@@ -23,6 +23,8 @@ Player :: struct {
 	visual_interpolation_index : int, 
 
 	last_aim_vector : [3]f32,
+
+	is_grounded : bool,
 }
 
 player_init :: proc(
@@ -108,18 +110,11 @@ Player_Context :: struct {
 	locked : bool,
 }
 
-player_update_3d :: proc(
+player_update :: proc(
 	player   : ^Player,
 	ctx      : Player_Context,
 	dt       : f32,
 ) -> (fired : bool, fire_mode : Player_Fire_Mode)  {
-	debug_draw_push_wire_sphere(
-		draw     = debug_draw_current(),
-		radius   = .25,
-		color    = player_is_grounded(player, ctx.physics) ? hsv(30) : hsv(120),
-		position = player_get_position(player, ctx.physics),
-	)
-
 	model_update_animation_play(&player.model, &player.animation_play, dt)
 
 	if ctx.locked {
@@ -276,7 +271,12 @@ player_get_position :: proc(player: ^Player, physics : ^Physics) -> (position : 
 	return b3.Body_GetPosition(player.body)
 }
 
-player_is_grounded :: proc(player : ^Player, physics : ^Physics) -> bool {
+player_physics_update :: proc(player: ^Player, physics : ^Physics, dt : f32) {
+	player.is_grounded = player_fetch_grounded_state(player, physics)
+}
+
+// TODO: move to physics update
+player_fetch_grounded_state :: proc(player : ^Player, physics : ^Physics) -> bool {
  	contact_buffer : [8]b3.ContactData
 	contact_count  := b3.Body_GetContactData(player.body, raw_data(contact_buffer[:]), len(contact_buffer))
 	

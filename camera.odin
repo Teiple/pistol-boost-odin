@@ -92,7 +92,7 @@ follow_camera_init :: proc(follow_cam: ^Follow_Camera, offset: [3]f32, smoothnes
     }
 }
 
-follow_camera_update_3d :: proc(follow_cam: ^Follow_Camera, camera: ^Camera, target_pos: [3]f32, dt: f32) {
+follow_camera_update :: proc(follow_cam: ^Follow_Camera, camera: ^Camera, target_pos: [3]f32, dt: f32) {
     if !follow_cam.enabled {
         return
     }

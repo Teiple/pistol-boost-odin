@@ -114,15 +114,54 @@ Physics_Interpolatable :: struct {
 	previous_position : [3]f32,
 }
 
-physics_update_3d :: proc(physics: ^Physics, dt: f32) {
+Physics_Update_Iter :: struct {
+	physics : ^Physics
+}
+
+physics_update_iter :: proc(physics : ^Physics, dt : f32) -> Physics_Update_Iter {
 	physics.accumulator += dt
     // Prevent spiral of death where a lag spike causes a huge dt
     // which in turn causes a bunch of physics ticks to simulate
     // which cause more lag
     physics.accumulator  = min(physics.accumulator, PHYSICS_MAX_ACC_TICKS * PHYSICS_DT)
 
-    // Simulate passed ticks
-	for physics.accumulator - PHYSICS_DT >= PHYSICS_DT {
+	return { physics }
+}
+
+// Always return the same PHYSICS_DT, this is just for ergonmics
+physics_update_next :: proc(it : ^Physics_Update_Iter) -> (dt : f32, cont: bool) {
+    // Simulate passed ticks, we leave the 2 last ticks for interpolation
+    // Don't fully understand this yet 
+	if it.physics.accumulator >= PHYSICS_DT {
+		if it.physics.accumulator < 2 * PHYSICS_DT {
+			for &interpolatable in it.physics.interpolatables {
+				interpolatable.previous_position = b3.Body_GetPosition(interpolatable.body_id) 
+				interpolatable.previous_rotation = b3.Body_GetRotation(interpolatable.body_id) 
+			}
+		}
+		b3.World_Step(
+            worldId      = it.physics.world,
+            timeStep     = PHYSICS_DT,
+            subStepCount = 4,
+        )
+		it.physics.accumulator -= PHYSICS_DT
+		return PHYSICS_DT, true
+	}
+	return 0, false
+}
+
+// Legacy version
+/*
+physics_update :: proc(physics: ^Physics, dt: f32) {
+	physics.accumulator += dt
+    // Prevent spiral of death where a lag spike causes a huge dt
+    // which in turn causes a bunch of physics ticks to simulate
+    // which cause more lag
+    physics.accumulator  = min(physics.accumulator, PHYSICS_MAX_ACC_TICKS * PHYSICS_DT)
+
+    // Simulate passed ticks, we leave the 2 last ticks for interpolation
+    // Don't fully understand this yet 
+	for physics.accumulator >= 2 * PHYSICS_DT {
 		b3.World_Step(
             physics.world,
             timeStep     = PHYSICS_DT,
@@ -144,6 +183,7 @@ physics_update_3d :: proc(physics: ^Physics, dt: f32) {
 		physics.accumulator -= PHYSICS_DT
 	}
 }
+*/
 
 physics_get_interpolated_transform :: proc(
 	physics: ^Physics,
