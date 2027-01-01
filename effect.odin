@@ -5,6 +5,7 @@ Effect_Id :: enum {
     Bullet_Trail_Fade,
     Hit_Dust,
     Hit_Energy,
+    Turret_Muzzle,
 }
 
 @(rodata)
@@ -13,6 +14,7 @@ effect_intializers : [Effect_Id](proc(ps : ^Particle_System) -> Particle_Effect)
     .Bullet_Trail_Fade = effect_bullet_trail_fade,
     .Hit_Dust          = effect_hit_dust,
     .Hit_Energy        = effect_hit_energy,
+    .Turret_Muzzle     = effect_turret_muzzle,
 }
 
 effect_muzzle :: proc(ps : ^Particle_System) -> Particle_Effect {
@@ -104,6 +106,47 @@ effect_hit_dust :: proc(ps : ^Particle_System) -> Particle_Effect {
                 size_initial = {.2, .3},
                 life_time    = {.05, .1},
                 texture      = .Glow,
+            }},
+        )
+    }
+}
+
+
+effect_turret_muzzle :: proc(ps : ^Particle_System) -> Particle_Effect {
+    return {
+        emitters = particle_system_push_emitters(ps, {
+            config = {
+                color_initial = particle_system_push_gradient(ps,
+                    { 0,   hsv(156, s = .6, a = .6) },
+                    { 1.0, hsv(156, s = .8, a = .6) }
+                ),
+                color_ramp   = particle_system_push_gradient(ps,
+                    { 0,   WHITE },
+                    { 1.0, WHITE_TRANSPARENT },
+                ),
+                burst_rate   = 1,
+                size_initial = {.4, .5},
+                life_time    = {.2, .3},
+                texture      = .Glow,
+                size_ramp    = .Out_Cubic,
+            }}, {
+            config = {
+                direction     = { 0, 1, 0 },
+                spread_angle  = { 0, 30 },
+                color_initial = particle_system_push_gradient(ps,
+                    { 0,   hsv(156, s = .8) },
+                    { 1.0, hsv(156, s = .9) }
+                ),
+                color_ramp   = particle_system_push_gradient(ps,
+                    { 0,   WHITE },
+                    { .5, WHITE },
+                    { 1,   WHITE_TRANSPARENT },
+                ),
+                burst_rate   = 1,
+                size_initial = {.15, .2},
+                life_time    = {.1,  .2},
+                texture      = .Circle_01,
+                size_ramp    = .Out_Cubic,
             }},
         )
     }

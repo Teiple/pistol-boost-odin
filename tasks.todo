@@ -1,4 +1,11 @@
 // = done, % doing, - todo 
+[Base]
+- Health & Damage system
+
+[Physics]
+= Add physics callbacks
+= Move player grounded check to physics callback 
+= Move bullet hit check to physics callback 
 
 [Menu]
 - Arena selector
@@ -10,7 +17,7 @@
 [Player]
 = Implement basic bullets for player
 = Add bullet trails and basic impact effects
-- Add health and descrease health on enemy hit
+= Add Player grounded check
 
 [Enemies]
 % Turret  : static robot that shoots straight
@@ -19,8 +26,8 @@
 	= Add hit boxes to turret
 	= Make a different bullet visual for turret
 	= Add hit impact effect for bullet
-	- Add muzzle effect
+	= Implement line of sight to player and fire on sight
+	= Add muzzle effect
 	- Basic predictive aiming
-	- Implement line of sight to player and fire on sight
 - Trooper : hummanoid robot walks between edges
 	- Implemented model animation blending for trooper's 360 degrees aiming 
