@@ -150,11 +150,13 @@ turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
 			abs(math.angle_diff(turret.aim.yaw, target_yaw))     < math.to_radians(turret.config.fire_angle_degrees) {
 			
 			muzzle_position, muzzle_rotation := model_get_bone_global_transform(turret.model, "tip", turret_get_world_matrix(turret))
+			muzzle_direction := linalg.mul(muzzle_rotation, [3]f32 {0, 1, 0})
+			muzzle_position  += muzzle_direction * .1
 
 			bullets_spawn_or_hit(
 		        bullets   = ctx.scene_vars.bullets,
 		        position  = muzzle_position,
-		        direction = linalg.mul(muzzle_rotation, [3]f32 {0, 1, 0}),
+		        direction = muzzle_direction,
 		        config    = {
 		        	speed     = 8,
                     life_time = 5,

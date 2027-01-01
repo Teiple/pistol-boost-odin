@@ -305,3 +305,4 @@ player_fetch_grounded_state :: proc(player : ^Player, physics : ^Physics) -> boo
 
 	return false
 }
+

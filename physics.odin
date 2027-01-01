@@ -133,6 +133,7 @@ physics_update_next :: proc(it : ^Physics_Update_Iter) -> (dt : f32, cont: bool)
     // Simulate passed ticks, we leave the 2 last ticks for interpolation
     // Don't fully understand this yet 
 	if it.physics.accumulator >= PHYSICS_DT {
+		// Incase the interpolatables list is large, we want to skip saving previous transform
 		if it.physics.accumulator < 2 * PHYSICS_DT {
 			for &interpolatable in it.physics.interpolatables {
 				interpolatable.previous_position = b3.Body_GetPosition(interpolatable.body_id) 
@@ -193,7 +194,7 @@ physics_get_interpolated_transform :: proc(
 	rotation : quaternion128,
 ) {
 	// the left over after a physic update
-	alpha := physics.accumulator / PHYSICS_DT
+	alpha := physics_get_alpha(physics)
 
 	interpolatable := physics.interpolatables[interpolation_index]
 	position = linalg.lerp(
@@ -207,4 +208,8 @@ physics_get_interpolated_transform :: proc(
 		alpha,
 	)
 	return
+}
+
+physics_get_alpha :: proc(physics: ^Physics) -> f32 {
+	return physics.accumulator / PHYSICS_DT
 }

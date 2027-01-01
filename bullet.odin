@@ -1,6 +1,7 @@
 package main
 
 import "core:math"
+import "core:math/linalg"
 import "base:intrinsics"
 import b3 "vendor:box3d"
 import "core:fmt"
@@ -8,10 +9,14 @@ import "core:fmt"
 Bullets :: distinct [dynamic]Bullet
 
 Bullet :: struct {
+    prev_position     : [3]f32,
     position          : [3]f32,
     direction         : [3]f32,
     life_time         : f32,
-    traveled_distance : f32,
+
+    traveled_distance      : f32,
+    prev_traveled_distance : f32,
+    
     config            : Bullet_Config
 }
 
@@ -40,10 +45,12 @@ bullets_spawn_or_hit :: proc(
     }
 
     append(bullets, {
-        position  = position,
-        direction = direction,
-        life_time = config.life_time,
-        config    = config,
+        position      = position,
+        // Prev position always set through bullets_physics_update, but that doesn't guarantee to run every frame  
+        prev_position = position,
+        direction     = direction,
+        life_time     = config.life_time,
+        config        = config,
     })
 }
 
@@ -62,9 +69,12 @@ bullets_physics_update :: proc(
     query_filter := bullet_get_hit_query_filter()
 
     #reverse for &bullet, i in bullets  {
-        prev_position             := bullet.position
+        bullet.prev_position       = bullet.position
         bullet.position           += bullet.config.speed * bullet.direction * dt 
-        bullet.traveled_distance  += bullet.config.speed * dt 
+        
+        bullet.prev_traveled_distance  = bullet.traveled_distance 
+        bullet.traveled_distance      += bullet.config.speed * dt 
+        
         bullet.life_time -= dt
 
         if bullet.life_time < 0 {
@@ -74,8 +84,8 @@ bullets_physics_update :: proc(
 
         if res : b3.RayResult = b3.World_CastRayClosest(
             worldId     = ctx.scene_vars.physics.world,
-            origin      = prev_position,
-            translation = bullet.position - prev_position,
+            origin      = bullet.prev_position,
+            translation = bullet.position - bullet.prev_position,
             filter      = query_filter,
         ); res.hit {
             bullet.traveled_distance -= (1 - res.fraction) * bullet.config.speed * dt
@@ -109,14 +119,20 @@ bullets_physics_update :: proc(
 }
 
 // This can be put directly into physics_update since physics can have no ticks at some frames
+// We also some interpolation since the movement was update on physics_update
 bullets_update :: proc(bullets : ^Bullets, ctx : Game_Context, dt : f32) {
+    physics_alpha := physics_get_alpha(ctx.scene_vars.physics)
     for &bullet in bullets  {
+        // NOTE: incase with bullets appeneded late (after physics_update), that frame the bullets won't have any motion
+        // Because it missed physics_update, that case if we were to drawn with a 0 traveled_distance, stretch_size
+        // got turned off by the shader and we got a normal billboard with bullet.config.visual.width 
+        if bullet.traveled_distance == 0 do continue
         particle_system_push_immediate_particle(ctx.scene_vars.particle_system, Particle {
             color         = WHITE,
             velocity      = bullet.direction * bullet.config.speed,
-            stretch_size  = min(bullet.traveled_distance, bullet.config.visual.length) / bullet.config.visual.width,
+            stretch_size  = min(linalg.lerp(bullet.prev_traveled_distance, bullet.traveled_distance, physics_alpha), bullet.config.visual.length) / bullet.config.visual.width,
             pivot_offset  = {0, -.5},
-            position      = bullet.position,
+            position      = linalg.lerp(bullet.prev_position, bullet.position, physics_alpha),
             size          = bullet.config.visual.width,
             texture       = bullet.config.visual.texture,
         })
