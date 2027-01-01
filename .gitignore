@@ -3,3 +3,5 @@ AGENTS.md
 .vscode
 *.kra-autosave.kra
 *.*~
+*.sublime-workspace
+*.dSYM
