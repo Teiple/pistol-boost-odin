@@ -113,6 +113,13 @@ player_update_3d :: proc(
 	ctx      : Player_Context,
 	dt       : f32,
 ) -> (fired : bool, fire_mode : Player_Fire_Mode)  {
+	debug_draw_push_wire_sphere(
+		draw     = debug_draw_current(),
+		radius   = .25,
+		color    = player_is_grounded(player, ctx.physics) ? hsv(30) : hsv(120),
+		position = player_get_position(player, ctx.physics),
+	)
+
 	model_update_animation_play(&player.model, &player.animation_play, dt)
 
 	if ctx.locked {
@@ -267,4 +274,34 @@ player_get_transform :: proc(player: ^Player, physics : ^Physics) -> (position :
 
 player_get_position :: proc(player: ^Player, physics : ^Physics) -> (position : [3]f32) {
 	return b3.Body_GetPosition(player.body)
+}
+
+player_is_grounded :: proc(player : ^Player, physics : ^Physics) -> bool {
+ 	contact_buffer : [8]b3.ContactData
+	contact_count  := b3.Body_GetContactData(player.body, raw_data(contact_buffer[:]), len(contact_buffer))
+	
+	if contact_count == 0 do return false
+
+	for &contact in contact_buffer[:contact_count] {
+		player_is_a  := b3.Shape_GetBody(contact.shapeIdA) == player.body
+		other_filter := transmute(Physics_Mask)(b3.Shape_GetFilter(player_is_a ? contact.shapeIdB : contact.shapeIdA).categoryBits)
+
+		if .Static_World not_in other_filter do continue
+
+		// manifold from body_a -> body_b 
+		for &manifold in contact.manifolds[:contact.manifoldCount] {
+			static_world_to_player := player_is_a ? -manifold.normal : manifold.normal
+			if linalg.dot(static_world_to_player, -physics.gravity.direction) < .5 do continue
+
+			// box3d uses speculative collision, these manifolds may not actually happened yet
+			// we need to check if any point actually having forces or overlap
+			for &point in manifold.points[:manifold.pointCount] {
+				if point.totalNormalImpulse > 0 || point.separation < 0.005 {
+					return true
+				}
+			}
+		}
+	}
+
+	return false
 }
