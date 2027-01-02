@@ -81,7 +81,13 @@ scene_get_callbacks :: proc(scene : ^Scene) -> Scene_Callbacks_Any {
 // you could've just call the callbacks directly
 @require_results
 scene_boot :: proc(scene : ^Scene, ctx : Game_Context) -> Scene_Callbacks_Any {
-	cbs := scene_get_callbacks(scene)
+	cbs := scene_get_callbacks(scene)	
+	ctx := ctx
+	
+	if cbs.enrich_context != nil {
+		ctx = cbs.enrich_context(scene, ctx)
+	}
+
 	if cbs.init != nil {
 		cbs.init(scene, ctx)
 	}
@@ -90,6 +96,12 @@ scene_boot :: proc(scene : ^Scene, ctx : Game_Context) -> Scene_Callbacks_Any {
 
 scene_shutdown :: proc(scene : ^Scene, ctx : Game_Context) {
 	cbs := scene_get_callbacks(scene)
+	ctx := ctx
+	
+	if cbs.enrich_context != nil {
+		ctx = cbs.enrich_context(scene, ctx)
+	}
+
 	if cbs.destroy != nil {
 		cbs.destroy(scene, ctx)
 	}

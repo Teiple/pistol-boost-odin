@@ -14,20 +14,146 @@ Turret :: struct {
 		yaw   : f32,
 	},
 	fixed_rotation : quaternion128,
-	last_fire_time : f32,
-	config : struct {
-		fire_rate          : f32, 
-		fire_angle_degrees : f32,   
+	fire : struct {
+		count     : int,
+		last_time : f32,
 	},
-	preview        : bool,
+	config : struct {
+		fire_rate          : f32,
+		fire_angle_degrees : f32,  
+		fire_burst_size    : int,  
+		fire_cool_down     : f32,  
+	},
+	fsm     : Fsm(Turret_State_Id, Turret),
+	preview : bool,
 }
+
+Turret_State_Id :: enum {
+	Idle,
+	Track,
+	Fire,
+}
+
+Turret_State         :: Fsm_State(Turret_State_Id, Turret)
+Turret_State_Machine :: Fsm(Turret_State_Id, Turret)
+
+@(rodata)
+turret_states : [Turret_State_Id]Turret_State = { 
+	.Idle  = {
+
+	},
+	.Track = {
+		update = proc(unit : ^Turret, ctx: Game_Context, dt: f32) -> Maybe(Turret_State_Id) {
+			head_position, _ := model_get_bone_global_transform(
+				model        =  unit.model,
+				bone_name    = "head",
+				world_matrix = turret_get_world_matrix(unit),
+			)
+
+			target_pitch, target_yaw : f32
+
+			aiming : {
+				lookat_position : [3]f32
+
+				if unit.preview {
+					lookat_position = {10, 10, 10}
+				} else {
+					lookat_position = player_get_position(
+						ctx.scene_vars.player,
+						ctx.scene_vars.physics,
+					)
+				}
+
+				to_lookat := lookat_position - head_position
+				
+				target_pitch = clamp(math.atan2(linalg.length(to_lookat.xz), to_lookat.y), 0, math.to_radians_f32(120))
+				target_yaw   = math.atan2(-to_lookat.z, to_lookat.x)
+
+				unit.aim.pitch = rotate_toward_angle(unit.aim.pitch, target_pitch, 5 * dt)
+				unit.aim.yaw   = rotate_toward_angle(unit.aim.yaw  , target_yaw  , 4 * dt)
+			
+				turret_apply_aim_to_bones(unit)
+			}
+		
+			sight_check: {
+
+				to_player := player_get_position(
+						player  = ctx.scene_vars.player,
+						physics = ctx.scene_vars.physics,
+					) - head_position
+
+				res := b3.World_CastRayClosest(
+					worldId     = ctx.scene_vars.physics.world,
+					origin      = head_position,
+					translation = to_player,
+					filter      = physics_query_filter_create(
+						collision_mask  = { .Static_World },
+					),
+				)
+
+				has_los       := !res.hit
+				cooled_down   := ctx.time.scaled_time - unit.fire.last_time >= unit.config.fire_cool_down
+				in_fire_angle :=
+					abs(math.angle_diff(unit.aim.pitch, target_pitch)) < math.to_radians(unit.config.fire_angle_degrees) &&
+					abs(math.angle_diff(unit.aim.yaw,   target_yaw))   < math.to_radians(unit.config.fire_angle_degrees)
+
+				if has_los && cooled_down && in_fire_angle {
+					return .Fire
+				}
+
+				return nil
+			}
+		},
+	},
+	.Fire  = {
+		enter  = proc(unit : ^Turret, ctx : Game_Context) {
+			unit.fire.count = 0
+		},
+		update = proc(unit : ^Turret, ctx : Game_Context, dt: f32) -> Maybe(Turret_State_Id) {
+
+			if unit.fire.count >= unit.config.fire_burst_size {
+				return .Track
+			}
+			
+			if ctx.time.scaled_time < unit.fire.last_time + 1 / unit.config.fire_rate {
+				return nil
+			}
+
+			particle_system_effect_play(ctx.scene_vars.particle_system, .Turret_Muzzle)
+			
+			fire_position, fire_rotation, fire_forward := turret_get_fire_point(unit)
+
+			bullets_spawn_or_hit(
+		        bullets   = ctx.scene_vars.bullets,
+		        position  = fire_position,
+		        direction = fire_forward,
+		        config    = {
+		        	speed     = 8,
+                    life_time = 5,
+		        	visual    = {
+			        	length     = .4,
+			        	width      = .08,
+			        	texture    = .Bullet_01,
+		        		hit_effect = .Hit_Energy, 
+		        	},
+		        }
+		    )
+
+		   	unit.fire.last_time  = ctx.time.scaled_time
+			unit.fire.count     += 1
+			
+			return nil
+		},
+	},
+}
+
 
 turret_init :: proc(
 	turret           : ^Turret,
-	physics          : ^Physics,
+	ctx              : Game_Context,
 	initial_position : [3]f32,
 	preview          : bool = false,
-	allocator        := context.allocator,
+	allocator        : = context.allocator,
 ) {
 	turret.preview = preview
 
@@ -36,10 +162,17 @@ turret_init :: proc(
 
 	turret.position       = initial_position
 	turret.fixed_rotation = euler_degrees_to_quat({0, 90, 0})
+	turret.aim = {
+		pitch = math.to_radians_f32( 90), 
+		yaw   = math.to_radians_f32(-90),
+	}
+	turret_apply_aim_to_bones(turret)
 
 	turret.config = {
 		fire_rate          = 4,   
 		fire_angle_degrees = 5,
+		fire_burst_size    = 3,
+		fire_cool_down     = 2,
 	}
 
 	if turret.preview do return
@@ -54,7 +187,7 @@ turret_init :: proc(
 	body_def.linearDamping       = .25
 	body_def.angularDamping      = .25
 
-	turret.body = b3.CreateBody(physics.world, body_def)
+	turret.body = b3.CreateBody(ctx.scene_vars.physics.world, body_def)
 
 	// Add colliders
 	@(static, rodata)
@@ -97,53 +230,20 @@ turret_init :: proc(
 		collision_layer = { .Enemy_Hitbox },
 		collision_mask  = { .Bullet },
 	), is_hitbox = true)
+
+	// State machine
+	fsm_init(
+		fsm           = &turret.fsm,
+		unit          = turret,
+		states        = &turret_states,
+		ctx           = ctx,
+		initial_state = .Track,
+	)
 }
 
 turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
-	
-	head_position, _ := model_get_bone_global_transform(turret.model, "head", turret_get_world_matrix(turret))
-	target_pitch : f32 
-	target_yaw   : f32 
-	has_los      : bool
-
-	aiming : {
-		lookat_position : [3]f32
-
-		if turret.preview {
-			lookat_position = {10, 10, 10}
-		} else {
-			lookat_position = player_get_position(ctx.scene_vars.player, ctx.scene_vars.physics)
-		}
-
-		to_lookat    := lookat_position - head_position
-		target_pitch  = clamp(math.atan2(linalg.length(to_lookat.xz), to_lookat.y), 0, math.to_radians_f32(120))
-		target_yaw    = math.atan2(-to_lookat.z, to_lookat.x)
-
-		turret.aim.pitch = rotate_toward_angle(turret.aim.pitch, target_pitch, 5 * dt)
-		turret.aim.yaw   = rotate_toward_angle(turret.aim.yaw  , target_yaw  , 4 * dt)		
-	}
-
-	sight_check : {
-		if turret.preview do break sight_check
-
-		to_player := player_get_position(ctx.scene_vars.player, ctx.scene_vars.physics) - head_position
-
-		res := b3.World_CastRayClosest(
-			worldId     = ctx.scene_vars.physics.world,
-			origin      = head_position,
-			translation = to_player,
-			filter      = physics_query_filter_create(
-				collision_mask  = { .Static_World },
-			),
-		)
-
-		has_los = !res.hit
-	}
-
-	firing : {
-		if turret.preview do break firing
-
-		// Update everyframe since ps needs it
+	always_update : {
+		// Update everyframe since our muzzle effect needs it
 		fire_position, fire_rotation, fire_forward := turret_get_fire_point(turret)
 		particle_system_effect_update_transform(
 			ps       = ctx.scene_vars.particle_system,
@@ -151,45 +251,15 @@ turret_update :: proc(turret : ^Turret, ctx : Game_Context, dt : f32) {
 			position = fire_position,
 			rotation = fire_rotation,
 		)
-
-		if !has_los       do break firing
-
-		if ctx.time.scaled_time > turret.last_fire_time + 1 / turret.config.fire_rate &&
-			abs(math.angle_diff(turret.aim.pitch, target_pitch)) < math.to_radians(turret.config.fire_angle_degrees) &&
-			abs(math.angle_diff(turret.aim.yaw, target_yaw))     < math.to_radians(turret.config.fire_angle_degrees) {
-			
-			particle_system_effect_play(ctx.scene_vars.particle_system, .Turret_Muzzle)
-
-			bullets_spawn_or_hit(
-		        bullets   = ctx.scene_vars.bullets,
-		        position  = fire_position,
-		        direction = fire_forward,
-		        config    = {
-		        	speed     = 8,
-                    life_time = 5,
-		        	visual    = {
-			        	length     = .4,
-			        	width      = .08,
-			        	texture    = .Bullet_01,
-		        		hit_effect = .Hit_Energy, 
-		        	},
-		        }
-		    )
-
-		    turret.last_fire_time = ctx.time.scaled_time
-		}
 	}
 
-	model_update_bone_by_name(&turret.model, "head", local_rotation = linalg.quaternion_from_pitch_yaw_roll(
-		turret.aim.pitch, 0, 0
-	))
-	model_update_bone_by_name(&turret.model, "body", local_rotation = linalg.quaternion_from_pitch_yaw_roll(
-		0, turret.aim.yaw, 0
-	))
-
-    model_calculate_hierachy(&turret.model)
+	fsm_update(
+		fsm  = &turret.fsm, 
+		unit = turret,
+		ctx  = ctx,
+		dt   = dt,
+	)
 }
-
 
 turret_destroy :: proc(turret : ^Turret) {
     model_destroy(&turret.model)
@@ -211,4 +281,15 @@ turret_get_fire_point :: proc(turret : ^Turret) -> (position : [3]f32, rotation 
 	forward  = linalg.mul(rotation, [3]f32 {0, 1, 0})
 	position += forward * .1	
 	return
+}
+
+turret_apply_aim_to_bones :: proc(turret : ^Turret) {
+	model_update_bone_by_name(&turret.model, "head", local_rotation = linalg.quaternion_from_pitch_yaw_roll(
+		turret.aim.pitch, 0, 0
+	))
+	model_update_bone_by_name(&turret.model, "body", local_rotation = linalg.quaternion_from_pitch_yaw_roll(
+		0, turret.aim.yaw, 0
+	))
+
+    model_calculate_hierachy(&turret.model)
 }

@@ -11,7 +11,7 @@
 - Arena selector
 
 [Environent]
-% Drafting Area 1 layout
+- Drafting Area 1 layout
 - Add editor support for per face texture
 
 [Player]
@@ -28,6 +28,8 @@
 	= Add hit impact effect for bullet
 	= Implement line of sight to player and fire on sight
 	= Add muzzle effect
+	% Implement finite state machine
+	- Implement Idle, Track, Fire state 
 	- Basic predictive aiming
 - Trooper : hummanoid robot walks between edges
 	- Implemented model animation blending for trooper's 360 degrees aiming 

@@ -55,11 +55,7 @@ SCENE_GAMEPLAY_CALLBACKS : Scene_Callbacks(^Scene_Gameplay) : {
     
         particle_system_init(&scene.particle_system)
 
-        turret_init(&scene.test_turret, &scene.physics, {.5, 1, 0})
-
-        for &bone in scene.test_turret.model.bones {
-            fmt.println(bone.name)
-        }
+        turret_init(&scene.test_turret, ctx, {.5, 1, 0})
     },
     destroy = proc(scene : ^Scene_Gameplay, ctx : Game_Context) {
         turret_destroy(&scene.test_turret)

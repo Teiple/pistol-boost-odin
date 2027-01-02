@@ -41,7 +41,7 @@ Game :: struct {
 game : Game 
 
 @(private = "file")
-game_context_make :: proc(game : ^Game) -> Game_Context {
+game_context_make :: proc() -> Game_Context {
 	base_ctx : Game_Context = {
 		camera     = &game.camera,
 		viewport   = &game.viewport,
@@ -52,7 +52,7 @@ game_context_make :: proc(game : ^Game) -> Game_Context {
 		frame_time = &game.frame_time,
 		settings   = &game.settings,
 	}
-
+	
 	if enrich_context := game.scene_callbacks.enrich_context; enrich_context != nil {
 		return enrich_context(&game.scene, base_ctx)
 	}
@@ -99,7 +99,7 @@ game_init :: proc() {
 	mouse_init(&game.mouse)
 	
 	game.scene = GAME_STARTUP_SCENE
-	ctx := game_context_make(&game)
+	ctx := game_context_make() // this won't enrich ctx yet since callback is not loaded
 	game.scene_callbacks = scene_boot(&game.scene, ctx)
 
 	debug_draw_init(&game.debug_draw)
@@ -113,7 +113,8 @@ game_update :: proc(unscaled_dt : f32) {
 	frame_time_raw_update(&game.frame_time, unscaled_dt)
 	
 	dt 	:= game_time_raw_update(&game.time, unscaled_dt)
-	ctx := game_context_make(&game)
+	ctx := game_context_make()
+
 	cbs := game.scene_callbacks
 	
 	debug_draw_begin(&game.debug_draw)
@@ -158,6 +159,7 @@ game_switch_to_pending_scene :: proc(ctx : Game_Context) {
 	// Prepare new scene
 	// Reset clear color, each scene can have its own clear color
 	viewport_set_clear_color(&game.viewport, VIEWPORT_DEFAULT_CLEAR_COLOR)
+	// Fetch new callback
 	game.scene_callbacks = scene_boot(&game.scene, ctx)
 	// Reset timescale to normal
 	game_time_reset_time_scale(&game.time)
@@ -167,7 +169,7 @@ game_input :: proc(ev : ^sapp.Event) {
 	mouse_input(&game.mouse, &game.viewport, ev^)
 	ui_input(&game.ui, ev^)
 	
-	ctx := game_context_make(&game)
+	ctx := game_context_make()
 	cbs := game.scene_callbacks
 
 	if cbs.input_ui != nil do cbs.input_ui(&game.scene, ctx, ev^)
@@ -185,7 +187,7 @@ game_request_switch_scene :: proc(#by_ptr uninitialized_scene : Scene){
 }
 
 game_destroy :: proc() {
-	ctx := game_context_make(&game)
+	ctx := game_context_make()
 	scene_shutdown(&game.scene, ctx)
 	brush_marshalers_destroy()
 

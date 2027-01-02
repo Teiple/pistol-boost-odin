@@ -21,7 +21,7 @@ SCENE_PREVIEW_ENEMY_CALLBACKS : Scene_Callbacks(^Scene_Preview_Enemy) : {
         scene.free_cam.mode_orthogonal.size = 1
         scene.free_cam.mode_orthogonal.allow_shortcuts = true
 
-        turret_init(&scene.turret, nil, initial_position = {0,0,0}, preview = true)
+        turret_init(&scene.turret, ctx, initial_position = {0,0,0}, preview = true)
 
         scene.turret_hulls_watch.path         = "./turret_collider_defs"
         scene.turret_hit_box_hulls_watch.path = "./turret_hit_box_defs"
