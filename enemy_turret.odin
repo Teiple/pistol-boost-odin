@@ -99,7 +99,7 @@ turret_states : [Turret_State_Id]Turret_State = {
 				if ctx.scene_vars.debug_control != nil && ctx.scene_vars.debug_control.active.ai_aiming {
 					fire_position, _, fire_forward := turret_get_fire_point(unit)
 					// Ensure that the yellow line pass through the green marker, if not then the muzzle if not align with the head,
-					// and can cause some issue
+					// and can cause some issues
 					debug_draw_push_marker(debug_draw_current(), lookat_position, hsv(120), half_size = 0.2, overlay = true)
 					debug_draw_push_line(debug_draw_current(), head_position, lookat_position, hsv(0), overlay = true)
 					debug_draw_push_line(debug_draw_current(), fire_position, fire_position + fire_forward * 15, hsv(60), overlay = true)
@@ -140,6 +140,7 @@ turret_states : [Turret_State_Id]Turret_State = {
 		enter  = proc(unit : ^Turret, ctx : Game_Context) {
 			// The first shot has to be fired here, since update won't run until the next frame
 			// which can cause predicted aiming result to be stale
+			unit.fire.count = 0
 			turret_fire(unit, ctx)
 		},
 		update = proc(unit : ^Turret, ctx : Game_Context, dt: f32) -> Maybe(Turret_State_Id) {
