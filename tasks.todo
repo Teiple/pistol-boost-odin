@@ -28,8 +28,12 @@
 	= Add hit impact effect for bullet
 	= Implement line of sight to player and fire on sight
 	= Add muzzle effect
-	% Implement finite state machine
-	- Implement Idle, Track, Fire state 
-	- Basic predictive aiming
+	= Implement finite state machine
+	% Implement states:
+		% Idle 
+		% Track
+		% Fire 
+	% Basic predictive aiming
+	- Implement enemy memory of player position 
 - Trooper : hummanoid robot walks between edges
 	- Implemented model animation blending for trooper's 360 degrees aiming 

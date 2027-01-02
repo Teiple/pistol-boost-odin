@@ -19,10 +19,12 @@ Turret :: struct {
 		last_time : f32,
 	},
 	config : struct {
-		fire_rate          : f32,
-		fire_angle_degrees : f32,  
-		fire_burst_size    : int,  
-		fire_cool_down     : f32,  
+		fire_rate               : f32,
+		fire_angle_degrees      : f32,  
+		fire_burst_size         : int,  
+		projectile_speed        : f32,
+		projectile_life_time    : f32,
+		track_charge_duration   : f32,  
 	},
 	fsm     : Fsm(Turret_State_Id, Turret),
 	preview : bool,
@@ -51,17 +53,37 @@ turret_states : [Turret_State_Id]Turret_State = {
 			)
 
 			target_pitch, target_yaw : f32
+			lookat_position : [3]f32
 
 			aiming : {
-				lookat_position : [3]f32
 
 				if unit.preview {
 					lookat_position = {10, 10, 10}
 				} else {
-					lookat_position = player_get_position(
-						ctx.scene_vars.player,
-						ctx.scene_vars.physics,
+					fire_position, _, _ := turret_get_fire_point(unit)
+
+					predicted_position, _ := turret_resolve_predictive_aim(
+						from_position   = head_position,
+						target_position = player_get_position(
+							ctx.scene_vars.player,
+							ctx.scene_vars.physics,
+						),
+						target_velocity = player_get_velocity(
+							ctx.scene_vars.player,
+							ctx.scene_vars.physics,
+						),
+						target_grounded  = ctx.scene_vars.player.is_grounded,
+						projectile_speed = unit.config.projectile_speed,
+						max_distance     = unit.config.projectile_speed * unit.config.projectile_life_time,
+						gravity          = ctx.scene_vars.physics.gravity.direction * ctx.scene_vars.physics.gravity.strength,
+						muzzle_offset    = linalg.length(fire_position - head_position),
+						linear_damping   = player_get_linear_damping(
+							ctx.scene_vars.player,
+							ctx.scene_vars.physics,
+						),
 					)
+
+					lookat_position = predicted_position
 				}
 
 				to_lookat := lookat_position - head_position
@@ -69,10 +91,17 @@ turret_states : [Turret_State_Id]Turret_State = {
 				target_pitch = clamp(math.atan2(linalg.length(to_lookat.xz), to_lookat.y), 0, math.to_radians_f32(120))
 				target_yaw   = math.atan2(-to_lookat.z, to_lookat.x)
 
-				unit.aim.pitch = rotate_toward_angle(unit.aim.pitch, target_pitch, 5 * dt)
-				unit.aim.yaw   = rotate_toward_angle(unit.aim.yaw  , target_yaw  , 4 * dt)
+				unit.aim.pitch = rotate_toward_angle(unit.aim.pitch, target_pitch, 6 * dt)
+				unit.aim.yaw   = rotate_toward_angle(unit.aim.yaw  , target_yaw  , 3 * dt)
 			
 				turret_apply_aim_to_bones(unit)
+
+				if !unit.preview {
+					fire_position, _, fire_forward := turret_get_fire_point(unit)
+					debug_draw_push_marker(debug_draw_current(), lookat_position, {0, 1, 0, 1}, half_size = 0.2)
+					debug_draw_push_line(debug_draw_current(), head_position, lookat_position, {1, 0, 0, 1}, overlay = true)
+					debug_draw_push_line(debug_draw_current(), fire_position, fire_position + fire_forward * 15, {1, 1, 0, 1}, overlay = true)
+				}
 			}
 		
 			sight_check: {
@@ -92,12 +121,12 @@ turret_states : [Turret_State_Id]Turret_State = {
 				)
 
 				has_los       := !res.hit
-				cooled_down   := ctx.time.scaled_time - unit.fire.last_time >= unit.config.fire_cool_down
+				track_charged := unit.fsm.state_time >= unit.config.track_charge_duration
 				in_fire_angle :=
 					abs(math.angle_diff(unit.aim.pitch, target_pitch)) < math.to_radians(unit.config.fire_angle_degrees) &&
 					abs(math.angle_diff(unit.aim.yaw,   target_yaw))   < math.to_radians(unit.config.fire_angle_degrees)
 
-				if has_los && cooled_down && in_fire_angle {
+				if has_los && track_charged && in_fire_angle {
 					return .Fire
 				}
 
@@ -107,7 +136,9 @@ turret_states : [Turret_State_Id]Turret_State = {
 	},
 	.Fire  = {
 		enter  = proc(unit : ^Turret, ctx : Game_Context) {
-			unit.fire.count = 0
+			// The first shot has to be fired here, since update won't run until the next frame
+			// which can cause predicted aiming result to be stale
+			turret_fire(unit, ctx)
 		},
 		update = proc(unit : ^Turret, ctx : Game_Context, dt: f32) -> Maybe(Turret_State_Id) {
 
@@ -118,33 +149,37 @@ turret_states : [Turret_State_Id]Turret_State = {
 			if ctx.time.scaled_time < unit.fire.last_time + 1 / unit.config.fire_rate {
 				return nil
 			}
-
-			particle_system_effect_play(ctx.scene_vars.particle_system, .Turret_Muzzle)
 			
-			fire_position, fire_rotation, fire_forward := turret_get_fire_point(unit)
+			turret_fire(unit, ctx)
 
-			bullets_spawn_or_hit(
-		        bullets   = ctx.scene_vars.bullets,
-		        position  = fire_position,
-		        direction = fire_forward,
-		        config    = {
-		        	speed     = 8,
-                    life_time = 5,
-		        	visual    = {
-			        	length     = .4,
-			        	width      = .08,
-			        	texture    = .Bullet_01,
-		        		hit_effect = .Hit_Energy, 
-		        	},
-		        }
-		    )
-
-		   	unit.fire.last_time  = ctx.time.scaled_time
-			unit.fire.count     += 1
-			
 			return nil
 		},
 	},
+}
+
+turret_fire:: proc(turret : ^Turret, ctx : Game_Context) {
+	particle_system_effect_play(ctx.scene_vars.particle_system, .Turret_Muzzle)
+			
+	fire_position, fire_rotation, fire_forward := turret_get_fire_point(turret)
+
+	bullets_spawn_or_hit(
+        bullets   = ctx.scene_vars.bullets,
+        position  = fire_position,
+        direction = fire_forward,
+        config    = {
+        	speed     = turret.config.projectile_speed,
+            life_time = turret.config.projectile_life_time,
+        	visual    = {
+	        	length     = .4,
+	        	width      = .08,
+	        	texture    = .Bullet_01,
+        		hit_effect = .Hit_Energy, 
+        	},
+        }
+    )
+
+   	turret.fire.last_time  = ctx.time.scaled_time
+	turret.fire.count     += 1
 }
 
 
@@ -169,10 +204,12 @@ turret_init :: proc(
 	turret_apply_aim_to_bones(turret)
 
 	turret.config = {
-		fire_rate          = 4,   
-		fire_angle_degrees = 5,
-		fire_burst_size    = 3,
-		fire_cool_down     = 2,
+		fire_rate               = 4,   
+		fire_angle_degrees      = .05,
+		fire_burst_size         = 3,
+		track_charge_duration   = .5,
+		projectile_speed        = 12,
+		projectile_life_time    = 5,
 	}
 
 	if turret.preview do return
@@ -269,8 +306,8 @@ turret_draw :: proc(turret : ^Turret, renderer : ^Renderer) {
 	body_mat := turret_get_world_matrix(turret)
 	renderer_draw_model(renderer, turret.model, body_mat, wireframe = false, tint = .5)
 	renderer_draw_model(renderer, turret.model, body_mat, wireframe = true,  tint = .2)
-}
 
+}
 turret_get_world_matrix :: proc(turret : ^Turret) -> matrix[4,4]f32 {
 	return linalg.matrix4_translate_f32(turret.position) * linalg.matrix4_from_quaternion(turret.fixed_rotation)
 }
@@ -292,4 +329,106 @@ turret_apply_aim_to_bones :: proc(turret : ^Turret) {
 	))
 
     model_calculate_hierachy(&turret.model)
+}
+
+
+// llm code
+turret_resolve_predictive_aim :: proc(
+	from_position    : [3]f32,
+	target_position  : [3]f32,
+	target_velocity  : [3]f32,
+	target_grounded  : bool,
+	projectile_speed : f32,
+	max_distance     : f32,
+	gravity          : [3]f32,
+	muzzle_offset    : f32 = 0,
+	linear_damping   : f32 = 0,
+) -> (predicted_position : [3]f32, interceptable : bool) {
+	max_prediction_time  :: 5.0
+	root_search_steps    :: 24
+	bisection_iterations :: 8
+	root_value_tolerance :: 0.0001
+
+	// llm told me that this is an appriximate of box 3d linear drag
+	target_displacement :: proc(velocity, gravity : [3]f32, damping, time : f32) -> [3]f32 {
+		if damping <= 1e-5 {
+			return velocity * time + 0.5 * gravity * time * time
+		}
+		terminal_velocity := gravity / damping
+		return terminal_velocity * time + ((velocity - terminal_velocity) / damping) * (1.0 - math.exp(-damping * time))
+	}
+
+	relative_position := target_position - from_position
+	if linalg.length2(relative_position) <= muzzle_offset * muzzle_offset {
+		return target_position, false
+	}
+
+	effective_gravity := target_grounded ? [3]f32{0, 0, 0} : gravity
+	velocity          := target_velocity
+
+	max_t := min(max_prediction_time, max_distance / projectile_speed)
+	t     := f32(-1.0)
+
+	if target_grounded && linear_damping <= 1e-5 {
+		a := linalg.length2(velocity) - projectile_speed * projectile_speed
+		b := 2.0 * (linalg.dot(relative_position, velocity) - muzzle_offset * projectile_speed)
+		c := linalg.length2(relative_position) - muzzle_offset * muzzle_offset
+
+		if abs(a) < 1e-5 {
+			if abs(b) >= 1e-5 && -c / b > 0 {
+				t = -c / b
+			}
+		} else {
+			discriminant := b * b - 4.0 * a * c
+			if discriminant >= 0 {
+				sqrt_discriminant := math.sqrt(discriminant)
+				root_1 := (-b - sqrt_discriminant) / (2.0 * a)
+				root_2 := (-b + sqrt_discriminant) / (2.0 * a)
+				if root_1 > 0 do t = root_1
+				if root_2 > 0 && (t < 0 || root_2 < t) do t = root_2
+			}
+		}
+	} else {
+		eval :: proc(relative_position, velocity, gravity : [3]f32, speed, muzzle_offset, damping, time : f32) -> f32 {
+			offset := relative_position + target_displacement(velocity, gravity, damping, time)
+			return linalg.length(offset) - (muzzle_offset + speed * time)
+		}
+
+		step       := max_t / root_search_steps
+		prev_t     := f32(0)
+		prev_value := linalg.length(relative_position) - muzzle_offset
+
+		for i in 1..=root_search_steps {
+			current_t     := step * f32(i)
+			current_value := eval(relative_position, velocity, effective_gravity, projectile_speed, muzzle_offset, linear_damping, current_t)
+
+			if current_value <= 0 && prev_value >= 0 {
+				low, high := prev_t, current_t
+				low_value := prev_value
+				for _ in 0..<bisection_iterations {
+					mid       := (low + high) * 0.5
+					mid_value := eval(relative_position, velocity, effective_gravity, projectile_speed, muzzle_offset, linear_damping, mid)
+					if abs(mid_value) <= root_value_tolerance {
+						low, high = mid, mid
+						break
+					}
+					if (mid_value > 0) == (low_value > 0) {
+						low, low_value = mid, mid_value
+					} else {
+						high = mid
+					}
+				}
+				t = (low + high) * 0.5
+				break
+			}
+			prev_t, prev_value = current_t, current_value
+		}
+	}
+
+	if t < 0 || t > max_t {
+		return target_position, false
+	}
+
+	predicted_position = target_position + target_displacement(velocity, effective_gravity, linear_damping, t)
+	return predicted_position, true
 }

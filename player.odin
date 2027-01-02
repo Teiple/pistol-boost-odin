@@ -134,7 +134,7 @@ player_update :: proc(
 	if ctx.mouse.primary == .Pressed {
 		recoil_point := b3.Body_GetWorldPoint(player.body, player.recoil_pivot)
 		recoil_dir   := b3.Body_GetWorldVector(player.body, {-1, 0, 0})
-		b3.Body_ApplyLinearImpulse(player.body, recoil_dir * 1.5, recoil_point, true)
+		b3.Body_ApplyLinearImpulse(player.body, recoil_dir * 3, recoil_point, true)
 
 		// Try not to spook the audience
 		// audio_play_sound(ctx.audio, .Fire_Primary)
@@ -144,7 +144,7 @@ player_update :: proc(
 	} else if ctx.mouse.secondary == .Pressed {
 		recoil_point := b3.Body_GetWorldPoint(player.body, player.recoil_pivot)
 		recoil_dir   := b3.Body_GetWorldVector(player.body, {-1, 0, 0})
-		b3.Body_ApplyLinearImpulse(player.body, recoil_dir * 2.3, recoil_point, true)
+		b3.Body_ApplyLinearImpulse(player.body, recoil_dir * 7, recoil_point, true)
 
 		// Try not to spook the audience
 		// audio_play_sound(ctx.audio, .Fire_Secondary)
@@ -225,9 +225,9 @@ player_draw :: proc(player: ^Player, physics : ^Physics, renderer : ^Renderer) {
     renderer_draw_model(renderer, player.model, final_mat, tint = .8)
     renderer_draw_model(renderer, player.model, final_mat, wireframe = true, tint = .5)
 
-    /*pos, right := player_get_fire_point(player)
-    debug_draw_push_marker(draw = debug_draw_current(), position = pos, color = hsv(120))
+    debug_draw_push_marker(draw = debug_draw_current(), position = player_get_position(player, physics), color = hsv(30), overlay = true)
 
+     /*pos, right := player_get_fire_point(player)
     body_pos, body_rot := expand_values(b3.Body_GetTransform(player.body))
     for hb in player.hit_boxes {
 	    debug_draw_push_wire_box(
@@ -269,6 +269,14 @@ player_get_transform :: proc(player: ^Player, physics : ^Physics) -> (position :
 
 player_get_position :: proc(player: ^Player, physics : ^Physics) -> (position : [3]f32) {
 	return b3.Body_GetPosition(player.body)
+}
+
+player_get_velocity :: proc(player: ^Player, physics : ^Physics) -> (velocity : [3]f32) {
+	return b3.Body_GetLinearVelocity(player.body)
+}
+
+player_get_linear_damping :: proc(player: ^Player, physics : ^Physics) -> f32 {
+	return b3.Body_GetLinearDamping(player.body)
 }
 
 player_physics_update :: proc(player: ^Player, physics : ^Physics, dt : f32) {

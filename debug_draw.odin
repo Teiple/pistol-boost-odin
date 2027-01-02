@@ -382,12 +382,15 @@ debug_draw_push_marker :: proc(
     draw      : ^Debug_Draw,
     position  : [3]f32, 
     color     : [4]f32, 
-    half_size : f32 = .25
+    half_size : f32  = .25,
+    overlay   : bool = false,
 ) {
     assert(draw.active)
 
-    cur_vbuf_len := len(draw.modes[.Lines].vertices)
-    cur_ibuf_len := len(draw.modes[.Lines].indices)
+    mode : Debug_Draw_Mode = overlay ? .Lines_Overlay : .Lines
+
+    cur_vbuf_len := len(draw.modes[mode].vertices)
+    cur_ibuf_len := len(draw.modes[mode].indices)
     
     vertex_count :: 6
     index_count  :: 6
@@ -410,16 +413,16 @@ debug_draw_push_marker :: proc(
     }
 
     assert(
-        uint(cur_vbuf_len + vertex_count) <= draw.modes[.Lines].current_vbuf_cap,
+        uint(cur_vbuf_len + vertex_count) <= draw.modes[mode].current_vbuf_cap,
         "Exceed vbuf cap!",
     )
     assert(
-        uint(cur_ibuf_len + index_count) <= draw.modes[.Lines].current_ibuf_cap,
+        uint(cur_ibuf_len + index_count) <= draw.modes[mode].current_ibuf_cap,
         "Exceed ibuf cap!",
     )
 
-    append(&draw.modes[.Lines].vertices, ..vertices[:])
-    append(&draw.modes[.Lines].indices,  ..indices[:])
+    append(&draw.modes[mode].vertices, ..vertices[:])
+    append(&draw.modes[mode].indices,  ..indices[:])
 }
 
 debug_draw_push_sphere :: proc(
