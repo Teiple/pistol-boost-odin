@@ -6,6 +6,7 @@ import "core:fmt"
 Debug_Options :: struct {
 	free_cam_enabled : bool,
 	b3_debug_draw    : bool,
+	ai_aiming        : bool,
 	invincible       : bool, //TODO
 	time_scale       : Maybe(f32),
 	show_fps         : bool,

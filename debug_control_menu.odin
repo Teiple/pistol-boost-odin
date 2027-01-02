@@ -64,6 +64,15 @@ DEBUG_CONTROL_MENU_CALLBACKS : Menu_Callbacks(^Debug_Control_Menu) : {
 
             ui_push_checkbox(
                 ui    = ui,
+                id    = "debug_menu:ai_aiming",
+                text  = "AI Aiming",
+                value = &debug_control.options.ai_aiming,
+                slot  = ui_reserve_slot(&layout, item_height),
+                background_color = false,
+            )
+
+            ui_push_checkbox(
+                ui    = ui,
                 id    = "debug_menu:b3_debug_draw",
                 text  = "Box3D Debug Draw",
                 value = &debug_control.options.b3_debug_draw,

@@ -96,11 +96,13 @@ turret_states : [Turret_State_Id]Turret_State = {
 			
 				turret_apply_aim_to_bones(unit)
 
-				if !unit.preview {
+				if ctx.scene_vars.debug_control != nil && ctx.scene_vars.debug_control.active.ai_aiming {
 					fire_position, _, fire_forward := turret_get_fire_point(unit)
-					debug_draw_push_marker(debug_draw_current(), lookat_position, {0, 1, 0, 1}, half_size = 0.2)
-					debug_draw_push_line(debug_draw_current(), head_position, lookat_position, {1, 0, 0, 1}, overlay = true)
-					debug_draw_push_line(debug_draw_current(), fire_position, fire_position + fire_forward * 15, {1, 1, 0, 1}, overlay = true)
+					// Ensure that the yellow line pass through the green marker, if not then the muzzle if not align with the head,
+					// and can cause some issue
+					debug_draw_push_marker(debug_draw_current(), lookat_position, hsv(120), half_size = 0.2, overlay = true)
+					debug_draw_push_line(debug_draw_current(), head_position, lookat_position, hsv(0), overlay = true)
+					debug_draw_push_line(debug_draw_current(), fire_position, fire_position + fire_forward * 15, hsv(60), overlay = true)
 				}
 			}
 		
